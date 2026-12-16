@@ -53,14 +53,6 @@ export function computeWalkthroughGaps(state) {
         : `Mandatory Origin CITES Export Permit + EU Import Permit for ${species.tradeName} (${species.scientificName})`,
     });
   }
-  if (isWood && (country.code === 'GA' || country.code === 'GQ') && wt.productForm === 'logs') {
-    gaps.push({
-      owner: isFr ? 'Exportateur' : 'Exporter',
-      item: isFr
-        ? `Interdiction nationale d’export de grumes brutes (${country.fr.name})`
-        : `National raw log export ban (${country.en.name})`,
-    });
-  }
 
   const countryChecked = wt.checkedPillars[country.code] || {};
   LEGAL_PILLAR_LABELS.forEach((p) => {
@@ -174,20 +166,16 @@ export function renderWalkthroughView(navigate) {
                     ? 'Le nom scientifique complet (latin) doit obligatoirement figurer dans la DDR (Art. 9(1)(a) EUDR), même pour les essences non listées CITES.'
                     : 'The full scientific (Latin) name must be included on the DDS (EUDR Art. 9(1)(a)), even for species not listed under CITES.'}</small>
                 </div>
-                <div class="two-col-compact">
-                  <div class="field-group">
-                    <label>${isFr ? 'Produit / Code SH' : 'Product / HS Code'}</label>
-                    <select id="wt-form">
-                      <option value="sawnwood" ${wt.productForm === 'sawnwood' ? 'selected' : ''}>${isFr ? 'Bois sciés (SH 4407)' : 'Sawnwood (HS 4407)'}</option>
-                      <option value="veneer" ${wt.productForm === 'veneer' ? 'selected' : ''}>${isFr ? 'Placages (SH 4408)' : 'Veneer sheets (HS 4408)'}</option>
-                      <option value="plywood" ${wt.productForm === 'plywood' ? 'selected' : ''}>${isFr ? 'Contreplaqué (SH 4412)' : 'Plywood (HS 4412)'}</option>
-                      <option value="logs" ${wt.productForm === 'logs' ? 'selected' : ''}>${isFr ? 'Grumes brutes (SH 4403)' : 'Raw logs (HS 4403)'}</option>
-                      <option value="furniture" ${wt.productForm === 'furniture' ? 'selected' : ''}>${isFr ? 'Meubles en bois (SH 9401/9403)' : 'Wooden furniture (HS 9401/9403)'}</option>
-                    </select>
-                  </div>
-                  <div class="field-group">
-                    <label>${isFr ? 'Nom du fournisseur / exportateur' : 'Supplier / Exporter Name'}</label>
-                    <input type="text" id="wt-supplier" value="${wt.supplierName || ''}" placeholder="${isFr ? 'Ex. Coopérative / Entreprise' : 'e.g. Producer / Exporter Name'}" />
+                <div class="info-banner mt-sm">
+                  <strong>${isFr ? 'Comment déclarer le produit et le poids dans TRACES-NT (Art. 9(1)(a)–(b) & Annexe II)' : 'How to Declare Products & Weight in TRACES-NT (Art. 9(1)(a)–(b) & Annex II)'}</strong>
+                  <p class="mt-xs" style="margin-bottom:0.45rem;">${isFr
+                    ? 'Indiquez le <strong>code SH à 6 chiffres</strong> ou le <strong>code NC UE à 8 chiffres</strong> correspondant à la déclaration en douane, accompagné d’une description libre (nom commercial) et du <strong>nom scientifique complet</strong>. Pour la quantité, déclarez toujours la <strong>masse nette en kilogrammes (kg)</strong> et, lorsqu’elle s’applique (ex. bois scié ou grumes), l’<strong>unité supplémentaire en m³</strong>.'
+                    : 'Enter the <strong>6-digit HS</strong> or <strong>8-digit EU CN code</strong> matching the customs declaration, along with a free-text product description (trade name) and the <strong>full scientific name</strong>. For quantity, always declare <strong>net mass in kilograms (kg)</strong> plus the <strong>supplementary unit in m³</strong> where applicable (e.g., logs or sawnwood).'}</p>
+                  <div class="mini-box" style="margin-top:0.5rem;">
+                    <strong>${isFr ? 'Exemple (bois scié du Bassin du Congo) :' : 'Example (Congo Basin sawnwood):'}</strong>
+                    <div class="muted mt-xs">${isFr
+                      ? 'Code SH / NC : <code>4407 29 60</code> · Description : <em>Planches de Sapelli séchées au séchoir</em> · Nom scientifique : <em>Entandrophragma cylindricum</em> · Quantité : <strong>18 500 kg</strong> (masse nette) · <strong>25,0 m³</strong> (unité supplémentaire)'
+                      : 'HS / CN Code: <code>4407 29 60</code> · Description: <em>Kiln-dried Sapelli sawnwood planks</em> · Scientific name: <em>Entandrophragma cylindricum</em> · Quantity: <strong>18,500 kg</strong> (net mass) · <strong>25.0 m³</strong> (supplementary unit)'}</div>
                   </div>
                 </div>
                 <blockquote class="quote-callout mt-sm">
@@ -205,9 +193,17 @@ export function renderWalkthroughView(navigate) {
                   <strong>${activeCommodity[appState.lang].name} (${activeCommodity.hsSummary}):</strong> ${activeCommodity[appState.lang].examples}.
                   <div class="muted mt-xs">${isFr ? 'Les contrôles CITES bois ne s’appliquent pas à cette matière première.' : 'CITES timber species checks are not applicable to this commodity.'}</div>
                 </div>
-                <div class="field-group mt-xs">
-                  <label>${isFr ? 'Nom du fournisseur / exportateur' : 'Supplier / Exporter Name'}</label>
-                  <input type="text" id="wt-supplier" value="${wt.supplierName || ''}" placeholder="${isFr ? 'Ex. Coopérative / Entreprise' : 'e.g. Producer / Exporter Name'}" />
+                <div class="info-banner mt-xs">
+                  <strong>${isFr ? 'Comment déclarer le produit et le poids dans TRACES-NT (Art. 9(1)(a)–(b) & Annexe II)' : 'How to Declare Products & Weight in TRACES-NT (Art. 9(1)(a)–(b) & Annex II)'}</strong>
+                  <p class="mt-xs" style="margin-bottom:0.45rem;">${isFr
+                    ? 'Indiquez le <strong>code SH à 6 chiffres</strong> ou le <strong>code NC UE à 8 chiffres</strong> figurant sur la déclaration en douane, une description libre du produit (nom commercial) et la <strong>masse nette en kilogrammes (kg)</strong> (plus l’unité supplémentaire si prévue par l’Annexe I du règlement (CEE) n° 2658/87).'
+                    : 'Enter the <strong>6-digit HS</strong> or <strong>8-digit EU CN code</strong> matching the customs declaration, a free-text product description (trade name), and <strong>net mass in kilograms (kg)</strong> (plus any supplementary unit defined in Annex I to Reg. (EEC) No 2658/87).'}</p>
+                  <div class="mini-box" style="margin-top:0.5rem;">
+                    <strong>${isFr ? 'Exemple :' : 'Example:'}</strong>
+                    <div class="muted mt-xs">${isFr
+                      ? `Code SH / NC : <code>${activeCommodity.hsSummary.split(',')[0].trim()}</code> · Description : <em>${activeCommodity.fr.examples.split(',')[0].trim()}</em> · Quantité : <strong>25 000 kg</strong> (masse nette)`
+                      : `HS / CN Code: <code>${activeCommodity.hsSummary.split(',')[0].trim()}</code> · Description: <em>${activeCommodity.en.examples.split(',')[0].trim()}</em> · Quantity: <strong>25,000 kg</strong> (net mass)`}</div>
+                  </div>
                 </div>
               `}
             </div>
@@ -321,24 +317,13 @@ export function renderWalkthroughView(navigate) {
             <button class="btn btn-secondary btn-sm mt-xs" id="wt-goto-screener">${isFr ? '+ Vérifier / Ajouter une parcelle' : '+ Screen / Add Plot'}</button>
           </section>
 
-          <section class="card mb-md">
+          <section class="card">
             <h3>${renderUiIcon('alert', 'inline-icon')} ${isFr ? `Éléments probables à réunir (${gaps.length})` : `Likely Elements Needed (${gaps.length})`}</h3>
             ${gaps.length === 0 ? `<div class="text-ok">✓ ${isFr ? 'Tous les éléments indicatifs sont couverts.' : 'All illustrative dossier elements covered.'}</div>` : `
               <ul class="gap-list">
                 ${gaps.map((g) => `<li><span class="gap-owner">${g.owner}:</span> ${g.item}</li>`).join('')}
               </ul>
             `}
-          </section>
-
-          <section class="card">
-            <h3>${isFr ? 'Exporter la synthèse indicative' : 'Export Illustrative Summary'}</h3>
-            <p class="muted">${isFr
-              ? 'Téléchargez cette synthèse JSON pour en discuter avec votre acheteur UE ou imprimez la fiche récapitulative PDF.'
-              : 'Download this illustrative JSON summary to review with your EU buyer or print the reference sheet as a PDF.'}</p>
-            <div class="btn-col mt-sm">
-              <button class="btn btn-primary" id="wt-export-json">${isFr ? 'Télécharger la synthèse JSON' : 'Download Illustrative JSON'}</button>
-              <button class="btn btn-secondary" id="wt-print-dossier">${isFr ? 'Imprimer / Enregistrer PDF' : 'Print / Save Summary PDF'}</button>
-            </div>
           </section>
         </aside>
       </div>
@@ -364,13 +349,6 @@ export function renderWalkthroughView(navigate) {
         },
       });
     }
-    el.querySelector('#wt-form')?.addEventListener('change', (e) =>
-      updateState({ walkthrough: { ...wt, productForm: e.target.value } })
-    );
-    el.querySelector('#wt-supplier').addEventListener('input', (e) =>
-      updateState({ walkthrough: { ...wt, supplierName: e.target.value } })
-    );
-
     el.querySelectorAll('[data-pillar]').forEach((cb) => {
       cb.addEventListener('change', () => {
         const nextCountry = { ...(wt.checkedPillars[country.code] || {}), [cb.dataset.pillar]: cb.checked };
@@ -396,33 +374,6 @@ export function renderWalkthroughView(navigate) {
     });
 
     el.querySelector('#wt-goto-screener').addEventListener('click', () => navigate('screener'));
-    el.querySelector('#wt-print-dossier').addEventListener('click', () => window.print());
-    el.querySelector('#wt-export-json').addEventListener('click', () => {
-      const payload = {
-        generatedAt: new Date().toISOString(),
-        role: appState.role,
-        country: country.code,
-        riskTier: country.riskTier,
-        supplierName: wt.supplierName,
-        species: { tradeName: species.tradeName, scientificName: species.scientificName, citesAppendix: species.citesAppendix },
-        productForm: wt.productForm,
-        certifications: wt.certifications,
-        legalityPillarsChecked: countryChecked,
-        mitigationChecked: country.riskTier === 'standard' ? mitChecked : 'art13_simplified',
-        screenedPlots: appState.screenedPlots,
-        openGaps: gaps,
-        readinessPct,
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `eudr-pack-${country.code.toLowerCase()}-${Date.now()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    });
   };
 
   render();

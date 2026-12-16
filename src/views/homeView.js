@@ -38,8 +38,10 @@ export function renderHomeView(navigate) {
   const activeCommodity = COMMODITIES.find((c) => c.key === (appState.commodity || 'wood')) || COMMODITIES[0];
   const liveInsight = getLiveInsight(activeCountry, activeRole.id, activeCommodity.key, isFr);
 
+  const baseUrl = import.meta.env.BASE_URL || './';
+
   const html = `
-    <!-- Section 1: Editorial Hero & 3 Core EUDR Rules -->
+    <!-- Section 1: Editorial Hero + Explainer Video & Compact 3 EUDR Rules -->
     <section class="ed-hero">
       <div class="ed-hero-copy">
         <span class="ed-eyebrow">${isFr ? 'Bois du Bassin du Congo • Règlement (UE) 2023/1115' : 'Congo Basin Wood • EU Deforestation Regulation'}</span>
@@ -53,38 +55,54 @@ export function renderHomeView(navigate) {
           <button class="btn-ed-primary" id="btn-scroll-personalizer">
             ${isFr ? 'Personnaliser mon guide ↓' : 'Personalize My Guide ↓'}
           </button>
-          <button class="btn-ed-ghost" data-nav="triage">
-            ${isFr ? 'Test d’exportation en 60 s →' : 'Take 60-Second Export Check →'}
-          </button>
         </div>
       </div>
 
-      <aside class="ed-rules-card">
-        <div class="ed-rules-eyebrow">${isFr ? 'Les 3 preuves exigées pour chaque envoi' : 'The 3 Rules Every Shipment Must Prove'}</div>
-        <div class="ed-rule-row">
-          <span class="ed-rule-num">01</span>
-          <div>
-            <strong>${isFr ? 'Zéro déforestation après le 31 déc. 2020' : 'Zero Deforestation After 31 Dec 2020'}</strong>
-            <p>${isFr ? 'Le bois ne doit provenir d’aucune terre déboisée ou dégradée après cette date butoir.' : 'Wood must come from land free of deforestation or forest degradation since the cutoff date.'}</p>
-          </div>
+      <aside class="ed-rules-card ed-video-card">
+        <div class="ed-rules-eyebrow">${isFr ? 'L’EUDR en 2 minutes (vidéo explicative)' : 'EUDR Explained in 2 Minutes'}</div>
+        <div class="ed-video-wrap">
+          <video
+            class="ed-video-player"
+            controls
+            playsinline
+            preload="metadata"
+            poster="${baseUrl}video/poster.jpg"
+          >
+            <source src="${baseUrl}video/eudr-explainer.webm" type="video/webm" />
+            <source src="${baseUrl}video/eudr-explainer.mp4" type="video/mp4" />
+            <track kind="subtitles" srclang="en" label="English" src="${baseUrl}video/captions.vtt" />
+          </video>
         </div>
-        <div class="ed-rule-row">
-          <span class="ed-rule-num">02</span>
-          <div>
-            <strong>${isFr ? '100 % conforme aux lois du pays' : '100% National Legality'}</strong>
-            <p>${isFr ? 'Titres fonciers, permis de coupe, environnement, fiscalité, droit du travail et CLIP (FPIC).' : 'Land titles, cutting permits, environment, taxes, labour rights, and community consent (FPIC).'}</p>
+
+        <div class="ed-rules-compact">
+          <div class="ed-rules-eyebrow mt-sm">${isFr ? 'Les 3 règles pour chaque envoi' : 'The 3 Rules Every Shipment Must Prove'}</div>
+          <div class="ed-rules-compact-grid">
+            <div class="ed-rule-chip">
+              <span class="ed-rule-num-sm">01</span>
+              <div>
+                <strong>${isFr ? 'Zéro déforestation' : 'Zero Deforestation'}</strong>
+                <span>${isFr ? 'Après le 31 déc. 2020' : 'After 31 Dec 2020'}</span>
+              </div>
+            </div>
+            <div class="ed-rule-chip">
+              <span class="ed-rule-num-sm">02</span>
+              <div>
+                <strong>${isFr ? '100 % légal' : '100% Legal'}</strong>
+                <span>${isFr ? 'Lois & permis du pays' : 'National laws & permits'}</span>
+              </div>
+            </div>
+            <div class="ed-rule-chip">
+              <span class="ed-rule-num-sm">03</span>
+              <div>
+                <strong>${isFr ? 'GPS des parcelles' : 'Plot GPS'}</strong>
+                <span>${isFr ? 'GeoJSON dans TRACES' : 'GeoJSON in TRACES'}</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="ed-rule-row">
-          <span class="ed-rule-num">03</span>
-          <div>
-            <strong>${isFr ? 'Coordonnées GPS exactes des parcelles' : 'Exact Plot GPS Coordinates'}</strong>
-            <p>${isFr ? 'Point GPS (< 4 ha) ou polygone WGS84 fermé à 6 décimales (≥ 4 ha) dans TRACES-NT.' : 'Single GPS point (< 4 ha) or closed 6-decimal WGS84 polygon (≥ 4 ha) in TRACES-NT.'}</p>
+          <div class="ed-deadline-bar">
+            <strong>${isFr ? 'Calendrier UE :' : 'EU Enforcement:'}</strong>
+            ${isFr ? '30 déc. 2026 (Grandes/Moyennes) • 30 juin 2027 (PME)' : '30 Dec 2026 (Large/Medium) • 30 June 2027 (SMEs)'}
           </div>
-        </div>
-        <div class="ed-deadline-bar">
-          <strong>${isFr ? 'Calendrier UE :' : 'EU Enforcement:'}</strong>
-          ${isFr ? '30 déc. 2026 (Grandes/Moyennes) • 30 juin 2027 (PME)' : '30 Dec 2026 (Large/Medium) • 30 June 2027 (SMEs)'}
         </div>
       </aside>
     </section>
