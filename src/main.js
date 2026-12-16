@@ -94,9 +94,6 @@ function renderApp() {
             : 'Prepared by a team from the World Bank Group · Financed by the Umbrella Facility for Trade Trust Fund'}</strong>
           <button class="btn-ed-link" id="btn-open-team">${isFr ? 'Équipe du projet →' : 'Meet the Team →'}</button>
         </div>
-        <span class="footer-scope">${isFr
-          ? 'Navigation EUDR Bassin du Congo • Règlement (UE) 2023/1115 & 2025/2650 • Cameroun, Gabon, Rép. du Congo, RDC, RCA, Guinée équatoriale'
-          : 'Congo Basin EUDR Timber Navigator • Reg. (EU) 2023/1115 & 2025/2650 • Cameroon, Gabon, Rep. of Congo, DRC, CAR, Equatorial Guinea'}</span>
       </div>
     </footer>
   `;

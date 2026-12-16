@@ -159,16 +159,11 @@ export function renderTriageView(navigate) {
 
         ${isWood ? `
           <div class="field-group">
-            <label>${isFr ? 'Essence principale (recherche CITES ou choix rapide)' : 'Timber Species (Live CITES Search or Quick Pick)'}</label>
+            <label>${isFr ? 'Essence (recherche CITES & nom scientifique)' : 'Timber Species (CITES & Scientific Name Check)'}</label>
             <div id="triage-species-lookup" class="mb-xs"></div>
-            <div class="seg-wrap">
-              ${quickSpecies.map((s) => `
-                <button type="button" class="seg-btn ${!tr.customCites && tr.speciesId === s.id ? 'active' : ''}" data-quick-species="${s.id}">
-                  <span>${s.tradeName.split('/')[0].trim()}</span>
-                  ${s.citesAppendix === 'II' ? '<small class="cites-mini">CITES II</small>' : ''}
-                </button>
-              `).join('')}
-            </div>
+            <small class="muted">${isFr
+              ? 'Rappel (Art. 9(1)(a)) : même si l’essence n’est pas listée CITES, le nom scientifique complet (latin) doit figurer dans la DDR.'
+              : 'Reminder (Art. 9(1)(a)): even when not CITES-listed, the full scientific (Latin) name must be included on the DDS.'}</small>
           </div>
 
           <div class="field-group">
@@ -258,11 +253,6 @@ export function renderTriageView(navigate) {
 
   el.querySelectorAll('[data-triage-country]').forEach((b) =>
     b.addEventListener('click', () => updateState({ country: b.dataset.triageCountry }))
-  );
-  el.querySelectorAll('[data-quick-species]').forEach((b) =>
-    b.addEventListener('click', () =>
-      updateState({ triage: { ...appState.triage, speciesId: b.dataset.quickSpecies, customCites: null } })
-    )
   );
   el.querySelectorAll('[data-triage-form]').forEach((b) =>
     b.addEventListener('click', () =>
