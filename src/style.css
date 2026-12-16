@@ -1872,3 +1872,18 @@ body {
   height: 84px;
   font-size: 1.75rem;
 }
+
+.wt-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.quote-authority {
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #d97706;
+}
+.quote-authority .quote-callout-head { color: #b45309; }
+@media (max-width: 960px) {
+  .wt-intro-grid { grid-template-columns: 1fr; }
+}

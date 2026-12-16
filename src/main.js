@@ -19,7 +19,7 @@ const NAV_ITEMS = [
   { id: 'triage', en: 'Quick Check', fr: 'Test rapide' },
   { id: 'process', en: 'How EUDR Works', fr: 'Comment ça marche' },
   { id: 'screener', en: 'Satellite Map', fr: 'Carte satellite' },
-  { id: 'walkthrough', en: 'Compliance Pack', fr: 'Dossier EUDR' },
+  { id: 'walkthrough', en: 'DDS Dossier', fr: 'Dossier DDR' },
   { id: 'insights', en: 'Field Insights', fr: 'Terrain' },
   { id: 'faq', en: 'Legal FAQ', fr: 'Lois & FAQ' },
 ];

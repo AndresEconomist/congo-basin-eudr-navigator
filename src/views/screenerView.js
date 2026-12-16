@@ -111,7 +111,7 @@ export function renderScreenerView(navigate) {
         <div id="sc-result" class="result-box hidden"></div>
 
         <div id="sc-export-row" class="btn-row mt-sm hidden">
-          <button class="btn btn-primary btn-sm" id="sc-save-walkthrough">${isFr ? '+ Ajouter au Dossier' : '+ Save to Pack'}</button>
+          <button class="btn btn-primary btn-sm" id="sc-save-walkthrough">${isFr ? '+ Ajouter au dossier DDR' : '+ Add to DDS Dossier'}</button>
           <button class="btn btn-secondary btn-sm" id="sc-download-geojson">${isFr ? 'GeoJSON TRACES' : 'TRACES GeoJSON'}</button>
           <button class="btn btn-secondary btn-sm" id="sc-print-map">${isFr ? 'Imprimer' : 'Print'}</button>
         </div>

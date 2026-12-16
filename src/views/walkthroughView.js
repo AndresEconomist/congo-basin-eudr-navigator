@@ -126,15 +126,15 @@ export function renderWalkthroughView(navigate) {
           <span class="ed-eyebrow">${COUNTRY_FLAGS[country.code] || ''} ${country[appState.lang].name} · ${activeRole[appState.lang]}</span>
           <div class="title-with-icon">
             ${renderUiIcon('clipboard', 'header-svg')}
-            <h1>${isFr ? 'Préparer votre dossier de conformité EUDR' : 'Build Your Practical EUDR Compliance Pack'}</h1>
+            <h1>${isFr ? 'Exigences du dossier DDR (DDS Dossier)' : 'DDS Dossier Requirements'}</h1>
           </div>
           <p>${isFr
-            ? 'Cochez les documents réels disponibles pour votre pays, repérez les pièces manquantes et exportez une synthèse claire.'
-            : 'Check off the real company documents you have for your country, spot missing items, and export a clean up-chain summary.'}</p>
+            ? 'Cet outil ne génère pas de déclaration officielle TRACES-NT : il présente les éléments probables qu’un dossier de Diligence Raisonnée doit réunir pour votre pays et votre rôle.'
+            : 'This page does not file an official TRACES-NT statement—it shows the likely elements and supporting paperwork a Due Diligence Statement (DDS) dossier should include.'}</p>
         </div>
         <div class="wt-readiness-box">
           <div class="wt-readiness-top">
-            <span>${isFr ? 'Préparation du dossier' : 'Pack Readiness'}</span>
+            <span>${isFr ? 'Couverture indicative' : 'Illustrative Coverage'}</span>
             <strong>${readinessPct}%</strong>
           </div>
           <div class="wt-progress-track">
@@ -142,6 +142,25 @@ export function renderWalkthroughView(navigate) {
           </div>
         </div>
       </div>
+
+      <!-- Intro: What EUDR Requires vs. Matching Paperwork -->
+      <section class="card mb-md">
+        <div class="ed-step-label">${renderUiIcon('book', 'inline-icon')} ${isFr ? 'Ce que l’EUDR exige en général → Pièces correspondantes' : 'What EUDR Requires in General → Matching Paperwork'}</div>
+        <div class="wt-intro-grid mt-xs">
+          <div class="mini-box">
+            <strong>${isFr ? '1. Zéro déforestation (Art. 3(a))' : '1. Zero Deforestation (Art. 3(a))'}</strong>
+            <p>${isFr ? 'Preuves typiques : synthèse d’analyse satellite fin-2020 vs actuel, et registres de ségrégation des lots en usine.' : 'Likely paperwork: 2020 vs. Latest satellite screening summary and mill batch segregation records.'}</p>
+          </div>
+          <div class="mini-box">
+            <strong>${isFr ? '2. Légalité nationale (Art. 3(b) & 2(40))' : '2. National Legality (Art. 3(b) & 2(40))'}</strong>
+            <p>${isFr ? 'Preuves typiques : titres forestiers, permis annuels (AAC), EIES, quitus fiscaux/sociaux, CLIP (FPIC) et lettres de voiture.' : 'Likely paperwork: forest titles, cutting permits (AAC), ESIA, tax/social receipts, FPIC minutes, and waybills.'}</p>
+          </div>
+          <div class="mini-box">
+            <strong>${isFr ? '3. Géolocalisation & Produit (Art. 9)' : '3. Geolocation & Product Info (Art. 9)'}</strong>
+            <p>${isFr ? 'Preuves typiques : GeoJSON WGS84 à 6 décimales (point < 4 ha, polygone ≥ 4 ha), noms scientifiques et permis CITES si listés.' : 'Likely paperwork: 6-decimal WGS84 GeoJSON (point < 4 ha, polygon ≥ 4 ha), scientific names, and CITES permits if listed.'}</p>
+          </div>
+        </div>
+      </section>
 
       <div class="wt-layout">
         <div class="wt-main-col">
@@ -218,13 +237,24 @@ export function renderWalkthroughView(navigate) {
             </div>
           </details>
 
-          <!-- Accordion C (Practical Documents + 500 MB Quote inside) -->
+          <!-- Accordion C (Practical Documents + Authority & 500 MB Quotes) -->
           <details class="card wt-accordion mb-md" open>
             <summary class="wt-acc-summary">
-              <span>${renderUiIcon('clipboard', 'inline-icon')} ${isFr ? `C. Documents pratiques à fournir — ${country.fr.name}` : `C. Practical Documents to Provide — ${country.en.name}`}</span>
-              <span class="wt-acc-count">${docsDone} / ${LEGAL_PILLAR_LABELS.length} ${isFr ? 'prêts' : 'ready'}</span>
+              <span>${renderUiIcon('clipboard', 'inline-icon')} ${isFr ? `C. Documents probables selon le pays — ${country.fr.name}` : `C. Likely Country-Specific Documents — ${country.en.name}`}</span>
+              <span class="wt-acc-count">${docsDone} / ${LEGAL_PILLAR_LABELS.length} ${isFr ? 'repérés' : 'checked'}</span>
             </summary>
             <div class="wt-acc-body">
+              <blockquote class="quote-callout quote-authority mb-sm">
+                <div class="quote-callout-head">
+                  ${renderUiIcon('alert', 'quote-icon')}
+                  <strong>${isFr ? 'Ce que disent les autorités : les entreprises veulent des listes, mais…' : 'What Authorities Say: Everyone Wants a Checklist, But…'}</strong>
+                </div>
+                <p>${isFr
+                  ? '« Nous entendons cette inquiétude des entreprises qui se sentent dans le flou faute de liste fixe. <strong>Tout le monde veut une checklist. Le problème est que les situations sont si spécifiques qu’il est impossible d’établir une checklist universelle</strong> — c’est à l’opérateur de démontrer comment sa diligence raisonnée répond aux risques spécifiques. »'
+                  : '“We have heard this concern from companies that they feel in limbo because they don’t have a fixed checklist. We try to clarify as much as possible, <strong>but everyone wants a checklist. The problem is that situations are so specific that we cannot come up with one universal checklist</strong>—it is up to the operator to demonstrate how their due diligence addresses the specific risks.”'}</p>
+                <cite>— ${isFr ? 'Représentant d’une Autorité compétente d’un État membre de l’UE (Entretien 3.3)' : 'EU Member State Competent Authority Representative (Interview 3.3)'}</cite>
+              </blockquote>
+
               <blockquote class="quote-callout mb-sm">
                 <div class="quote-callout-head">
                   ${renderUiIcon('quote', 'quote-icon')}
@@ -316,8 +346,8 @@ export function renderWalkthroughView(navigate) {
           </section>
 
           <section class="card mb-md">
-            <h3>${renderUiIcon('alert', 'inline-icon')} ${isFr ? `Pièces manquantes (${gaps.length})` : `Missing Documents (${gaps.length})`}</h3>
-            ${gaps.length === 0 ? `<div class="text-ok">✓ ${isFr ? 'Dossier complet pour transmission amont/aval !' : 'Pack complete for up-chain submission!'}</div>` : `
+            <h3>${renderUiIcon('alert', 'inline-icon')} ${isFr ? `Éléments probables à réunir (${gaps.length})` : `Likely Elements Needed (${gaps.length})`}</h3>
+            ${gaps.length === 0 ? `<div class="text-ok">✓ ${isFr ? 'Tous les éléments indicatifs sont couverts.' : 'All illustrative dossier elements covered.'}</div>` : `
               <ul class="gap-list">
                 ${gaps.map((g) => `<li><span class="gap-owner">${g.owner}:</span> ${g.item}</li>`).join('')}
               </ul>
@@ -325,12 +355,12 @@ export function renderWalkthroughView(navigate) {
           </section>
 
           <section class="card">
-            <h3>${isFr ? 'Exporter & Transmettre' : 'Export & Submit Up-Chain'}</h3>
+            <h3>${isFr ? 'Exporter la synthèse indicative' : 'Export Illustrative Summary'}</h3>
             <p class="muted">${isFr
-              ? 'Téléchargez le dossier JSON structuré pour votre importateur UE ou imprimez la synthèse PDF.'
-              : 'Download a structured JSON pack for your EU importer or print the verified summary dossier.'}</p>
+              ? 'Téléchargez cette synthèse JSON pour en discuter avec votre acheteur UE ou imprimez la fiche récapitulative PDF.'
+              : 'Download this illustrative JSON summary to review with your EU buyer or print the reference sheet as a PDF.'}</p>
             <div class="btn-col mt-sm">
-              <button class="btn btn-primary" id="wt-export-json">${isFr ? 'Télécharger Dossier JSON (Amont)' : 'Download Up-Chain JSON Pack'}</button>
+              <button class="btn btn-primary" id="wt-export-json">${isFr ? 'Télécharger la synthèse JSON' : 'Download Illustrative JSON'}</button>
               <button class="btn btn-secondary" id="wt-print-dossier">${isFr ? 'Imprimer / Enregistrer PDF' : 'Print / Save Summary PDF'}</button>
             </div>
           </section>

@@ -102,7 +102,7 @@ export function renderRoleView(navigate) {
           `)}
         </ul>
         <div class="btn-row mt-md">
-          <button class="btn-ed-primary" data-goto="walkthrough">${isFr ? 'Préparer mon Dossier de conformité →' : 'Build My Compliance Pack →'}</button>
+          <button class="btn-ed-primary" data-goto="walkthrough">${isFr ? 'Voir les exigences du dossier DDR →' : 'Explore DDS Dossier Requirements →'}</button>
           <button class="btn-ed-ghost" data-goto="process">${isFr ? 'Voir le parcours EUDR →' : 'See How EUDR Works →'}</button>
         </div>
       </div>

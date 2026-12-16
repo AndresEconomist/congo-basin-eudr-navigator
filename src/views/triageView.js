@@ -235,7 +235,7 @@ export function renderTriageView(navigate) {
           </div>
           <div class="verdict-actions">
             <button class="btn btn-primary" data-goto="screener">${isFr ? 'Vérifier sur carte satellite →' : 'Check on Satellite Map →'}</button>
-            <button class="btn btn-secondary" data-goto="walkthrough">${isFr ? 'Construire mon dossier →' : 'Build Compliance Pack →'}</button>
+            <button class="btn btn-secondary" data-goto="walkthrough">${isFr ? 'Exigences du dossier DDR →' : 'DDS Dossier Requirements →'}</button>
           </div>
         </div>
 

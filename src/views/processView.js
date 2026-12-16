@@ -251,7 +251,7 @@ export function renderProcessView(navigate) {
         </div>
         <div class="btn-row mt-md">
           <button class="btn btn-primary" id="btn-process-screener">${isFr ? 'Tester mon polygone sur la Carte Satellite →' : 'Test My Polygon on Satellite Map →'}</button>
-          <button class="btn btn-secondary" id="btn-process-pack">${isFr ? 'Préparer mon Dossier de conformité →' : 'Build My Compliance Pack →'}</button>
+          <button class="btn btn-secondary" id="btn-process-pack">${isFr ? 'Voir les exigences du dossier DDR →' : 'Explore DDS Dossier Requirements →'}</button>
         </div>
       </section>
 

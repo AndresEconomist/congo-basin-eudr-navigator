@@ -179,7 +179,7 @@ export function renderHomeView(navigate) {
             </button>
             <button class="ed-quiet-link" data-nav="walkthrough">
               ${renderUiIcon('clipboard', 'ed-quiet-svg')}
-              <span>${isFr ? 'Préparer mon dossier de conformité' : 'Build Practical Compliance Pack'}</span>
+              <span>${isFr ? 'Exigences probables d’un dossier DDR' : 'Explore DDS Dossier Requirements'}</span>
               ${renderUiIcon('arrowRight', 'ed-arrow-sm')}
             </button>
             <button class="ed-quiet-link" data-nav="screener">
