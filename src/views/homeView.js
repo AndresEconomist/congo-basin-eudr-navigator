@@ -1,0 +1,282 @@
+import { appState, ROLES, t, updateState } from '../state.js';
+import { COMMODITIES } from '../data/commodities.js';
+import { CONGO_BASIN_COUNTRIES, COUNTRY_FLAGS } from '../data/countries-legality.js';
+import { renderCommodityIcon, renderRoleIcon, renderUiIcon } from '../components/icons.js';
+
+function getLiveInsight(country, roleId, commodityKey, isFr) {
+  const isWood = commodityKey === 'wood';
+  const hasLogBan = isWood && (country.code === 'GA' || country.code === 'GQ');
+  const isStandard = country.riskTier === 'standard';
+
+  if (hasLogBan) {
+    return isFr
+      ? `${country.fr.name} interdit l’exportation de grumes brutes (bois transformés uniquement). ${isStandard ? 'Risque Standard : votre acheteur UE exigera une atténuation documentée (Art. 10/11).' : 'Risque Faible (Art. 13) : géolocalisation et légalité nationale restent 100 % obligatoires.'}`
+      : `${country.en.name} prohibits raw log exports (processed timber only). ${isStandard ? 'Standard Risk: your EU buyer will require documented Art. 10/11 risk mitigation.' : 'Low Risk (Art. 13): 100% GPS coordinates and national legality proof remain mandatory.'}`;
+  }
+
+  if (isStandard) {
+    return isFr
+      ? `${country.fr.name} est classé Risque Standard (3 % de contrôles UE) : au-delà des coordonnées GPS et permis, l’importateur UE doit documenter un plan d’atténuation des risques (Art. 10 & 11).`
+      : `${country.en.name} is Standard Risk (3% EU audit quota): beyond GPS plots and permits, the EU importer must document an Art. 10 & 11 risk mitigation plan.`;
+  }
+
+  if (roleId === 'importer') {
+    return isFr
+      ? `${country.fr.name} est classé Risque Faible (Art. 13) : l’atténuation Art. 10/11 est simplifiée en l’absence d’alerte, mais vous restez responsable de la géolocalisation et de la légalité dans TRACES-NT.`
+      : `${country.en.name} is Low Risk (Art. 13): Art. 10/11 mitigation is simplified when no red flags exist, but you remain legally liable for geolocation and legality in TRACES-NT.`;
+  }
+
+  return isFr
+    ? `${country.fr.name} est classé Risque Faible (Art. 13) : attention au « piège du risque faible » — 100 % des parcelles GPS et des 8 piliers de légalité nationale restent exigés par l’UE.`
+    : `${country.en.name} is Low Risk (Art. 13): watch the "Low-Risk Trap"—100% of plot GPS coordinates and national legality documents are still mandatory for EU entry.`;
+}
+
+export function renderHomeView(navigate) {
+  const isFr = appState.lang === 'fr';
+  const activeCountry = CONGO_BASIN_COUNTRIES.find((c) => c.code === appState.country) || CONGO_BASIN_COUNTRIES[0];
+  const activeRole = ROLES.find((r) => r.id === appState.role) || ROLES[1];
+  const activeCommodity = COMMODITIES.find((c) => c.key === (appState.commodity || 'wood')) || COMMODITIES[0];
+  const liveInsight = getLiveInsight(activeCountry, activeRole.id, activeCommodity.key, isFr);
+
+  const html = `
+    <!-- Section 1: Editorial Hero & 3 Core EUDR Rules -->
+    <section class="ed-hero">
+      <div class="ed-hero-copy">
+        <span class="ed-eyebrow">${isFr ? 'Bois du Bassin du Congo • Règlement (UE) 2023/1115' : 'Congo Basin Wood • EU Deforestation Regulation'}</span>
+        <h1>${isFr
+          ? 'Comprendre et préparer l’EUDR — sans le labyrinthe juridique'
+          : 'Understand & Prepare for EUDR—Without the Legal Maze'}</h1>
+        <p class="ed-hero-lead">${isFr
+          ? 'Un guide pratique pour les dirigeants et équipes conformité de la filière bois : découvrez ce que l’UE exige, ce que votre rôle doit fournir et comment éviter les blocages douaniers.'
+          : 'A practical guide for general managers and compliance teams across the wood value chain—see what EU customs expects, what your role must hand over, and how to prepare clean packs.'}</p>
+        <div class="ed-hero-actions">
+          <button class="btn-ed-primary" id="btn-scroll-personalizer">
+            ${isFr ? 'Personnaliser mon guide ↓' : 'Personalize My Guide ↓'}
+          </button>
+          <button class="btn-ed-ghost" data-nav="triage">
+            ${isFr ? 'Test d’exportation en 60 s →' : 'Take 60-Second Export Check →'}
+          </button>
+        </div>
+      </div>
+
+      <aside class="ed-rules-card">
+        <div class="ed-rules-eyebrow">${isFr ? 'Les 3 preuves exigées pour chaque envoi' : 'The 3 Rules Every Shipment Must Prove'}</div>
+        <div class="ed-rule-row">
+          <span class="ed-rule-num">01</span>
+          <div>
+            <strong>${isFr ? 'Zéro déforestation après le 31 déc. 2020' : 'Zero Deforestation After 31 Dec 2020'}</strong>
+            <p>${isFr ? 'Le bois ne doit provenir d’aucune terre déboisée ou dégradée après cette date butoir.' : 'Wood must come from land free of deforestation or forest degradation since the cutoff date.'}</p>
+          </div>
+        </div>
+        <div class="ed-rule-row">
+          <span class="ed-rule-num">02</span>
+          <div>
+            <strong>${isFr ? '100 % conforme aux lois du pays' : '100% National Legality'}</strong>
+            <p>${isFr ? 'Titres fonciers, permis de coupe, environnement, fiscalité, droit du travail et CLIP (FPIC).' : 'Land titles, cutting permits, environment, taxes, labour rights, and community consent (FPIC).'}</p>
+          </div>
+        </div>
+        <div class="ed-rule-row">
+          <span class="ed-rule-num">03</span>
+          <div>
+            <strong>${isFr ? 'Coordonnées GPS exactes des parcelles' : 'Exact Plot GPS Coordinates'}</strong>
+            <p>${isFr ? 'Point GPS (< 4 ha) ou polygone WGS84 fermé à 6 décimales (≥ 4 ha) dans TRACES-NT.' : 'Single GPS point (< 4 ha) or closed 6-decimal WGS84 polygon (≥ 4 ha) in TRACES-NT.'}</p>
+          </div>
+        </div>
+        <div class="ed-deadline-bar">
+          <strong>${isFr ? 'Calendrier UE :' : 'EU Enforcement:'}</strong>
+          ${isFr ? '30 déc. 2026 (Grandes/Moyennes) • 30 juin 2027 (PME)' : '30 Dec 2026 (Large/Medium) • 30 June 2027 (SMEs)'}
+        </div>
+      </aside>
+    </section>
+
+    <!-- Section 2: Guided 2-Step Personalizer -->
+    <section id="personalizer" class="ed-personalizer-band">
+      <div class="ed-band-head">
+        <div>
+          <span class="ed-eyebrow">${isFr ? 'Guide sur mesure' : 'Tailor Your Guide'}</span>
+          <h2>${isFr ? 'Adaptez les règles à votre pays et à votre rôle' : 'Adapt EUDR Rules to Your Country & Role'}</h2>
+        </div>
+        <div class="ed-risk-legend">
+          <span><i class="risk-dot low"></i> ${isFr ? 'Risque faible (GA, CG, CF)' : 'Low Risk (GA, CG, CF)'}</span>
+          <span><i class="risk-dot std"></i> ${isFr ? 'Risque standard (CM, CD, GQ)' : 'Standard Risk (CM, CD, GQ)'}</span>
+        </div>
+      </div>
+
+      <div class="ed-personalizer-grid">
+        <div class="ed-selector-surface">
+          <div>
+            <div class="ed-step-label">${isFr ? 'Étape 1 · Pays de récolte' : 'Step 1 · Country of Harvest'}</div>
+            <div class="ed-country-grid">
+              ${CONGO_BASIN_COUNTRIES.map((c) => `
+                <button class="ed-country-tile ${appState.country === c.code ? 'active' : ''}" data-country="${c.code}">
+                  <span class="ed-flag" aria-hidden="true">${COUNTRY_FLAGS[c.code] || ''}</span>
+                  <span class="ed-country-name">${c[appState.lang].name}</span>
+                  <i class="risk-dot ${c.riskTier === 'low' ? 'low' : 'std'}" title="${c[appState.lang].riskLabel}"></i>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="ed-step-label">${isFr ? 'Étape 2 · Votre rôle dans la filière bois' : 'Step 2 · Your Role in the Wood Chain'}</div>
+            <div class="ed-role-list">
+              ${ROLES.map((r) => `
+                <button class="ed-role-row ${appState.role === r.id ? 'active' : ''}" data-role="${r.id}">
+                  ${renderRoleIcon(r.id, 'ed-role-svg')}
+                  <div class="ed-role-copy">
+                    <strong>${t(r)}</strong>
+                    <span>${isFr ? r.cueFr : r.cueEn}</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="ed-commodity-bar">
+            <div class="ed-commodity-current">
+              ${renderCommodityIcon(activeCommodity.icon, 'inline-commodity-svg')}
+              <span>${isFr ? 'Produit actif :' : 'Active commodity:'} <strong>${activeCommodity[appState.lang].name}</strong></span>
+            </div>
+            <details class="ed-commodity-switcher">
+              <summary>${isFr ? 'Changer de matière première' : 'Switch commodity'}</summary>
+              <div class="commodity-pill-grid mt-xs">
+                ${COMMODITIES.map((cm) => `
+                  <button class="commodity-pill-btn ${activeCommodity.key === cm.key ? 'active' : ''}" data-commodity="${cm.key}">
+                    ${renderCommodityIcon(cm.icon, 'commodity-pill-svg')}
+                    <span>${cm[appState.lang].name}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <aside class="ed-start-card">
+          <div class="ed-start-context">
+            <span>${COUNTRY_FLAGS[activeCountry.code] || ''} ${activeCountry[appState.lang].name}</span>
+            <span class="ed-dark-badge ${activeCountry.riskTier === 'low' ? 'low' : 'std'}">
+              ${activeCountry.riskTier === 'low' ? (isFr ? 'Risque faible' : 'Low Risk') : (isFr ? 'Risque standard' : 'Standard Risk')}
+            </span>
+          </div>
+          <h3 class="ed-start-role">${activeRole[appState.lang]}</h3>
+          <div class="ed-insight-box">${liveInsight}</div>
+
+          <button class="btn-ed-start" data-nav="role">
+            <span>${isFr ? 'Commencer : Mes responsabilités & passation' : 'Start Here: My Role & Handover'}</span>
+            ${renderUiIcon('arrowRight', 'ed-arrow-svg')}
+          </button>
+
+          <div class="ed-secondary-links">
+            <button class="ed-quiet-link" data-nav="process">
+              ${renderUiIcon('compass', 'ed-quiet-svg')}
+              <span>${isFr ? 'Comment fonctionne l’EUDR (Douane → Parcelle)' : 'How EUDR Works (Border → Plot)'}</span>
+              ${renderUiIcon('arrowRight', 'ed-arrow-sm')}
+            </button>
+            <button class="ed-quiet-link" data-nav="triage">
+              ${renderUiIcon('checkFast', 'ed-quiet-svg')}
+              <span>${isFr ? 'Test d’exportation rapide (< 1 min)' : 'Quick Export Check (< 1 min)'}</span>
+              ${renderUiIcon('arrowRight', 'ed-arrow-sm')}
+            </button>
+            <button class="ed-quiet-link" data-nav="walkthrough">
+              ${renderUiIcon('clipboard', 'ed-quiet-svg')}
+              <span>${isFr ? 'Préparer mon dossier de conformité' : 'Build Practical Compliance Pack'}</span>
+              ${renderUiIcon('arrowRight', 'ed-arrow-sm')}
+            </button>
+            <button class="ed-quiet-link" data-nav="screener">
+              ${renderUiIcon('satellite', 'ed-quiet-svg')}
+              <span>${isFr ? 'Vérifier une parcelle sur carte satellite' : 'Check a Plot on Satellite Maps'}</span>
+              ${renderUiIcon('arrowRight', 'ed-arrow-sm')}
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 3: Open 3-Column Learning Journey -->
+    <section class="ed-pillars">
+      <div class="ed-pillars-grid">
+        <article class="ed-pillar-col">
+          <div class="ed-pillar-top">
+            <span class="ed-pillar-num">01</span>
+            ${renderUiIcon('compass', 'ed-pillar-icon')}
+          </div>
+          <h3>${isFr ? 'Comprendre sans jargon' : 'Learn in Plain Language'}</h3>
+          <p>${isFr
+            ? 'Suivez le parcours logique de la douane européenne jusqu’à la parcelle forestière et explorez les FAQ juridiques.'
+            : 'Follow the step-by-step path from EU customs backward to the forest plot, backed by a plain-language legal FAQ.'}</p>
+        </article>
+
+        <article class="ed-pillar-col">
+          <div class="ed-pillar-top">
+            <span class="ed-pillar-num">02</span>
+            ${renderUiIcon('satellite', 'ed-pillar-icon')}
+          </div>
+          <h3>${isFr ? 'Vérifier avant d’embarquer' : 'Verify Before Loading'}</h3>
+          <p>${isFr
+            ? 'Testez vos essences (CITES) en 60 secondes et comparez vos parcelles sur imagerie satellite fin-2020 vs actuelle.'
+            : 'Screen timber species against CITES in 60 seconds and check GeoJSON boundaries on free 2020 vs. Latest satellite imagery.'}</p>
+        </article>
+
+        <article class="ed-pillar-col">
+          <div class="ed-pillar-top">
+            <span class="ed-pillar-num">03</span>
+            ${renderUiIcon('fileText', 'ed-pillar-icon')}
+          </div>
+          <h3>${isFr ? 'Transmettre des dossiers propres' : 'Send Clean Packs, Not 500 MB Dumps'}</h3>
+          <p>${isFr
+            ? 'Remplacez les envois de 100 documents en vrac par une liste concrète adaptée à votre pays et aux lois officielles.'
+            : 'Replace overwhelming 100-document dumps with country-specific checklists and downloadable official forestry laws.'}</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Executive Trust & Legal Reference Strip -->
+    <section class="ed-trust-strip">
+      <div class="ed-trust-quote">
+        <blockquote class="ed-pull-quote">
+          ${isFr
+            ? '« Une parcelle de bois sans documentation n’a plus la même valeur pour un importateur qu’une parcelle accompagnée d’un dossier complet. Ce sont deux produits complètement différents sur le marché. »'
+            : '“A parcel of wood without documentation no longer has the same value for an importer as a parcel backed by legal harvest proof. A parcel without documents and a parcel with a full dossier are two completely different products on the market.”'}
+        </blockquote>
+        <div class="ed-trust-meta">
+          <span>${isFr ? '— Représentant des producteurs de bois tropicaux (Entretien 2.5)' : '— Tropical Timber Producer Representative (Industry Interview 2.5)'}</span>
+          <button class="btn-ed-link" data-nav="insights">${isFr ? 'Lire les 27 retours terrain →' : 'Read all 27 Field Insights →'}</button>
+        </div>
+      </div>
+
+      <div class="ed-trust-laws">
+        <div class="ed-eyebrow">${isFr ? 'Référence juridique officielle' : 'Official Legal Reference'}</div>
+        <h3>${isFr ? `Lois & traçabilité — ${activeCountry.fr.name}` : `National Laws — ${activeCountry.en.name}`}</h3>
+        <p class="muted">${activeCountry[appState.lang].lawTitle}</p>
+        <div class="link-row mt-xs">
+          ${activeCountry.links.slice(0, 2).map((l) => `
+            <a class="doc-link ${l.local ? 'local-pdf' : ''}" href="${l.url}" target="_blank" rel="noopener noreferrer">${isFr ? l.labelFr : l.labelEn} ↗</a>
+          `).join('')}
+        </div>
+        <button class="btn-ed-link mt-sm" data-nav="faq">${isFr ? 'Ouvrir les FAQ juridiques & les 6 codes forestiers →' : 'Open Legal FAQ & 6-Country Law Library →'}</button>
+      </div>
+    </section>
+  `;
+
+  const container = document.createElement('div');
+  container.className = 'view-home';
+  container.innerHTML = html;
+
+  container.querySelector('#btn-scroll-personalizer')?.addEventListener('click', () => {
+    container.querySelector('#personalizer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  container.querySelectorAll('[data-country]').forEach((btn) => {
+    btn.addEventListener('click', () => updateState({ country: btn.dataset.country }));
+  });
+  container.querySelectorAll('[data-role]').forEach((btn) => {
+    btn.addEventListener('click', () => updateState({ role: btn.dataset.role }));
+  });
+  container.querySelectorAll('[data-commodity]').forEach((btn) => {
+    btn.addEventListener('click', () => updateState({ commodity: btn.dataset.commodity }));
+  });
+  container.querySelectorAll('[data-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => navigate(btn.dataset.nav));
+  });
+
+  return container;
+}

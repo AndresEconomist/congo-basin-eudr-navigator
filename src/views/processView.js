@@ -1,0 +1,287 @@
+import { appState, ROLES } from '../state.js';
+import { CONGO_BASIN_COUNTRIES, COUNTRY_FLAGS } from '../data/countries-legality.js';
+import { INTERVIEW_EXCERPTS } from '../data/interview-excerpts.js';
+import { renderUiIcon } from '../components/icons.js';
+
+const SCENARIOS = [
+  {
+    id: 'integrated',
+    en: {
+      title: 'Integrated Concession + Mill',
+      flow: 'Own Forest Plot (UFA/CFAD) → Own Sawmill → Port → EU Importer',
+      geoRule: 'Simplest case: 1-to-1 link between the annual cutting block (AAC) polygon and each container.',
+      docs: 'AAC Permit, Management Plan, Carnet de chantier, Waybill (SIGIF II/SIVL), Mill entry/exit log, Export Declaration.',
+    },
+    fr: {
+      title: 'Concession intégrée + Scierie',
+      flow: 'Propre parcelle (UFA/CFAD) → Propre scierie → Port → Importateur UE',
+      geoRule: 'Cas le plus simple : lien direct 1 pour 1 entre le polygone de l’AAC et chaque conteneur.',
+      docs: 'Autorisation AAC, Plan d’aménagement, Carnet de chantier, Lettre de voiture (SIGIF II/SIVL), Registre entrée/sortie usine, Douane.',
+    },
+  },
+  {
+    id: 'multisource',
+    en: {
+      title: 'Multi-Source Sawmill',
+      flow: 'Concessions A, B & C → Independent Sawmill → Exporter → EU Importer',
+      geoRule: 'Logs from A, B, C must either be physically separated by batch OR all plots A+B+C must be declared in the DDS ("declaration in excess").',
+      docs: 'Every supplier’s valid GeoJSON + legality pack BEFORE logs enter the mill yard, plus mill batch segregation log.',
+    },
+    fr: {
+      title: 'Scierie multi-fournisseurs',
+      flow: 'Concessions A, B & C → Scierie indépendante → Exportateur → Importateur UE',
+      geoRule: 'Les grumes de A, B, C doivent être physiquement séparées par lot OU toutes les parcelles A+B+C doivent être déclarées (« déclaration par excès »).',
+      docs: 'GeoJSON valide + dossier de légalité de CHAQUE fournisseur AVANT l’entrée en parc, plus registre de lot en scierie.',
+    },
+  },
+  {
+    id: 'plywood',
+    en: {
+      title: 'Veneer / Plywood Mill',
+      flow: 'Face Veneer (Plot 1) + Core Veneer (Plots 2–5) → Plywood Press → EU',
+      geoRule: 'Because veneers are glued together, declare ALL contributing plots (1 through 5) in the DDS—100% of them must be deforestation-free and legal.',
+      docs: 'Production shift log linking glue/press batch IDs to all input log batches + GeoJSON for all plots + CITES check on face species.',
+    },
+    fr: {
+      title: 'Usine de placage / contreplaqué',
+      flow: 'Face (Parcelle 1) + Âme (Parcelles 2–5) → Presse contreplaqué → UE',
+      geoRule: 'Les placages étant collés ensemble, déclarez TOUTES les parcelles contributrices (1 à 5) dans la DDR — 100 % doivent être conformes.',
+      docs: 'Registre d’équipe liant le lot de presse aux lots de grumes + GeoJSON de toutes les parcelles + vérification CITES sur l’essence de face.',
+    },
+  },
+  {
+    id: 'sez',
+    en: {
+      title: 'Special Economic Zone (Nkok)',
+      flow: 'Multiple CFADs → SEZ Yard (TRACER Nkok) → Processing Mill → Port',
+      geoRule: 'SEZ processing does NOT erase plot origin. Maintain physical yard tags or TRACER batch links from concession to container.',
+      docs: 'TRACER / SNTBG gate-entry receipts, concession AAC & GeoJSON, SEZ transformation certificate, Gabon raw-log-ban compliance.',
+    },
+    fr: {
+      title: 'Zone Économique Spéciale (Nkok)',
+      flow: 'Plusieurs CFAD → Parc ZES (TRACER Nkok) → Usine → Port',
+      geoRule: 'La transformation en ZES n’efface pas l’origine : conservez le marquage physique ou les liens de lot TRACER jusqu’au conteneur.',
+      docs: 'Bons d’entrée TRACER / SNTBG, AAC & GeoJSON des concessions, certificat de transformation ZES, conformité interdiction grumes.',
+    },
+  },
+  {
+    id: 'hub',
+    en: {
+      title: 'Third-Country Hub',
+      flow: 'Congo Basin Forest → Transit/Factory (China, Vietnam, Turkey) → EU',
+      geoRule: 'Processing outside the EU does NOT reset EUDR obligations. The EU furniture/plywood buyer still needs the original Congo Basin plot GeoJSON.',
+      docs: 'Full upstream Congo Basin GeoJSON + national legality pack + chain-of-custody records through the third-country factory.',
+    },
+    fr: {
+      title: 'Hub pays tiers (Asie / Transit)',
+      flow: 'Forêt Bassin du Congo → Usine/Transit (Chine, Vietnam, Turquie) → UE',
+      geoRule: 'La transformation hors UE ne supprime pas l’EUDR. L’acheteur européen final exigera les polygones d’origine du Bassin du Congo.',
+      docs: 'GeoJSON d’origine Bassin du Congo + dossier de légalité national + chaîne de contrôle complète à travers l’usine tierce.',
+    },
+  },
+];
+
+export function renderProcessView(navigate) {
+  const isFr = appState.lang === 'fr';
+  const country = CONGO_BASIN_COUNTRIES.find((c) => c.code === appState.country) || CONGO_BASIN_COUNTRIES[0];
+  const activeRole = ROLES.find((r) => r.id === appState.role) || ROLES[1];
+  const isStd = country.riskTier === 'standard';
+  let activeScenario = appState.role === 'mill' ? 'multisource' : SCENARIOS[0].id;
+  let activeMixing = 'segregation';
+
+  const roleStage =
+    appState.role === 'importer'
+      ? 'border'
+      : appState.role === 'exporter' || appState.role === 'mill'
+      ? 'mill'
+      : 'plot';
+
+  const el = document.createElement('div');
+  el.className = 'view-process';
+
+  const render = () => {
+    const sc = SCENARIOS.find((s) => s.id === activeScenario) || SCENARIOS[0];
+    const exProcess = INTERVIEW_EXCERPTS.filter((e) => e.uses.includes('process')).slice(0, 2);
+
+    el.innerHTML = `
+      <div class="ed-page-head">
+        <div>
+          <span class="ed-eyebrow">${isFr ? 'Parcours inversé • Douane → Parcelle' : 'Backward Walkthrough • Border → Plot'}</span>
+          <div class="title-with-icon">
+            ${renderUiIcon('compass', 'header-svg')}
+            <h1>${isFr ? 'Comment fonctionne l’EUDR : de la douane UE à la parcelle' : 'How EUDR Works: Backward from EU Border to Forest Plot'}</h1>
+          </div>
+          <p>${isFr
+            ? `Adapté pour ${COUNTRY_FLAGS[country.code] || ''} <strong>${country.fr.name}</strong> (${isStd ? 'Risque standard' : 'Risque faible'}) · <strong>${activeRole.fr}</strong>`
+            : `Tailored for ${COUNTRY_FLAGS[country.code] || ''} <strong>${country.en.name}</strong> (${isStd ? 'Standard Risk' : 'Low Risk'}) · <strong>${activeRole.en}</strong>`}</p>
+        </div>
+      </div>
+
+      <!-- Horizontal Backward Stepper -->
+      <div class="ed-stepper mb-md">
+        <a href="#proc-border" class="ed-stepper-item ${roleStage === 'border' ? 'active' : ''}">
+          <span class="ed-stepper-num">01</span>
+          <div>
+            <strong>${isFr ? 'Douane UE' : 'EU Customs'}</strong>
+            ${roleStage === 'border' ? `<small class="you-badge">${isFr ? 'Vous êtes ici' : 'You are here'}</small>` : ''}
+          </div>
+        </a>
+        <span class="ed-stepper-arrow" aria-hidden="true">←</span>
+        <a href="#proc-risk" class="ed-stepper-item">
+          <span class="ed-stepper-num">02</span>
+          <div><strong>${isStd ? (isFr ? 'Plan de risque' : 'Risk Plan') : (isFr ? 'Art. 13 Simplifié' : 'Art. 13 Simplified')}</strong></div>
+        </a>
+        <span class="ed-stepper-arrow" aria-hidden="true">←</span>
+        <a href="#proc-mill" class="ed-stepper-item ${roleStage === 'mill' ? 'active' : ''}">
+          <span class="ed-stepper-num">03</span>
+          <div>
+            <strong>${isFr ? 'Export & Scierie' : 'Exporter & Mill'}</strong>
+            ${roleStage === 'mill' ? `<small class="you-badge">${isFr ? 'Vous êtes ici' : 'You are here'}</small>` : ''}
+          </div>
+        </a>
+        <span class="ed-stepper-arrow" aria-hidden="true">←</span>
+        <a href="#proc-plot" class="ed-stepper-item ${roleStage === 'plot' ? 'active' : ''}">
+          <span class="ed-stepper-num">04</span>
+          <div>
+            <strong>${isFr ? 'Parcelle GPS' : 'Forest Plot'}</strong>
+            ${roleStage === 'plot' ? `<small class="you-badge">${isFr ? 'Vous êtes ici' : 'You are here'}</small>` : ''}
+          </div>
+        </a>
+      </div>
+
+      <!-- Stage A: Open 3-Column Hairline Strip -->
+      <section id="proc-border" class="ed-proc-strip mb-md">
+        <div class="ed-step-label">${renderUiIcon('shield', 'inline-icon')} ${isFr ? '01 · À la frontière de l’UE (Douane & Autorité compétente)' : '01 · At the EU Border (Customs & Competent Authority)'}</div>
+        <div class="ed-pillars-grid" style="padding-top:16px">
+          <div class="ed-pillar-col">
+            <h3>${isFr ? 'Référence DDR (Case 44 DAU)' : 'DDS Reference (SAD Box 44)'}</h3>
+            <p>${isFr
+              ? 'L’importateur UE soumet une Déclaration de Diligence Raisonnée (DDR) dans TRACES-NT. Sans référence DDR valide, la douane bloque le conteneur.'
+              : 'The EU Importer submits a Due Diligence Statement (DDS) in TRACES-NT. Without a valid DDS Reference Number, customs holds the container.'}</p>
+          </div>
+          <div class="ed-pillar-col">
+            <h3>${isFr ? 'Responsabilité de l’Opérateur UE' : 'EU Operator Liability'}</h3>
+            <p>${isFr
+              ? 'L’Opérateur UE est responsable devant la loi (amendes jusqu’à 4 % du CA UE). C’est pourquoi il exige vos preuves AVANT l’embarquement.'
+              : 'The EU Operator bears legal liability (fines up to 4% of EU turnover). That is why they demand your complete data pack BEFORE loading.'}</p>
+          </div>
+          <div class="ed-pillar-col">
+            <h3>${isFr ? 'Contrôles & Permis CITES' : 'Risk Audits & CITES Permits'}</h3>
+            <p>${isFr
+              ? `L’autorité contrôle ${isStd ? '3 % des volumes (Risque standard)' : '1 % des volumes (Risque faible)'}, et vérifie tout permis CITES Annexe II.`
+              : `Authorities audit ${isStd ? '3% of volumes (Standard Risk)' : '1% of volumes (Low Risk)'}, plus CITES Appendix II Import/Export permits if listed.`}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage B: Tinted Country Risk Band -->
+      <section id="proc-risk" class="card mb-md ${isStd ? 'risk-banner-std' : 'risk-banner-low'}">
+        <div class="ed-step-label">${renderUiIcon(isStd ? 'alert' : 'shield', 'inline-icon')} ${isStd
+          ? (isFr ? `02 · Plan de gestion des risques (${country.fr.name} — Risque Standard)` : `02 · Risk Management Plan (${country.en.name} — Standard Risk)`)
+          : (isFr ? `02 · Diligence simplifiée (${country.fr.name} — Risque Faible, Art. 13)` : `02 · Simplified Due Diligence (${country.en.name} — Low Risk, Art. 13)`)}</div>
+        ${isStd ? `
+          <p class="mt-xs">${isFr
+            ? `Comme ${country.fr.name} est classé Risque Standard, l’opérateur UE doit documenter une atténuation (Art. 10 & 11) avant de déposer la DDR :`
+            : `Because ${country.en.name} is Standard Risk, the EU Operator must document Art. 10 & 11 risk mitigation before filing the DDS:`}</p>
+          <div class="stage-grid">
+            <div class="mini-box"><strong>${isFr ? '1. Pré-contrôle satellite' : '1. Satellite Pre-Screening'}</strong><p>${isFr ? '0 ha de perte post-2020 avant embarquement.' : '0 ha post-2020 loss before loading.'}</p></div>
+            <div class="mini-box"><strong>${isFr ? '2. Preuve sociale & CLIP' : '2. Independent FPIC Proof'}</strong><p>${isFr ? 'PV de consultation communautaire signés.' : 'Signed community consultation minutes.'}</p></div>
+            <div class="mini-box"><strong>${isFr ? '3. Fiscalité & volumes' : '3. Tax & Volume Checks'}</strong><p>${isFr ? 'Quitus fiscaux + bilans entrée/sortie usine.' : 'Tax receipts + mill input/output checks.'}</p></div>
+          </div>
+        ` : `
+          <p class="mt-xs">${isFr
+            ? `${country.fr.name} bénéficie de l’Art. 13 (pas d’atténuation Art. 10/11 sauf alerte rouge). Piège à éviter : 100 % des parcelles GPS et des 8 piliers de légalité restent obligatoires.`
+            : `${country.en.name} qualifies for Art. 13 (no formal Art. 10/11 mitigation unless red flags appear). Watch the trap: 100% GPS coordinates and all 8 national legality pillars remain mandatory.`}</p>
+        `}
+      </section>
+
+      <!-- Stage C: 50/50 Split (Scenarios vs Mixing Rules) -->
+      <section id="proc-mill" class="ed-proc-split mb-md">
+        <div class="card">
+          <div class="ed-step-label">${renderUiIcon('truck', 'inline-icon')} ${isFr ? '03A · Scénarios d’approvisionnement' : '03A · Supply Chain Scenarios'}</div>
+          <div class="tab-pills">
+            ${SCENARIOS.map((s) => `
+              <button class="pill-btn ${s.id === activeScenario ? 'active' : ''}" data-sc="${s.id}">${s[appState.lang].title}</button>
+            `).join('')}
+          </div>
+          <div class="scenario-box">
+            <div class="flow-line">${sc[appState.lang].flow}</div>
+            <p><strong>${isFr ? 'Règle GPS :' : 'Geolocation Rule:'}</strong> ${sc[appState.lang].geoRule}</p>
+            <p class="mb-0"><strong>${isFr ? 'Documents requis :' : 'Required Documents:'}</strong> ${sc[appState.lang].docs}</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="ed-step-label">${renderUiIcon('layers', 'inline-icon')} ${isFr ? '03B · Règles de mélange en scierie' : '03B · Mill Mixing & Traceability Rules'}</div>
+          <div class="tab-pills">
+            <button class="pill-btn ${activeMixing === 'segregation' ? 'active' : ''}" data-mix="segregation">${isFr ? '✓ Ségrégation physique' : '✓ Physical Segregation'}</button>
+            <button class="pill-btn ${activeMixing === 'excess' ? 'active' : ''}" data-mix="excess">${isFr ? '✓ Déclaration par excès' : '✓ Declaration in Excess'}</button>
+            <button class="pill-btn ${activeMixing === 'massbalance' ? 'active' : ''}" data-mix="massbalance">${isFr ? '✕ Bilan massique' : '✕ Mass Balance'}</button>
+          </div>
+          <div class="mixing-explain">
+            ${activeMixing === 'segregation' ? (isFr
+              ? '<p><strong>Ségrégation physique (Recommandé) :</strong> Séparez physiquement les grumes et séries de sciage par parcelle ou lot. Chaque conteneur pointe exactement vers ses parcelles d’origine.</p>'
+              : '<p><strong>Physical Segregation (Recommended):</strong> Keep logs and mill runs physically separated by plot or batch. Each container links cleanly to its exact origin polygon(s).</p>')
+            : activeMixing === 'excess' ? (isFr
+              ? '<p><strong>Déclaration par excès (FAQ 1.18) :</strong> Si un parc ou une presse mélange des lots, déclarez <em>toutes</em> les parcelles contributrices — à condition que 100 % soient tracées, légales et sans déforestation.</p>'
+              : '<p><strong>Declaration in Excess (FAQ 1.18):</strong> When a mill pond or veneer line mixes batches, declare <em>all</em> contributing plots in the DDS—provided 100% are traced, legal, and deforestation-free.</p>')
+            : (isFr
+              ? '<p class="text-danger"><strong>Bilan massique INTERDIT :</strong> Il est illégal de mélanger du bois conforme avec du bois d’origine inconnue puis d’exporter une fraction « équivalente » vers l’UE.</p>'
+              : '<p class="text-danger"><strong>Mass Balance BANNED:</strong> Mixing compliant timber with unknown-origin timber and claiming a percentage as "EUDR-compliant" is strictly illegal under EUDR.</p>')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage D: Plot Level Visual Comparison -->
+      <section id="proc-plot" class="card mb-md">
+        <div class="ed-step-label">${renderUiIcon('mapPin', 'inline-icon')} ${isFr ? '04 · Jusqu’à la parcelle forestière (Cartes GPS & Permis)' : '04 · Back to the Forest Plot (Geo-Mapping & Permits)'}</div>
+        <div class="stage-grid">
+          <div class="mini-box">
+            <strong>${isFr ? 'Parcelle < 4 hectares → Point GPS' : 'Plot < 4 hectares → GPS Point'}</strong>
+            <p>${isFr ? 'Un seul point [longitude, latitude] à 6 décimales (WGS84 / EPSG:4326) suffit.' : 'A single [longitude, latitude] coordinate with 6 decimals (WGS84 / EPSG:4326) is sufficient.'}</p>
+          </div>
+          <div class="mini-box">
+            <strong>${isFr ? 'Parcelle ≥ 4 hectares → Polygone fermé' : 'Plot ≥ 4 hectares → Closed Polygon'}</strong>
+            <p>${isFr ? 'Polygone fermé à 6 décimales, sans trous, sans croisement de lignes, ≤ 25 Mo.' : 'Closed polygon with 6 decimals, no holes/doughnuts, no crossing lines, ≤ 25 MB.'}</p>
+          </div>
+          <div class="mini-box">
+            <strong>${isFr ? 'Permis & Légalité (Art. 2(40))' : 'Permits & Legality (Art. 2(40))'}</strong>
+            <p>${isFr ? 'Titre forestier, Plan d’aménagement, AAC, EIES, impôts, CNPS, CLIP et lettre de voiture.' : 'Forest title, Management Plan, AAC, ESIA, tax & social receipts, FPIC, and waybill.'}</p>
+          </div>
+        </div>
+        <div class="btn-row mt-md">
+          <button class="btn btn-primary" id="btn-process-screener">${isFr ? 'Tester mon polygone sur la Carte Satellite →' : 'Test My Polygon on Satellite Map →'}</button>
+          <button class="btn btn-secondary" id="btn-process-pack">${isFr ? 'Préparer mon Dossier de conformité →' : 'Build My Compliance Pack →'}</button>
+        </div>
+      </section>
+
+      <details class="drawer-card">
+        <summary>${renderUiIcon('quote', 'inline-icon')} ${isFr ? 'Réalité terrain (Entretiens filière)' : 'Field Reality (Industry Interviews)'}</summary>
+        ${exProcess.map((ex) => `
+          <div class="excerpt-mini">
+            <p>${ex[appState.lang].quote}</p>
+            <small><strong>${ex[appState.lang === 'fr' ? 'cohortFr' : 'cohortEn']}:</strong> ${ex[appState.lang].takeaway}</small>
+          </div>
+        `).join('')}
+      </details>
+    `;
+
+    el.querySelectorAll('[data-sc]').forEach((b) => {
+      b.addEventListener('click', () => {
+        activeScenario = b.dataset.sc;
+        render();
+      });
+    });
+    el.querySelectorAll('[data-mix]').forEach((b) => {
+      b.addEventListener('click', () => {
+        activeMixing = b.dataset.mix;
+        render();
+      });
+    });
+    el.querySelector('#btn-process-screener')?.addEventListener('click', () => navigate('screener'));
+    el.querySelector('#btn-process-pack')?.addEventListener('click', () => navigate('walkthrough'));
+  };
+
+  render();
+  return el;
+}
