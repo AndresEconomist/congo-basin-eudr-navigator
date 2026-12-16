@@ -66,11 +66,11 @@ export function renderHomeView(navigate) {
             controls
             playsinline
             preload="metadata"
-            poster="${baseUrl}video/poster.jpg"
+            poster="${baseUrl}video/${isFr ? 'poster-fr.jpg' : 'poster.jpg'}"
           >
-            <source src="${baseUrl}video/eudr-explainer.webm" type="video/webm" />
-            <source src="${baseUrl}video/eudr-explainer.mp4" type="video/mp4" />
-            <track kind="subtitles" srclang="en" label="English" src="${baseUrl}video/captions.vtt" />
+            <source src="${baseUrl}video/${isFr ? 'eudr-explainer-fr.webm' : 'eudr-explainer.webm'}" type="video/webm" />
+            <source src="${baseUrl}video/${isFr ? 'eudr-explainer-fr.mp4' : 'eudr-explainer.mp4'}" type="video/mp4" />
+            ${isFr ? '' : `<track kind="subtitles" srclang="en" label="English" src="${baseUrl}video/captions.vtt" />`}
           </video>
         </div>
 
