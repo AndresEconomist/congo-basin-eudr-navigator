@@ -16,8 +16,8 @@ function getLiveInsight(country, roleId, commodityKey, isFr) {
 
   if (isStandard) {
     return isFr
-      ? `${country.fr.name} est classé Risque Standard (3 % de contrôles UE) : au-delà des coordonnées GPS et permis, l’importateur UE doit documenter un plan d’atténuation des risques (Art. 10 & 11).`
-      : `${country.en.name} is Standard Risk (3% EU audit quota): beyond GPS plots and permits, the EU importer must document an Art. 10 & 11 risk mitigation plan.`;
+      ? `${country.fr.name} est classé Risque Standard (≥ 3 % des opérateurs UE contrôlés par an, Art. 16) : au-delà des coordonnées GPS et permis, l’importateur UE doit documenter un plan d’atténuation des risques (Art. 10 & 11).`
+      : `${country.en.name} is Standard Risk (≥ 3% of EU operators inspected/yr, Art. 16): beyond GPS plots and permits, the EU importer must document an Art. 10 & 11 risk mitigation plan.`;
   }
 
   if (roleId === 'importer') {
@@ -100,8 +100,10 @@ export function renderHomeView(navigate) {
             </div>
           </div>
           <div class="ed-deadline-bar">
-            <strong>${isFr ? 'Calendrier UE :' : 'EU Enforcement:'}</strong>
-            ${isFr ? '30 déc. 2026 (Grandes/Moyennes) • 30 juin 2027 (PME)' : '30 Dec 2026 (Large/Medium) • 30 June 2027 (SMEs)'}
+            <strong>${isFr ? 'Calendrier UE (Art. 38) :' : 'EU Enforcement (Art. 38):'}</strong>
+            ${isFr
+              ? '30 déc. 2026 (tous les bois couverts par l’ex-RBUE & grandes/moyennes entreprises) • 30 juin 2027 (micro/petites entreprises — produits hors ex-RBUE uniquement)'
+              : '30 Dec 2026 (all EUTR-covered timber & Large/Medium operators) • 30 June 2027 (Micro/Small operators — non-EUTR products only)'}
           </div>
         </div>
       </aside>
@@ -258,7 +260,7 @@ export function renderHomeView(navigate) {
         </blockquote>
         <div class="ed-trust-meta">
           <span>${isFr ? '— Représentant des producteurs de bois tropicaux (Entretien 2.5)' : '— Tropical Timber Producer Representative (Industry Interview 2.5)'}</span>
-          <button class="btn-ed-link" data-nav="insights">${isFr ? 'Lire les 27 retours terrain →' : 'Read all 27 Field Insights →'}</button>
+          <button class="btn-ed-link" data-nav="insights">${isFr ? 'Lire les 20 retours terrain →' : 'Read all 20 Field Insights →'}</button>
         </div>
       </div>
 

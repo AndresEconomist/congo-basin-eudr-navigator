@@ -44,6 +44,13 @@ export function computeWalkthroughGaps(state) {
           ? `Permis Export CITES + Permis Import UE obligatoires pour ${wt.customCites.scientificName}`
           : `Mandatory Origin CITES Export Permit + EU Import Permit for ${wt.customCites.scientificName}`,
       });
+    } else if (wt.customCites.status === 'unverified') {
+      gaps.push({
+        owner: isFr ? 'Exportateur & Importateur UE' : 'Exporter & EU Importer',
+        item: isFr
+          ? `Vérifier le nom scientifique exact et le statut CITES de « ${wt.customCites.scientificName} » sur Species+`
+          : `Verify exact scientific name and CITES status for “${wt.customCites.scientificName}” on Species+`,
+      });
     }
   } else if (isWood && species.citesAppendix === 'II') {
     gaps.push({
@@ -133,7 +140,7 @@ export function renderWalkthroughView(navigate) {
         <div class="ed-step-label">${renderUiIcon('book', 'inline-icon')} ${isFr ? 'Ce que l’EUDR exige en général → Pièces correspondantes' : 'What EUDR Requires in General → Matching Paperwork'}</div>
         <div class="wt-intro-grid mt-xs">
           <div class="mini-box">
-            <strong>${isFr ? '1. Zéro déforestation (Art. 3(a))' : '1. Zero Deforestation (Art. 3(a))'}</strong>
+            <strong>${isFr ? '1. Zéro déforestation & dégradation (Art. 3(a) & 2(13)(b))' : '1. Zero Deforestation & Degradation (Art. 3(a) & 2(13)(b))'}</strong>
             <p>${isFr ? 'Preuves typiques : synthèse d’analyse satellite fin-2020 vs actuel, et registres de ségrégation des lots en usine.' : 'Likely paperwork: 2020 vs. Latest satellite screening summary and mill batch segregation records.'}</p>
           </div>
           <div class="mini-box">
@@ -142,7 +149,7 @@ export function renderWalkthroughView(navigate) {
           </div>
           <div class="mini-box">
             <strong>${isFr ? '3. Géolocalisation & Produit (Art. 9)' : '3. Geolocation & Product Info (Art. 9)'}</strong>
-            <p>${isFr ? 'Preuves typiques : GeoJSON WGS84 à 6 décimales (point < 4 ha, polygone ≥ 4 ha), noms scientifiques et permis CITES si listés.' : 'Likely paperwork: 6-decimal WGS84 GeoJSON (point < 4 ha, polygon ≥ 4 ha), scientific names, and CITES permits if listed.'}</p>
+            <p>${isFr ? 'Preuves typiques : GeoJSON WGS84 à ≥ 6 décimales (point ≤ 4 ha, polygone > 4 ha), noms scientifiques, période de récolte et permis CITES si listés.' : 'Likely paperwork: ≥ 6-decimal WGS84 GeoJSON (point ≤ 4 ha, polygon > 4 ha), scientific names, harvest date/range, and CITES permits if listed.'}</p>
           </div>
         </div>
       </section>
@@ -174,8 +181,8 @@ export function renderWalkthroughView(navigate) {
                   <div class="mini-box" style="margin-top:0.5rem;">
                     <strong>${isFr ? 'Exemple (bois scié du Bassin du Congo) :' : 'Example (Congo Basin sawnwood):'}</strong>
                     <div class="muted mt-xs">${isFr
-                      ? 'Code SH / NC : <code>4407 29 60</code> · Description : <em>Planches de Sapelli séchées au séchoir</em> · Nom scientifique : <em>Entandrophragma cylindricum</em> · Quantité : <strong>18 500 kg</strong> (masse nette) · <strong>25,0 m³</strong> (unité supplémentaire)'
-                      : 'HS / CN Code: <code>4407 29 60</code> · Description: <em>Kiln-dried Sapelli sawnwood planks</em> · Scientific name: <em>Entandrophragma cylindricum</em> · Quantity: <strong>18,500 kg</strong> (net mass) · <strong>25.0 m³</strong> (supplementary unit)'}</div>
+                      ? 'Code SH / NC : <code>4407 27 99</code> (sous-position dédiée Sapelli <code>4407 27</code>) · Description : <em>Planches de Sapelli séchées au séchoir</em> · Nom scientifique : <em>Entandrophragma cylindricum</em> · Quantité : <strong>18 500 kg</strong> (masse nette) · <strong>25,0 m³</strong> (unité supplémentaire)'
+                      : 'HS / CN Code: <code>4407 27 99</code> (dedicated Sapelli subheading <code>4407 27</code>) · Description: <em>Kiln-dried Sapelli sawnwood planks</em> · Scientific name: <em>Entandrophragma cylindricum</em> · Quantity: <strong>18,500 kg</strong> (net mass) · <strong>25.0 m³</strong> (supplementary unit)'}</div>
                   </div>
                 </div>
                 <blockquote class="quote-callout mt-sm">
@@ -186,7 +193,7 @@ export function renderWalkthroughView(navigate) {
                   <p>${isFr
                     ? '« Un autre grand sujet d’inquiétude concerne les licences CITES : même avec un permis d’exportation du pays d’origine, il faut aussi un permis d’importation UE — les autorités refont l’étude et cela prend des semaines ou des mois jusqu’à l’expiration du permis d’exportation. »'
                     : '“Another big worry is the CITES license: even when you have an export license from the origin country, you also need an EU import permit—and national authorities repeat the study work, ask for additional information, and it takes weeks and months until the export license expires.”'}</p>
-                  <cite>— ${isFr ? 'Fédération nationale européenne du bois (Entretien 4.4) · Utilisez le nom botanique exact (OEPP) pour éviter tout blocage douanier.' : 'European National Timber Association Representative (Interview 4.4) · Always use exact EPPO scientific names to avoid customs holds.'}</cite>
+                  <cite>— ${isFr ? 'Fédération nationale européenne du bois (Entretien 4.4) · Déclarez toujours le nom botanique latin exact (Art. 9(1)(a)) pour éviter tout blocage douanier.' : 'European National Timber Association Representative (Interview 4.4) · Always declare the exact Latin botanical scientific name (Art. 9(1)(a)) to avoid customs holds.'}</cite>
                 </blockquote>
               ` : `
                 <div class="info-banner mb-sm">
@@ -289,11 +296,17 @@ export function renderWalkthroughView(navigate) {
                     </label>
                   `).join('')}
                 </div>
+                <div class="info-banner mt-sm">
+                  <strong>${isFr ? 'Opérateurs UE non-PME (Art. 11(2) & Art. 12(3)) :' : 'Non-SME EU Operators (Art. 11(2) & Art. 12(3)):'}</strong>
+                  ${isFr
+                    ? 'Les opérateurs UE non-PME doivent en outre désigner un responsable conformité au niveau de la direction, mettre en place une fonction d’audit indépendant (Art. 11(2)) et publier un rapport annuel sur leur système de diligence raisonnée (Art. 12(3)).'
+                    : 'Non-SME EU operators must additionally appoint a management-level compliance officer, maintain an independent audit function (Art. 11(2)), and publish an annual public report on their due diligence system (Art. 12(3)).'}
+                </div>
               ` : `
                 <div class="info-banner">
                   ${isFr
-                    ? `${country.fr.name} est classé Risque Faible (Art. 13) : l’atténuation Art. 10/11 est dispensée uniquement s’il n’y a aucune alerte de déforestation, CITES ou contournement. Géolocalisation et documents ci-dessus restent 100 % obligatoires.`
-                    : `${country.en.name} is Low Risk (Art. 13): Art. 10/11 mitigation is waived only when no red flags or circumvention risks exist. 100% geolocation and the documents above remain mandatory.`}
+                    ? `${country.fr.name} est classé Risque Faible (Art. 13) : l’atténuation Art. 10/11 est dispensée uniquement s’il n’y a aucune alerte de déforestation, dégradation, CITES ou contournement. Géolocalisation et documents ci-dessus restent 100 % obligatoires (et les opérateurs UE non-PME restent soumis au rapport annuel Art. 12(3)).`
+                    : `${country.en.name} is Low Risk (Art. 13): Art. 10/11 mitigation is waived only when no red flags, degradation alerts, or circumvention risks exist. 100% geolocation and the documents above remain mandatory (and non-SME EU operators remain subject to Art. 12(3) annual public reporting).`}
                 </div>
               `}
             </div>
@@ -314,6 +327,10 @@ export function renderWalkthroughView(navigate) {
                 `).join('')}
               </ul>
             ` : `<p class="muted">${isFr ? 'Aucune parcelle enregistrée depuis la carte satellite.' : 'No plots saved from the Satellite Map yet.'}</p>`}
+            <label class="check-item mt-xs" style="margin-bottom:0.4rem;">
+              <input type="checkbox" id="wt-has-geo" ${wt.hasGeoJson ? 'checked' : ''} />
+              <span>${isFr ? 'J’ai déjà un fichier GeoJSON WGS84 (≥ 6 décimales) prêt' : 'I already have verified WGS84 GeoJSON (≥ 6 decimals) ready'}</span>
+            </label>
             <button class="btn btn-secondary btn-sm mt-xs" id="wt-goto-screener">${isFr ? '+ Vérifier / Ajouter une parcelle' : '+ Screen / Add Plot'}</button>
           </section>
 
@@ -371,6 +388,10 @@ export function renderWalkthroughView(navigate) {
           },
         });
       });
+    });
+
+    el.querySelector('#wt-has-geo')?.addEventListener('change', (e) => {
+      updateState({ walkthrough: { ...wt, hasGeoJson: e.target.checked } });
     });
 
     el.querySelector('#wt-goto-screener').addEventListener('click', () => navigate('screener'));

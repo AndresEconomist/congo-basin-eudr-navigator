@@ -148,10 +148,10 @@ export function renderScreenerView(navigate) {
         </div>
 
         <div class="screener-disclosure mt-xs" style="margin-bottom:0">
-          <strong>${isFr ? 'Avertissement (FAQ EUDR 9.10) :' : 'Disclosure (EUDR FAQ 9.10):'}</strong>
+          <strong>${isFr ? 'Avertissement (Art. 10(2) & Orientations EUDR 3e éd., 2026) :' : 'Disclosure (EUDR Art. 10(2) & Guidance 3rd Ed., 2026):'}</strong>
           ${isFr
-            ? 'Données satellites publiques gratuites (EOX Sentinel-2, Esri Wayback, GFW) à titre indicatif uniquement — une vérification terrain et juridique reste indispensable.'
-            : 'Free public satellite data (EOX Sentinel-2, Esri Wayback, GFW) for illustration & early screening only; qualified staff and ground verification are still required.'}
+            ? 'Données satellites publiques gratuites (EOX Sentinel-2, Esri Wayback, GFW) à titre indicatif uniquement — non contraignantes juridiquement ; une vérification terrain, de la dégradation forestière et de la légalité reste indispensable.'
+            : 'Free public satellite data (EOX Sentinel-2, Esri Wayback, GFW) for illustration & early screening only—not legally binding; qualified staff, forest degradation review, and legality verification remain mandatory.'}
         </div>
       </section>
     </div>

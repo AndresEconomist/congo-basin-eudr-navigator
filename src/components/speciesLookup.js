@@ -69,13 +69,16 @@ export function mountSpeciesLookup(containerEl, { initialValue = '', initialResu
     const cls =
       res.status === 'prohibited'
         ? 'alert-danger'
-        : res.status === 'permit_required'
+        : res.status === 'permit_required' || res.status === 'unverified'
         ? 'alert-warn'
         : 'alert-ok';
     resultEl.className = `species-api-result species-alert ${cls} mt-xs`;
     resultEl.innerHTML = `
       <div><strong>${res[appState.lang]}</strong></div>
-      <div class="muted mt-xs" style="font-size:11.5px">${isFr ? 'Source :' : 'Source:'} ${res.source}</div>
+      <div class="muted mt-xs" style="font-size:11.5px">
+        ${isFr ? 'Source :' : 'Source:'} ${res.source}
+        ${res.status === 'unverified' ? ` · <a href="https://speciesplus.net/" target="_blank" rel="noopener noreferrer">${isFr ? 'Vérifier sur Species+ ↗' : 'Check on Species+ ↗'}</a>` : ''}
+      </div>
     `;
   };
 

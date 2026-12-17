@@ -8,41 +8,41 @@ export const ROLE_RESPONSIBILITIES = {
     en: {
       headline: 'EU Operator / Importer — Legal Accountability & TRACES-NT Filing',
       summary:
-        'You place the timber on the EU market for the first time. EU Customs checks your Due Diligence Statement (DDS) Reference Number in SAD Box 44, and you hold legal responsibility (up to 4% EU turnover fines).',
+        'You place the timber on the EU market for the first time. EU Customs checks your Due Diligence Statement (DDS) Reference Number in SAD Box 44, and you hold full legal responsibility (maximum fines set at least at 4% of EU annual turnover, plus confiscation & market bans under Art. 25).',
       collectUpstream: [
-        'Clean WGS84 GeoJSON (6 decimals) for every plot contributing to the shipment',
-        'Exact scientific names (EPPO) & HS codes, plus CITES Import + Export permits if listed',
+        'Clean WGS84 GeoJSON (≥ 6 decimals, polygons for plots > 4 ha) for every plot contributing to the shipment',
+        'Exact botanical scientific names (Art. 9(1)(a)), HS/CN codes, harvest date/time range (Art. 9(1)(d)), plus CITES Export + EU Import permits if listed',
         'Targeted national legality summary pack (not a 500 MB unindexed dump)',
-        'Satellite pre-screening confirmation (zero deforestation after 31 Dec 2020)',
+        'Evidence of zero deforestation AND zero forest degradation after 31 Dec 2020 (Art. 2(13)(b))',
       ],
       doInHouse: [
-        'Verify GeoJSON geometry & cross-check plots against deforestation alerts',
-        'Complete Art. 10/11 risk assessment & mitigation if sourcing from Standard-Risk countries',
-        'Submit the DDS in TRACES-NT BEFORE customs clearance & archive records for 5 years',
+        'Verify GeoJSON geometry & cross-check plots against deforestation/degradation alerts',
+        'Complete Art. 10/11 risk assessment & mitigation for Standard-Risk origins (non-SME operators must also appoint a management-level compliance officer, independent audit function under Art. 11(2), and publish an annual report under Art. 12(3))',
+        'Submit the DDS in TRACES-NT BEFORE customs clearance & archive all evidence for 5 years (note: customs release is NOT proof of EUDR compliance, Art. 26(10))',
       ],
       handoverDownstream: [
-        'TRACES-NT DDS Reference Number & Verification Number to your customs broker & EU buyers',
-        'Keep downstream EU traders updated so they can pass on the reference (Art. 5)',
+        'Provide the TRACES-NT DDS Reference Number to your customs broker (SAD Box 44) and your immediate (first) downstream EU buyer (who archives it for 5 years)',
+        'Post-Reg. (EU) 2025/2650 (Art. 4(7) & Art. 5): Downstream operators/traders do NOT submit a DDS or pass DDS references further down the chain (subsequent actors keep direct B2B supplier/customer identities; non-SME downstream actors register in TRACES-NT). Downstream re-exports use a dedicated TARIC code (Art. 26(4)).',
       ],
     },
     fr: {
       headline: 'Opérateur / Importateur UE — Responsabilité légale & dépôt TRACES-NT',
       summary:
-        'Vous mettez le bois sur le marché de l’UE pour la première fois. La douane vérifie votre numéro de référence DDR en case 44 du DAU, et vous portez la responsabilité légale (amendes jusqu’à 4 % du CA UE).',
+        'Vous mettez le bois sur le marché de l’UE pour la première fois. La douane vérifie votre numéro de référence DDR en case 44 du DAU, et vous portez la responsabilité légale (amendes maximales d’au moins 4 % du CA annuel UE, plus confiscation et interdictions selon l’Art. 25).',
       collectUpstream: [
-        'GeoJSON WGS84 propre (6 décimales) pour chaque parcelle du lot',
-        'Noms scientifiques exacts (OEPP) & codes SH, plus permis CITES Import + Export si listé',
+        'GeoJSON WGS84 propre (≥ 6 décimales, polygones pour parcelles > 4 ha) pour chaque parcelle du lot',
+        'Noms scientifiques botaniques complets (Art. 9(1)(a)), codes SH/NC, date/période de récolte (Art. 9(1)(d)), plus permis CITES Export + Import UE si listé',
         'Dossier de légalité national structuré et ciblé (pas un envoi brut de 500 Mo / 100 documents)',
-        'Confirmation de pré-contrôle satellite (zéro déforestation après le 31 déc. 2020)',
+        'Preuves de zéro déforestation ET zéro dégradation forestière après le 31 déc. 2020 (Art. 2(13)(b))',
       ],
       doInHouse: [
-        'Vérifier la géométrie GeoJSON et croiser les parcelles avec les alertes satellite',
-        'Réaliser l’évaluation et l’atténuation des risques (Art. 10/11) pour les pays à Risque Standard',
-        'Soumettre la DDR dans TRACES-NT AVANT le dédouanement et archiver 5 ans',
+        'Vérifier la géométrie GeoJSON et croiser les parcelles avec les alertes déforestation/dégradation',
+        'Réaliser l’évaluation et l’atténuation des risques (Art. 10/11) pour le Risque Standard (les opérateurs non-PME doivent aussi désigner un responsable conformité, un audit indépendant Art. 11(2) et publier un rapport annuel Art. 12(3))',
+        'Soumettre la DDR dans TRACES-NT AVANT le dédouanement et archiver 5 ans (NB : le dédouanement ne vaut pas preuve de conformité EUDR, Art. 26(10))',
       ],
       handoverDownstream: [
-        'Numéro de référence DDR TRACES-NT & code de vérification au transitaire et aux clients UE',
-        'Permettre aux négociants en aval de conserver et transmettre la référence (Art. 5)',
+        'Fournir le numéro de référence DDR TRACES-NT au transitaire (case 44 du DAU) et au premier acheteur UE en aval (qui l’archive 5 ans)',
+        'Règl. (UE) 2025/2650 (Art. 4(7) & Art. 5) : les opérateurs/négociants en aval ne déposent pas de DDR et ne transmettent plus la référence DDR plus loin dans la chaîne (les acteurs suivants conservent les identités B2B ; les non-PME en aval s’enregistrent dans TRACES-NT). Les réexportations en aval utilisent un code TARIC dédié (Art. 26(4)).',
       ],
     },
   },
@@ -50,7 +50,7 @@ export const ROLE_RESPONSIBILITIES = {
     en: {
       headline: 'Congo Basin Exporter — The Data Aggregator & Compliance Gatekeeper',
       summary:
-        'You do not file in TRACES-NT yourself (unless you have an EU EORI entity), but your EU buyer cannot clear customs without your structured data pack.',
+        'You do not file in TRACES-NT yourself, but your EU buyer cannot clear customs without your structured data pack. Caution (Art. 7): if a non-EU exporter obtains an EU EORI to place timber on the EU market directly (e.g., DDP), BOTH the exporter AND the first EU-established buyer become upstream operators and must each file a separate DDS.',
       collectUpstream: [
         'Plot GeoJSON + Annual Cutting Permit (AAC) from every supplying concession or mill',
         'National traceability waybills (SIGIF II / SIVL / TRACER / shipping guides)',
@@ -69,7 +69,7 @@ export const ROLE_RESPONSIBILITIES = {
     fr: {
       headline: 'Exportateur Bassin du Congo — Assembleur des preuves & garant avant embarquement',
       summary:
-        'Vous ne déposez pas la DDR dans TRACES-NT (sauf entité UE), mais votre acheteur européen ne peut pas dédouaner sans votre dossier structuré.',
+        'Vous ne déposez pas la DDR dans TRACES-NT vous-même, mais votre acheteur européen ne peut pas dédouaner sans votre dossier structuré. Attention (Art. 7) : si un exportateur hors UE utilise un numéro EORI UE pour mettre le bois sur le marché (ex. DDP), l’exportateur ET le premier acheteur établi dans l’UE sont tous deux réputés opérateurs et doivent chacun déposer une DDR distincte.',
       collectUpstream: [
         'GeoJSON des parcelles + Autorisation Annuelle de Coupe (AAC) de chaque concession ou scierie',
         'Lettres de voiture nationales (SIGIF II / SIVL / TRACER / guides d’expédition)',

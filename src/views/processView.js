@@ -162,14 +162,14 @@ export function renderProcessView(navigate) {
           <div class="ed-pillar-col">
             <h3>${isFr ? 'Responsabilité de l’Opérateur UE' : 'EU Operator Liability'}</h3>
             <p>${isFr
-              ? 'L’Opérateur UE est responsable devant la loi (amendes jusqu’à 4 % du CA UE). C’est pourquoi il exige vos preuves AVANT l’embarquement.'
-              : 'The EU Operator bears legal liability (fines up to 4% of EU turnover). That is why they demand your complete data pack BEFORE loading.'}</p>
+              ? 'L’Opérateur UE est responsable devant la loi (amendes maximales d’au moins 4 % du CA annuel UE, confiscation et interdictions — Art. 25). Le dédouanement ne vaut pas preuve de conformité (Art. 26(10)).'
+              : 'The EU Operator bears legal liability (maximum fines of at least 4% of EU annual turnover, plus confiscation & bans — Art. 25). Customs release is NOT proof of compliance (Art. 26(10)).'}</p>
           </div>
           <div class="ed-pillar-col">
             <h3>${isFr ? 'Contrôles & Permis CITES' : 'Risk Audits & CITES Permits'}</h3>
             <p>${isFr
-              ? `L’autorité contrôle ${isStd ? '3 % des volumes (Risque standard)' : '1 % des volumes (Risque faible)'}, et vérifie tout permis CITES Annexe II.`
-              : `Authorities audit ${isStd ? '3% of volumes (Standard Risk)' : '1% of volumes (Low Risk)'}, plus CITES Appendix II Import/Export permits if listed.`}</p>
+              ? `L’autorité contrôle ${isStd ? 'au moins 3 % des opérateurs UE/an (Risque standard, Art. 16(8))' : 'au moins 1 % des opérateurs UE/an (Risque faible, Art. 16(10))'}, et vérifie tout permis CITES Annexe II.`
+              : `Authorities inspect ${isStd ? 'at least 3% of EU operators/yr (Standard Risk, Art. 16(8))' : 'at least 1% of EU operators/yr (Low Risk, Art. 16(10))'}, plus CITES Appendix II Export/Import permits if listed.`}</p>
           </div>
         </div>
       </section>
@@ -190,8 +190,8 @@ export function renderProcessView(navigate) {
           </div>
         ` : `
           <p class="mt-xs">${isFr
-            ? `${country.fr.name} bénéficie de l’Art. 13 (pas d’atténuation Art. 10/11 sauf alerte rouge). Piège à éviter : 100 % des parcelles GPS et des 8 piliers de légalité restent obligatoires.`
-            : `${country.en.name} qualifies for Art. 13 (no formal Art. 10/11 mitigation unless red flags appear). Watch the trap: 100% GPS coordinates and all 8 national legality pillars remain mandatory.`}</p>
+            ? `${country.fr.name} bénéficie de l’Art. 13 (pas d’atténuation Art. 10/11 sauf alerte rouge). Piège à éviter : 100 % des parcelles GPS et des 8 piliers de légalité (Art. 2(40)) restent obligatoires. <em>Note (SWD(2025) 129) : le classement de mai 2025 n’intégrait pas encore la dégradation forestière et fait l’objet d’une révision en 2026.</em>`
+            : `${country.en.name} qualifies for Art. 13 (no formal Art. 10/11 mitigation unless red flags appear). Watch the trap: 100% GPS coordinates and all 8 national legality pillars (Art. 2(40)) remain mandatory. <em>Note (SWD(2025) 129): the May 2025 tier list did not yet include forest degradation and is scheduled for Commission review in 2026.</em>`}</p>
         `}
       </section>
 
@@ -223,8 +223,8 @@ export function renderProcessView(navigate) {
               ? '<p><strong>Ségrégation physique (Recommandé) :</strong> Séparez physiquement les grumes et séries de sciage par parcelle ou lot. Chaque conteneur pointe exactement vers ses parcelles d’origine.</p>'
               : '<p><strong>Physical Segregation (Recommended):</strong> Keep logs and mill runs physically separated by plot or batch. Each container links cleanly to its exact origin polygon(s).</p>')
             : activeMixing === 'excess' ? (isFr
-              ? '<p><strong>Déclaration par excès (FAQ 1.18) :</strong> Si un parc ou une presse mélange des lots, déclarez <em>toutes</em> les parcelles contributrices — à condition que 100 % soient tracées, légales et sans déforestation.</p>'
-              : '<p><strong>Declaration in Excess (FAQ 1.18):</strong> When a mill pond or veneer line mixes batches, declare <em>all</em> contributing plots in the DDS—provided 100% are traced, legal, and deforestation-free.</p>')
+              ? '<p><strong>Déclaration par excès & règle FIFO 200 % (FAQ 1.17–1.18) :</strong> Si un parc ou une presse mélange des lots, déclarez <em>toutes</em> les parcelles contributrices (jusqu’à 200 % en FIFO pour les piles/silos continus) — à condition que 100 % soient tracées, légales et sans déforestation ni dégradation.</p>'
+              : '<p><strong>Declaration in Excess & 200% FIFO Rule (FAQ 1.17–1.18):</strong> When a mill yard or veneer line mixes batches, declare <em>all</em> contributing plots (up to 200% of declared quantity on a FIFO basis for continuous stacks/silos)—provided 100% are traced, legal, and deforestation/degradation-free.</p>')
             : (isFr
               ? '<p class="text-danger"><strong>Bilan massique INTERDIT :</strong> Il est illégal de mélanger du bois conforme avec du bois d’origine inconnue puis d’exporter une fraction « équivalente » vers l’UE.</p>'
               : '<p class="text-danger"><strong>Mass Balance BANNED:</strong> Mixing compliant timber with unknown-origin timber and claiming a percentage as "EUDR-compliant" is strictly illegal under EUDR.</p>')}
@@ -237,12 +237,12 @@ export function renderProcessView(navigate) {
         <div class="ed-step-label">${renderUiIcon('mapPin', 'inline-icon')} ${isFr ? '04 · Jusqu’à la parcelle forestière (Cartes GPS & Permis)' : '04 · Back to the Forest Plot (Geo-Mapping & Permits)'}</div>
         <div class="stage-grid">
           <div class="mini-box">
-            <strong>${isFr ? 'Parcelle < 4 hectares → Point GPS' : 'Plot < 4 hectares → GPS Point'}</strong>
-            <p>${isFr ? 'Un seul point [longitude, latitude] à 6 décimales (WGS84 / EPSG:4326) suffit.' : 'A single [longitude, latitude] coordinate with 6 decimals (WGS84 / EPSG:4326) is sufficient.'}</p>
+            <strong>${isFr ? 'Parcelle ≤ 4 hectares → Point GPS' : 'Plot ≤ 4 hectares → GPS Point'}</strong>
+            <p>${isFr ? 'Un seul point [longitude, latitude] à ≥ 6 décimales (WGS84 / EPSG:4326) suffit (Art. 2(28)).' : 'A single [longitude, latitude] coordinate with ≥ 6 decimals (WGS84 / EPSG:4326) is sufficient (Art. 2(28)).'}</p>
           </div>
           <div class="mini-box">
-            <strong>${isFr ? 'Parcelle ≥ 4 hectares → Polygone fermé' : 'Plot ≥ 4 hectares → Closed Polygon'}</strong>
-            <p>${isFr ? 'Polygone fermé à 6 décimales, sans trous, sans croisement de lignes, ≤ 25 Mo.' : 'Closed polygon with 6 decimals, no holes/doughnuts, no crossing lines, ≤ 25 MB.'}</p>
+            <strong>${isFr ? 'Parcelle > 4 hectares → Polygone fermé' : 'Plot > 4 hectares → Closed Polygon'}</strong>
+            <p>${isFr ? 'Polygone fermé à ≥ 6 décimales (Art. 2(28)), sans trous, sans croisement de lignes, ≤ 25 Mo.' : 'Closed polygon with ≥ 6 decimals (Art. 2(28)), no holes/doughnuts, no crossing lines, ≤ 25 MB.'}</p>
           </div>
           <div class="mini-box">
             <strong>${isFr ? 'Permis & Légalité (Art. 2(40))' : 'Permits & Legality (Art. 2(40))'}</strong>

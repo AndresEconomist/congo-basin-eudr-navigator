@@ -491,20 +491,20 @@ export async function runEudrScreening({ feature, validation, commodityKey, scen
         : `Baisse modérée de végétation (ΔNDVI ${deltaNdvi.toFixed(2)}) sans défrichement confirmé. Vérifiez la saisonnalité sur la carte.`;
   } else if (jrc.forestPct < 5) {
     level = 'low';
-    likelihoodEn = 'Very Low Likelihood (Non-Forest in 2020)';
-    likelihoodFr = 'Très faible probabilité (Non-forêt en 2020)';
-    headlineEn = 'Low / Negligible Risk (Non-Forest in 2020)';
-    headlineFr = 'Risque faible / négligeable (Non-forêt en 2020)';
-    summaryEn = `Plot had minimal tree cover at End-2020 (${jrc.forestPct.toFixed(1)}%) with 0.00 ha post-2020 loss detected.`;
-    summaryFr = `La parcelle avait un couvert minimal fin 2020 (${jrc.forestPct.toFixed(1)} %) et 0,00 ha de perte post-2020.`;
+    likelihoodEn = 'Low Satellite Deforestation Signal (Non-Forest in 2020)';
+    likelihoodFr = 'Faible signal satellite de déforestation (Non-forêt en 2020)';
+    headlineEn = 'Low Deforestation Signal — Illustrative Screen Only (Non-Forest in 2020)';
+    headlineFr = 'Faible signal déforestation — Indicatif uniquement (Non-forêt en 2020)';
+    summaryEn = `Plot had minimal tree cover at End-2020 (${jrc.forestPct.toFixed(1)}%) with 0.00 ha post-2020 loss detected. Note: Satellite screening alone does not establish statutory EUDR "negligible risk" (Art. 2(26))—full legality and due diligence verification remain required.`;
+    summaryFr = `La parcelle avait un couvert minimal fin 2020 (${jrc.forestPct.toFixed(1)} %) et 0,00 ha de perte post-2020. NB : un contrôle satellite ne suffit pas à établir le « risque négligeable » au sens de l’Art. 2(26) — la vérification de la légalité et la diligence complète restent requises.`;
   } else {
     level = 'low';
-    likelihoodEn = 'Very Low Likelihood (Forest Intact)';
-    likelihoodFr = 'Très faible probabilité (Forêt intacte)';
-    headlineEn = 'Low / Negligible Risk (Forest Intact)';
-    headlineFr = 'Risque faible / négligeable (Forêt intacte)';
-    summaryEn = `Plot contained ${jrc.forestPct.toFixed(1)}% (${jrc.forestHa.toFixed(2)} ha) End-2020 tree cover with ${lossPct.toFixed(1)}% fused post-2020 change (GFW ${gfw.gfwLossPct.toFixed(1)}% · 10m ${gfw.opticalLossPct.toFixed(1)}%).`;
-    summaryFr = `La parcelle contenait ${jrc.forestPct.toFixed(1)} % (${jrc.forestHa.toFixed(2)} ha) de couvert fin 2020 avec ${lossPct.toFixed(1)} % de changement post-2020 (GFW ${gfw.gfwLossPct.toFixed(1)} % · 10 m ${gfw.opticalLossPct.toFixed(1)} %).`;
+    likelihoodEn = 'Low Satellite Deforestation Signal (Canopy Appears Intact)';
+    likelihoodFr = 'Faible signal satellite de déforestation (Couvert apparemment intact)';
+    headlineEn = 'Low Deforestation Signal — Illustrative Screen Only (Canopy Intact)';
+    headlineFr = 'Faible signal déforestation — Indicatif uniquement (Couvert intact)';
+    summaryEn = `Plot contained ${jrc.forestPct.toFixed(1)}% (${jrc.forestHa.toFixed(2)} ha) End-2020 tree cover with ${lossPct.toFixed(1)}% fused post-2020 change (GFW ${gfw.gfwLossPct.toFixed(1)}% · 10m ${gfw.opticalLossPct.toFixed(1)}%). Note: Satellite screening alone cannot detect subtle forest degradation (Art. 2(7)) or establish statutory EUDR "negligible risk" (Art. 2(26))—full legality & due diligence checks remain required.`;
+    summaryFr = `La parcelle contenait ${jrc.forestPct.toFixed(1)} % (${jrc.forestHa.toFixed(2)} ha) de couvert fin 2020 avec ${lossPct.toFixed(1)} % de changement post-2020 (GFW ${gfw.gfwLossPct.toFixed(1)} % · 10 m ${gfw.opticalLossPct.toFixed(1)} %). NB : un contrôle satellite seul ne détecte pas toute dégradation forestière (Art. 2(7)) et n’établit pas le « risque négligeable » (Art. 2(26)) — légalité et diligence complète requises.`;
   }
 
   const commodityInfo = COMMODITIES.find((c) => c.key === commodityKey) || COMMODITIES[0];

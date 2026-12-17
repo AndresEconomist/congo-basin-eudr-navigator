@@ -93,12 +93,12 @@ export const CONGO_TIMBER_SPECIES = [
     annotation: '#17',
     countries: ['CM', 'GA', 'CG', 'CD', 'CF', 'GQ'],
     en: {
-      statusLabel: 'CITES Appendix II (Annotation #17)',
-      guidance: 'MANDATORY: Needs BOTH an Origin CITES Export Permit (with Non-Detriment Finding) AND an EU CITES Import Permit before customs clearance. Covers logs, sawnwood, veneer, plywood, and transformed wood (#17).',
+      statusLabel: 'CITES Appendix II (Annotation #17 — African populations)',
+      guidance: 'MANDATORY: Needs BOTH an Origin CITES Export Permit (with Non-Detriment Finding) AND an EU CITES Import Permit before customs clearance. Covers logs, sawnwood, veneer, plywood, and transformed wood (HS 44.09) under #17 — finished wooden furniture is excluded from CITES #17 (though still covered by EUDR).',
     },
     fr: {
-      statusLabel: 'Annexe II CITES (Annotation #17)',
-      guidance: 'OBLIGATOIRE : Exige à la fois un Permis d’Exportation CITES du pays d’origine (avec Avis de Commerce Non Préjudiciable) ET un Permis d’Importation CITES de l’UE avant dédouanement. Couvre grumes, sciages, placages, contreplaqués et bois transformés (#17).',
+      statusLabel: 'Annexe II CITES (Annotation #17 — populations africaines)',
+      guidance: 'OBLIGATOIRE : Exige à la fois un Permis d’Exportation CITES du pays d’origine (avec Avis de Commerce Non Préjudiciable) ET un Permis d’Importation CITES de l’UE avant dédouanement. Couvre grumes, sciages, placages, contreplaqués et bois profilés (SH 44.09) — les meubles finis en bois sont exclus de CITES #17 (mais restent couverts par l’EUDR).',
     },
   },
   {
@@ -109,12 +109,12 @@ export const CONGO_TIMBER_SPECIES = [
     annotation: '#17',
     countries: ['CM', 'GA', 'CG', 'CD', 'CF', 'GQ'],
     en: {
-      statusLabel: 'CITES Appendix II (Annotation #17)',
-      guidance: 'MANDATORY: African populations of Pterocarpus spp. are CITES Appendix II. Requires CITES Export Permit + EU Import Permit. High customs scrutiny—verify national export quotas.',
+      statusLabel: 'CITES Appendix II (Annotation #17 — African populations)',
+      guidance: 'MANDATORY: African populations of Pterocarpus spp. are CITES Appendix II (#17: logs, sawnwood, veneer, plywood, and HS 44.09 transformed wood; finished furniture excluded from CITES #17 but still under EUDR). Requires CITES Export Permit + EU Import Permit. Verify national export quotas.',
     },
     fr: {
-      statusLabel: 'Annexe II CITES (Annotation #17)',
-      guidance: 'OBLIGATOIRE : Les populations africaines de Pterocarpus spp. sont inscrites à l’Annexe II CITES. Permis d’exportation CITES + permis d’importation UE exigés. Forte vigilance douanière : vérifiez les quotas nationaux.',
+      statusLabel: 'Annexe II CITES (Annotation #17 — populations africaines)',
+      guidance: 'OBLIGATOIRE : Les populations africaines de Pterocarpus spp. sont à l’Annexe II CITES (#17 : grumes, sciages, placages, contreplaqués et bois profilés SH 44.09 ; meubles finis exclus de CITES #17 mais soumis à l’EUDR). Permis d’exportation CITES + permis d’importation UE exigés.',
     },
   },
   {
@@ -125,12 +125,12 @@ export const CONGO_TIMBER_SPECIES = [
     annotation: '#17',
     countries: ['CM', 'GA', 'CG', 'CD', 'CF', 'GQ'],
     en: {
-      statusLabel: 'CITES Appendix II (Annotation #17)',
-      guidance: 'MANDATORY: African Khaya populations require CITES Export Permit + EU Import Permit. Covers logs, sawnwood, veneer, plywood, and transformed wood (#17).',
+      statusLabel: 'CITES Appendix II (Annotation #17 — African populations)',
+      guidance: 'MANDATORY: African Khaya populations require CITES Export Permit + EU Import Permit. Covers logs, sawnwood, veneer, plywood, and transformed wood (HS 44.09) — finished wooden furniture is excluded from CITES #17 (still covered by EUDR).',
     },
     fr: {
-      statusLabel: 'Annexe II CITES (Annotation #17)',
-      guidance: 'OBLIGATOIRE : Les populations africaines de Khaya exigent un permis d’exportation CITES + un permis d’importation UE. Couvre grumes, sciages, placages, contreplaqués et bois transformés (#17).',
+      statusLabel: 'Annexe II CITES (Annotation #17 — populations africaines)',
+      guidance: 'OBLIGATOIRE : Les populations africaines de Khaya exigent un permis d’exportation CITES + un permis d’importation UE. Couvre grumes, sciages, placages, contreplaqués et bois profilés (SH 44.09) — les meubles finis sont exclus de CITES #17 (mais soumis à l’EUDR).',
     },
   },
   {
@@ -142,11 +142,11 @@ export const CONGO_TIMBER_SPECIES = [
     countries: ['CM', 'CG', 'CD', 'CF'],
     en: {
       statusLabel: 'CITES Appendix II (Annotation #17)',
-      guidance: 'MANDATORY & HIGH RISK: Pericopsis elata has strict CITES quotas and zero-quota/suspension risks in several jurisdictions. Requires valid CITES Export Permit + EU Import Permit.',
+      guidance: 'MANDATORY & HIGH RISK: Pericopsis elata has strict CITES quotas and zero-quota/suspension risks in several jurisdictions. Requires valid CITES Export Permit + EU Import Permit for logs, sawnwood, veneer, plywood, and HS 44.09 transformed wood (finished furniture excluded from CITES #17, still covered by EUDR).',
     },
     fr: {
       statusLabel: 'Annexe II CITES (Annotation #17)',
-      guidance: 'OBLIGATOIRE & RISQUE ÉLEVÉ : Pericopsis elata est soumis à des quotas CITES stricts et à des risques de suspension dans plusieurs pays. Permis d’exportation CITES + permis d’importation UE indispensables.',
+      guidance: 'OBLIGATOIRE & RISQUE ÉLEVÉ : Pericopsis elata est soumis à des quotas CITES stricts et à des risques de suspension dans plusieurs pays. Permis d’exportation CITES + permis d’importation UE indispensables pour grumes, sciages, placages, contreplaqués et bois profilés SH 44.09 (meubles finis exclus de CITES #17, mais soumis à l’EUDR).',
     },
   },
   {
@@ -158,11 +158,11 @@ export const CONGO_TIMBER_SPECIES = [
     countries: ['GA', 'CM', 'CG', 'GQ', 'CD'],
     en: {
       statusLabel: 'CITES Appendix II (Annotation #15)',
-      guidance: 'MANDATORY & STRICT BAN CHECK: Listed under CITES App II (#15, covers almost all parts/derivatives including finished furniture up to 10 kg/item limit rules). Note: Gabon and others enforce strict national bans or CITES zero-export controls on Kévazingo—check national legality first!',
+      guidance: 'MANDATORY & STRICT BAN CHECK: Listed under CITES App II (#15 — covers virtually all parts & derivatives including finished products; the small finished-product exemption is max 10 kg per listed species per SHIPMENT, NOT per item, per CITES Interpretation §8). Note: Gabon and other states enforce strict national bans or CITES zero-export controls on Kévazingo—verify national legality first!',
     },
     fr: {
       statusLabel: 'Annexe II CITES (Annotation #15)',
-      guidance: 'OBLIGATOIRE & CONTRÔLE D’INTERDICTION : Inscrit à l’Annexe II CITES (#15, couvre presque tous les produits dérivés). Attention : le Gabon et d’autres pays appliquent des moratoires ou interdictions nationales strictes sur le Kévazingo — vérifiez d’abord la légalité nationale !',
+      guidance: 'OBLIGATOIRE & CONTRÔLE D’INTERDICTION : Inscrit à l’Annexe II CITES (#15 — couvre presque tous les produits finis et dérivés ; l’exemption pour petits produits finis est limitée à 10 kg par espèce listée et par EXPÉDITION, et NON par article, selon CITES §8). Attention : le Gabon et d’autres pays appliquent des moratoires nationaux stricts sur le Kévazingo.',
     },
   },
   {
@@ -182,6 +182,38 @@ export const CONGO_TIMBER_SPECIES = [
     },
   },
   {
+    id: 'prunus_africana',
+    tradeName: 'Pygeum / African Cherry',
+    scientificName: 'Prunus africana',
+    citesAppendix: 'II',
+    annotation: '#4',
+    countries: ['CM', 'CD', 'GQ'],
+    en: {
+      statusLabel: 'CITES Appendix II (Annotation #4)',
+      guidance: 'MANDATORY: Prunus africana (bark & wood derivatives) is listed under CITES Appendix II (#4) with strict national quotas in Cameroon and DRC. Requires CITES Export Permit + EU Import Permit.',
+    },
+    fr: {
+      statusLabel: 'Annexe II CITES (Annotation #4)',
+      guidance: 'OBLIGATOIRE : Prunus africana (écorce et dérivés bois) est inscrit à l’Annexe II CITES (#4) avec des quotas nationaux stricts au Cameroun et en RDC. Permis d’exportation CITES + permis d’importation UE requis.',
+    },
+  },
+  {
+    id: 'ebene',
+    tradeName: 'Ébène d’Afrique / African Ebony (Mainland)',
+    scientificName: 'Diospyros crassiflora',
+    citesAppendix: 'None',
+    annotation: null,
+    countries: ['CM', 'GA', 'CG', 'GQ', 'CD'],
+    en: {
+      statusLabel: 'Not CITES-listed (Mainland Africa; Madagascar Diospyros is App. II #5)',
+      guidance: 'Mainland Congo Basin Diospyros crassiflora is NOT CITES-listed (only Madagascar populations of Diospyros spp. are listed under CITES Appendix II #5). Declare full scientific name (Diospyros crassiflora) and country of origin clearly on the DDS.',
+    },
+    fr: {
+      statusLabel: 'Non listé CITES (Afrique continentale ; Diospyros de Madagascar = Ann. II #5)',
+      guidance: 'Diospyros crassiflora du Bassin du Congo n’est PAS listé CITES (seules les populations de Madagascar de Diospyros spp. sont à l’Annexe II #5). Indiquez clairement Diospyros crassiflora et le pays d’origine dans la DDR.',
+    },
+  },
+  {
     id: 'other_wood',
     tradeName: 'Other / Mixed Tropical Hardwood',
     scientificName: 'Specify exact species (Art. 9(1)(a))',
@@ -190,11 +222,11 @@ export const CONGO_TIMBER_SPECIES = [
     countries: ['CM', 'GA', 'CG', 'CD', 'CF', 'GQ'],
     en: {
       statusLabel: 'Verify Scientific Name & CITES',
-      guidance: 'Never ship as "mixed tropical hardwood" without listing every species’ scientific name (e.g. via EPPO) and checking each one against CITES Appendices I–III.',
+      guidance: 'Never ship as "mixed tropical hardwood" without listing every species’ full scientific name (Art. 9(1)(a); for composite wood with variable inputs, list all potential species per Guidance §9) and checking each on Species+ (CITES Appendices I–III).',
     },
     fr: {
       statusLabel: 'Vérifier nom scientifique & CITES',
-      guidance: 'N’expédiez jamais sous l’appellation « bois tropicaux divers » sans indiquer le nom scientifique de chaque essence (base OEPP/EPPO) et vérifier les Annexes I–III CITES.',
+      guidance: 'N’expédiez jamais sous l’appellation « bois tropicaux divers » sans indiquer le nom scientifique complet de chaque essence (Art. 9(1)(a) ; pour les bois composites à mélange variable, listez toutes les essences potentielles selon les Orientations §9) et vérifier sur Species+ (Annexes I–III CITES).',
     },
   },
 ];

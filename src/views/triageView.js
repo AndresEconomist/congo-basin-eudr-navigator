@@ -20,8 +20,12 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
   if (triage.deforested === 'yes') {
     blockers.push(
       isFr
-        ? 'Déforestation ou conversion forestière détectée après le 31 déc. 2020 : ce lot est INÉLIGIBLE au marché de l’UE (Art. 3(a)).'
-        : 'Deforestation or forest conversion after 31 Dec 2020: this timber is INELIGIBLE for the EU market (Art. 3(a)).'
+        ? isWood
+          ? 'Déforestation ou dégradation forestière après le 31 déc. 2020 : ce bois est INÉLIGIBLE au marché de l’UE (Art. 3(a) & Art. 2(13)(b)).'
+          : 'Déforestation ou conversion forestière après le 31 déc. 2020 : ce lot est INÉLIGIBLE au marché de l’UE (Art. 3(a)).'
+        : isWood
+        ? 'Deforestation or harvesting-induced forest degradation after 31 Dec 2020: this timber is INELIGIBLE for the EU market (Art. 3(a) & Art. 2(13)(b)).'
+        : 'Deforestation or forest conversion after 31 Dec 2020: this shipment is INELIGIBLE for the EU market (Art. 3(a)).'
     );
   }
   if (triage.areaType === 'protected_unclear') {
@@ -45,26 +49,63 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
         ? `${country.fr.name} interdit l’exportation de grumes brutes (bois transformés uniquement).`
         : `${country.en.name} prohibits raw log exports (processed timber only).`
     );
+  } else if (isWood && triage.productForm === 'logs') {
+    caveats.push(
+      isFr
+        ? `Restrictions nationales sur les grumes (${country.fr.name}) : ${country.fr.exportRule}`
+        : `National raw log export rules (${country.en.name}): ${country.en.exportRule}`
+    );
   }
 
+  const isFinishedFurniture = isWood && triage.productForm === 'furniture';
   const customCites = triage.customCites;
-  if (isWood && customCites) {
-    if (customCites.appendix === 'I') {
-      blockers.push(customCites[lang]);
-    } else if (customCites.appendix === 'II' || customCites.appendix === 'III') {
-      caveats.push(customCites[lang]);
-    }
-  } else if (isWood && species.citesAppendix === 'II') {
-    caveats.push(
-      isFr
-        ? `CITES Annexe II (${species.annotation}) : Vous devez obtenir un Permis d’Exportation CITES du pays d’origine ET un Permis d’Importation CITES de l’UE avant le dédouanement.`
-        : `CITES Appendix II (${species.annotation}): You MUST hold BOTH an Origin CITES Export Permit AND an EU CITES Import Permit before EU customs clearance.`
+  const activeAppendix = customCites ? customCites.appendix : species.citesAppendix;
+  const activeAnnotation = customCites ? customCites.annotation : species.annotation;
+  const isAnnot17Only = Boolean(activeAnnotation && String(activeAnnotation).includes('#17'));
+  let citesNeedsPermits = false;
+  let citesUnverified = false;
+
+  if (isWood && activeAppendix === 'I') {
+    blockers.push(
+      customCites
+        ? customCites[lang]
+        : isFr
+        ? `BLOQUÉ (CITES Annexe I) : Commerce international interdit.`
+        : `BLOCKED (CITES Appendix I): Commercial international trade is generally prohibited.`
     );
-  } else if (isWood && species.citesAppendix === 'Check') {
+  } else if (isWood && (activeAppendix === 'II' || activeAppendix === 'III')) {
+    if (isFinishedFurniture && isAnnot17Only) {
+      caveats.push(
+        isFr
+          ? `CITES Annexe II (#17) — Meubles finis en bois : l’Annotation #17 couvre grumes, sciages, placages, contreplaqués et bois profilés (SH 44.09) uniquement ; les meubles finis en bois sont exclus des permis CITES #17 (mais restent 100 % soumis à l’EUDR et au nom scientifique Art. 9(1)(a)).`
+          : `CITES Appendix II (#17) — Finished Wooden Furniture: Annotation #17 covers logs, sawnwood, veneer, plywood & HS 44.09 transformed wood only; finished wooden furniture is excluded from CITES #17 permits (though still 100% subject to EUDR & Art. 9(1)(a) scientific name).`
+      );
+    } else {
+      citesNeedsPermits = true;
+      caveats.push(
+        customCites
+          ? customCites[lang]
+          : isFr
+          ? `CITES Annexe II (${species.annotation}) : Vous devez obtenir un Permis d’Exportation CITES du pays d’origine ET un Permis d’Importation CITES de l’UE avant le dédouanement.`
+          : `CITES Appendix II (${species.annotation}): You MUST hold BOTH an Origin CITES Export Permit AND an EU CITES Import Permit before EU customs clearance.`
+      );
+    }
+  } else if (isWood && (activeAppendix === 'Unverified' || activeAppendix === 'Check')) {
+    citesUnverified = true;
+    caveats.push(
+      customCites
+        ? customCites[lang]
+        : isFr
+        ? 'Essence non vérifiée : confirmez le nom botanique latin exact (Art. 9(1)(a)) et vérifiez les Annexes CITES sur Species+ (speciesplus.net).'
+        : 'Unverified species: confirm the exact Latin botanical name (Art. 9(1)(a)) and verify CITES Appendices on Species+ (speciesplus.net).'
+    );
+  }
+
+  if (triage.areaType === 'community') {
     caveats.push(
       isFr
-        ? 'Essence non précisée : indiquez le nom scientifique exact de chaque espèce (Art. 9(1)(a)) et vérifiez les Annexes CITES.'
-        : 'Unspecified species: list the exact scientific name of every species (Art. 9(1)(a)) and verify CITES Appendices.'
+        ? 'Forêt communautaire : attention à la taille de la parcelle — les forêts communautaires du Bassin du Congo (ex. jusqu’à 5 000 ha au Cameroun ou 50 000 ha en RDC) dépassent presque toujours 4 ha et exigent un polygone fermé (Art. 2(28)), pas un simple point.'
+        : 'Community Forest: check plot size carefully—Congo Basin community forests (e.g., up to 5,000 ha in Cameroon or 50,000 ha in DRC) almost always exceed 4 ha and require a closed Polygon (Art. 2(28)), not a single GPS Point.'
     );
   }
 
@@ -79,28 +120,33 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
   if (triage.hasGeo === 'no') {
     caveats.push(
       isFr
-        ? 'Coordonnées GPS / GeoJSON manquantes : obligatoires pour la Déclaration de Diligence Raisonnée (point GPS si < 4 ha, polygone si ≥ 4 ha).'
-        : 'Missing GPS / GeoJSON coordinates: mandatory for the EU Due Diligence Statement (GPS Point if < 4 ha, Polygon if ≥ 4 ha).'
+        ? 'Coordonnées GPS / GeoJSON manquantes : obligatoires pour la Déclaration de Diligence Raisonnée (point GPS si ≤ 4 ha, polygone fermé si > 4 ha — Art. 2(28)).'
+        : 'Missing GPS / GeoJSON coordinates: mandatory for the EU Due Diligence Statement (GPS Point if ≤ 4 ha, closed Polygon if > 4 ha — Art. 2(28)).'
     );
   }
 
   if (country.riskTier === 'standard') {
     caveats.push(
       isFr
-        ? `${country.fr.name} est classé Risque Standard : l’importateur UE doit documenter une évaluation et atténuation des risques (Art. 10 & 11).`
-        : `${country.en.name} is Standard Risk: the EU importer must document full Art. 10 & 11 risk assessment and mitigation.`
+        ? `${country.fr.name} est classé Risque Standard (≥ 3 % des opérateurs UE contrôlés/an) : l’importateur UE doit documenter une évaluation et atténuation des risques (Art. 10 & 11).`
+        : `${country.en.name} is Standard Risk (≥ 3% of EU operators inspected/yr): the EU importer must document full Art. 10 & 11 risk assessment and mitigation.`
     );
   } else {
     caveats.push(
       isFr
-        ? `${country.fr.name} est classé Risque Faible (Art. 13) : la géolocalisation et les 8 piliers de légalité restent 100 % obligatoires.`
-        : `${country.en.name} is Low Risk (Art. 13): 100% geolocation and all 8 national legality pillars are still mandatory.`
+        ? `${country.fr.name} est classé Risque Faible (Art. 13, ≥ 1 % des opérateurs UE contrôlés/an) : la géolocalisation et les 8 piliers de légalité (Art. 2(40)) restent 100 % obligatoires.`
+        : `${country.en.name} is Low Risk (Art. 13, ≥ 1% of EU operators inspected/yr): 100% geolocation and all 8 national legality pillars (Art. 2(40)) remain mandatory.`
     );
   }
 
   let status = 'yes';
   if (blockers.length > 0) status = 'no';
-  else if (triage.deforested === 'unsure' || triage.hasGeo === 'no' || (isWood && species.citesAppendix === 'Check')) {
+  else if (
+    triage.deforested === 'unsure' ||
+    triage.hasGeo === 'no' ||
+    citesNeedsPermits ||
+    citesUnverified
+  ) {
     status = 'conditional';
   }
 
@@ -125,7 +171,8 @@ export function renderTriageView(navigate) {
 
   const areaOptions = [
     { id: 'concession', en: 'Licensed Concession (UFA / CFAD / CCF)', fr: 'Concession aménagée (UFA / CFAD / CCF)' },
-    { id: 'community', en: 'Community / Smallholder (< 4 ha)', fr: 'Forêt communautaire / < 4 ha' },
+    { id: 'community', en: 'Community Forest (check > 4 ha polygon)', fr: 'Forêt communautaire (vérifier polygone > 4 ha)' },
+    { id: 'smallholder', en: 'Smallholder / Farm Plot (≤ 4 ha)', fr: 'Petit producteur / Parcelle (≤ 4 ha)' },
     { id: 'domestic_only', en: 'Domestic-Only Artisanal Permit', fr: 'Permis artisanal marché local' },
     { id: 'protected_unclear', en: 'Protected Area / No Legal Title', fr: 'Zone protégée / Sans titre légal' },
   ];
@@ -168,12 +215,15 @@ export function renderTriageView(navigate) {
 
           <div class="field-group">
             <label>${isFr ? 'Forme du produit exporté' : 'Export Product Form'}</label>
-            <div class="seg-grid-2">
-              <button type="button" class="seg-btn ${tr.productForm !== 'logs' ? 'active' : ''}" data-triage-form="sawnwood">
-                ${isFr ? 'Bois transformés (sciages, placages, meubles)' : 'Processed wood (sawnwood, veneer, furniture)'}
+            <div class="seg-grid-3">
+              <button type="button" class="seg-btn ${tr.productForm !== 'logs' && tr.productForm !== 'furniture' ? 'active' : ''}" data-triage-form="sawnwood">
+                ${isFr ? 'Sciages, placages, contreplaqué (SH 44)' : 'Sawnwood, veneer, plywood (HS 44)'}
+              </button>
+              <button type="button" class="seg-btn ${tr.productForm === 'furniture' ? 'active' : ''}" data-triage-form="furniture">
+                ${isFr ? 'Meubles finis en bois (SH 94)' : 'Finished wooden furniture (HS 94)'}
               </button>
               <button type="button" class="seg-btn ${tr.productForm === 'logs' ? 'active' : ''}" data-triage-form="logs">
-                ${isFr ? 'Grumes brutes (non transformées)' : 'Raw logs (unprocessed roundwood)'}
+                ${isFr ? 'Grumes brutes (SH 4403)' : 'Raw logs (HS 4403)'}
               </button>
             </div>
           </div>
@@ -198,11 +248,13 @@ export function renderTriageView(navigate) {
         </div>
 
         <div class="field-group">
-          <label>${isFr ? 'La zone a-t-elle été déboisée après le 31 déc. 2020 ?' : 'Was the area deforested after 31 Dec 2020?'}</label>
+          <label>${isWood
+            ? (isFr ? 'La zone a-t-elle subi déforestation ou dégradation forestière après le 31 déc. 2020 ?' : 'Was the forest deforested or degraded after 31 Dec 2020 (Art. 2(13)(b))?')
+            : (isFr ? 'La zone a-t-elle été déboisée après le 31 déc. 2020 ?' : 'Was the area deforested after 31 Dec 2020?')}</label>
           <div class="seg-grid-3">
-            <button type="button" class="seg-btn ${tr.deforested === 'no' ? 'active' : ''}" data-triage-def="no">${isFr ? 'Non (intacte / coupe légale)' : 'No (intact / legal harvest)'}</button>
+            <button type="button" class="seg-btn ${tr.deforested === 'no' ? 'active' : ''}" data-triage-def="no">${isFr ? 'Non (intacte / coupe durable)' : 'No (intact / sustainable harvest)'}</button>
             <button type="button" class="seg-btn ${tr.deforested === 'unsure' ? 'active' : ''}" data-triage-def="unsure">${isFr ? 'Incertain (à vérifier)' : 'Not sure (check map)'}</button>
-            <button type="button" class="seg-btn ${tr.deforested === 'yes' ? 'active' : ''}" data-triage-def="yes">${isFr ? 'Oui (défrichée >2020)' : 'Yes (cleared >2020)'}</button>
+            <button type="button" class="seg-btn ${tr.deforested === 'yes' ? 'active' : ''}" data-triage-def="yes">${isFr ? 'Oui (défrichée / dégradée >2020)' : 'Yes (cleared / degraded >2020)'}</button>
           </div>
         </div>
 

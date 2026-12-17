@@ -14,16 +14,18 @@ const CITES_TOKEN_STORAGE = 'congo_eudr_cites_token';
  * Extended CITES Timber Reference (valid from 5 March 2026)
  */
 const CITES_TIMBER_RULES = [
-  { genus: 'afzelia', appendix: 'II', annotation: '#17 (African populations)', trade: 'Doussié / Afzelia' },
-  { genus: 'pterocarpus', appendix: 'II', annotation: '#17 (African pops) / #7 (P. santalinus)', trade: 'Padouk / African Rosewood / Mukula' },
-  { genus: 'khaya', appendix: 'II', annotation: '#17 (African populations)', trade: 'Acajou d’Afrique / African Mahogany' },
+  { genus: 'afzelia', appendix: 'II', annotation: '#17 (African populations only)', trade: 'Doussié / Afzelia' },
+  { scientific: 'pterocarpus santalinus', genus: 'pterocarpus', appendix: 'II', annotation: '#7 (Red Sanders)', trade: 'Red Sanders' },
+  { genus: 'pterocarpus', appendix: 'II', annotation: '#17 (African populations only)', trade: 'Padouk / African Rosewood / Mukula' },
+  { genus: 'khaya', appendix: 'II', annotation: '#17 (African populations only)', trade: 'Acajou d’Afrique / African Mahogany' },
   { scientific: 'pericopsis elata', genus: 'pericopsis', appendix: 'II', annotation: '#17', trade: 'Assamela / Afrormosia' },
-  { scientific: 'guibourtia demeusei', genus: 'guibourtia', appendix: 'II', annotation: '#15', trade: 'Kévazingo / Bubinga' },
-  { scientific: 'guibourtia pellegriniana', genus: 'guibourtia', appendix: 'II', annotation: '#15', trade: 'Kévazingo / Bubinga' },
-  { scientific: 'guibourtia tessmannii', genus: 'guibourtia', appendix: 'II', annotation: '#15', trade: 'Kévazingo / Bubinga' },
+  { scientific: 'guibourtia demeusei', genus: 'guibourtia', appendix: 'II', annotation: '#15 (10 kg/species/shipment cap)', trade: 'Kévazingo / Bubinga' },
+  { scientific: 'guibourtia pellegriniana', genus: 'guibourtia', appendix: 'II', annotation: '#15 (10 kg/species/shipment cap)', trade: 'Kévazingo / Bubinga' },
+  { scientific: 'guibourtia tessmannii', genus: 'guibourtia', appendix: 'II', annotation: '#15 (10 kg/species/shipment cap)', trade: 'Kévazingo / Bubinga' },
   { scientific: 'dalbergia nigra', genus: 'dalbergia', appendix: 'I', annotation: 'Appendix I (Commercial trade prohibited)', trade: 'Brazilian Rosewood' },
-  { genus: 'dalbergia', appendix: 'II', annotation: '#15', trade: 'Rosewood / Palissandre' },
+  { genus: 'dalbergia', appendix: 'II', annotation: '#15 (10 kg/species/shipment cap)', trade: 'Rosewood / Palissandre' },
   { scientific: 'prunus africana', genus: 'prunus', appendix: 'II', annotation: '#4', trade: 'African Cherry / Pygeum' },
+  { scientific: 'diospyros crassiflora', genus: 'diospyros', appendix: 'None', annotation: 'Mainland Africa — NOT CITES-listed (only Madagascar Diospyros spp. are App. II #5)', trade: 'Ébène d’Afrique / African Ebony' },
   { genus: 'swietenia', appendix: 'II', annotation: '#4 / #6', trade: 'American Mahogany' },
   { genus: 'cedrela', appendix: 'II', annotation: '#6', trade: 'Spanish Cedar' },
   { genus: 'dipteryx', appendix: 'II', annotation: '#17', trade: 'Cumaru / Tonka' },
@@ -244,6 +246,7 @@ export async function checkCitesStatus(inputText, { token } = {}) {
 
   // 3. Live GBIF Match API to resolve typos / synonyms -> canonical scientific name
   let resolvedName = targetScientific;
+  let gbifMatched = false;
   let apiSource = 'Offline CITES 2026 Database';
   const matchUrls = [
     `/proxy/gbif/v1/species/match?name=${encodeURIComponent(targetScientific)}&kingdom=Plantae`,
@@ -257,6 +260,7 @@ export async function checkCitesStatus(inputText, { token } = {}) {
       const validRank = ['GENUS', 'SPECIES', 'SUBSPECIES', 'VARIETY'].includes(m?.rank);
       if (m && (m.matchType === 'EXACT' || m.matchType === 'FUZZY') && validRank && m.canonicalName) {
         resolvedName = m.canonicalName;
+        gbifMatched = true;
         apiSource = 'Live GBIF Taxonomy API + CITES 2026 Rules';
         break;
       }
@@ -268,9 +272,35 @@ export async function checkCitesStatus(inputText, { token } = {}) {
   const rule = matchLocalCitesRule(resolvedName) || matchLocalCitesRule(targetScientific);
   const congoMatch = CONGO_TIMBER_SPECIES.find(
     (s) =>
-      s.scientificName.toLowerCase().includes(resolvedName.toLowerCase()) ||
-      (matchedTrade && s.tradeName === matchedTrade)
+      s.id !== 'other_wood' &&
+      (s.scientificName.toLowerCase().includes(resolvedName.toLowerCase()) ||
+        (matchedTrade && s.tradeName === matchedTrade))
   );
+
+  // Critical Safety Guard: Never return green "OK" for an unresolved / misspelled species name!
+  const isTaxonResolved = Boolean(congoMatch || rule || gbifMatched);
+  if (!isTaxonResolved) {
+    return formatCitesResult({
+      scientificName: raw,
+      tradeName: null,
+      appendix: 'Unverified',
+      annotation: null,
+      speciesId: null,
+      source: 'Unresolved taxon — verify on Species+ (speciesplus.net)',
+    });
+  }
+
+  // Ambiguous genus-only Diospyros warning (Madagascar pops = App II #5; mainland D. crassiflora = not listed)
+  if (resolvedName.toLowerCase().trim() === 'diospyros') {
+    return formatCitesResult({
+      scientificName: 'Diospyros spp.',
+      tradeName: 'Ebony / Ébène',
+      appendix: 'Unverified',
+      annotation: 'Specify species & origin: Madagascar Diospyros spp. = App. II (#5); Congo Basin D. crassiflora = not listed',
+      speciesId: null,
+      source: apiSource,
+    });
+  }
 
   return formatCitesResult({
     scientificName: congoMatch ? congoMatch.scientificName : resolvedName,
@@ -286,8 +316,17 @@ function formatCitesResult({ scientificName, tradeName, appendix, annotation, sp
   const isAppI = appendix === 'I';
   const isAppII = appendix === 'II';
   const isAppIII = appendix === 'III';
+  const isUnverified = appendix === 'Unverified' || appendix === 'Check';
+  const hasAnnot17 = Boolean(annotation && annotation.includes('#17'));
+  const hasAnnot15 = Boolean(annotation && annotation.includes('#15'));
 
-  const status = isAppI ? 'prohibited' : isAppII || isAppIII ? 'permit_required' : 'ok';
+  const status = isAppI
+    ? 'prohibited'
+    : isAppII || isAppIII
+    ? 'permit_required'
+    : isUnverified
+    ? 'unverified'
+    : 'ok';
 
   return {
     status,
@@ -300,16 +339,20 @@ function formatCitesResult({ scientificName, tradeName, appendix, annotation, sp
     en: isAppI
       ? `BLOCKED (CITES Appendix I): Commercial international trade in ${scientificName} is generally prohibited.`
       : isAppII
-      ? `CITES PERMITS REQUIRED (Appendix II ${annotation || ''}): ${scientificName} needs BOTH an Origin CITES Export Permit AND an EU CITES Import Permit before customs clearance.`
+      ? `CITES PERMITS REQUIRED (Appendix II ${annotation || ''}): ${scientificName} needs BOTH an Origin CITES Export Permit AND an EU CITES Import Permit before customs clearance.${hasAnnot17 ? ' Note: Annotation #17 covers logs, sawnwood, veneer, plywood & HS 44.09 transformed wood (finished wooden furniture is excluded from CITES #17, though still in EUDR).' : hasAnnot15 ? ' Note: Annotation #15 small finished-product exemption is max 10 kg per species per SHIPMENT (not per item).' : ''}`
       : isAppIII
       ? `CITES Appendix III (${annotation || ''}): ${scientificName} requires a CITES Export Permit or Certificate of Origin depending on exporting country.`
-      : `OK — Not CITES-listed: ${scientificName} does not require CITES permits. Keep the full scientific name on your EUDR DDS.`,
+      : isUnverified
+      ? `UNVERIFIED SPECIES — DO NOT ASSUME CITES CLEARANCE: “${scientificName}” could not be conclusively matched.${annotation ? ` ${annotation}.` : ' Confirm the exact Latin botanical name and check official CITES Appendices on Species+ (speciesplus.net) before exporting.'}`
+      : `Not CITES-listed (2026 Appendices): ${scientificName} does not require CITES permits.${annotation ? ` (${annotation}).` : ''} Still include the full scientific name on your EUDR DDS (Art. 9(1)(a)).`,
     fr: isAppI
       ? `BLOQUÉ (Annexe I CITES) : Le commerce international de ${scientificName} est généralement interdit.`
       : isAppII
-      ? `PERMIS CITES OBLIGATOIRES (Annexe II ${annotation || ''}) : ${scientificName} exige un Permis d’Exportation CITES d’origine ET un Permis d’Importation CITES UE avant dédouanement.`
+      ? `PERMIS CITES OBLIGATOIRES (Annexe II ${annotation || ''}) : ${scientificName} exige un Permis d’Exportation CITES d’origine ET un Permis d’Importation CITES UE avant dédouanement.${hasAnnot17 ? ' NB : l’Annotation #17 couvre grumes, sciages, placages, contreplaqués et bois profilés SH 44.09 (les meubles finis en bois sont exclus de CITES #17 mais soumis à l’EUDR).' : hasAnnot15 ? ' NB : l’exemption #15 pour petits produits finis est plafonnée à 10 kg par espèce et par EXPÉDITION (et non par article).' : ''}`
       : isAppIII
       ? `Annexe III CITES (${annotation || ''}) : ${scientificName} exige un permis d’exportation ou certificat d’origine CITES.`
-      : `OK — Non listé CITES : ${scientificName} ne nécessite pas de permis CITES. Indiquez le nom scientifique complet dans votre DDR EUDR.`,
+      : isUnverified
+      ? `ESSENCE NON VÉRIFIÉE — NE PAS PRÉSUMER CONFORME CITES : « ${scientificName} » n’a pas pu être identifiée avec certitude.${annotation ? ` ${annotation}.` : ' Confirmez le nom botanique latin exact sur Species+ (speciesplus.net) avant l’exportation.'}`
+      : `Non listé CITES (Annexes 2026) : ${scientificName} ne nécessite pas de permis CITES.${annotation ? ` (${annotation}).` : ''} Indiquez néanmoins le nom scientifique complet dans votre DDR EUDR (Art. 9(1)(a)).`,
   };
 }

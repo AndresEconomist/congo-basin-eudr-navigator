@@ -15,19 +15,60 @@ describe('TRACES-NT GeoJSON Validator', () => {
     expect(res.areaHa).toBeGreaterThan(4);
   });
 
-  it('accepts <4 ha Point geometry and rejects >=4 ha Point geometry', () => {
+  it('accepts ≤4 ha Point geometry, rejects >4 ha, flags string Area & omitted Area default', () => {
     const smallPt = {
       type: 'Feature',
-      properties: { ProductionPlace: 'SM-01', ProducerCountry: 'CM', Area: 2.5 },
-      geometry: { type: 'Point', coordinates: [13.4215, 3.1842] },
+      properties: { ProductionPlace: 'SM-01', ProducerCountry: 'CM', Area: 4 },
+      geometry: { type: 'Point', coordinates: [13.421512, 3.184219] },
     };
     const bigPt = {
       type: 'Feature',
-      properties: { ProductionPlace: 'BG-01', ProducerCountry: 'CM', Area: 5.0 },
-      geometry: { type: 'Point', coordinates: [13.4215, 3.1842] },
+      properties: { ProductionPlace: 'BG-01', ProducerCountry: 'CM', Area: 4.1 },
+      geometry: { type: 'Point', coordinates: [13.421512, 3.184219] },
     };
+    const stringAreaPt = {
+      type: 'Feature',
+      properties: { ProductionPlace: 'STR-01', ProducerCountry: 'CM', Area: '3' },
+      geometry: { type: 'Point', coordinates: [13.421512, 3.184219] },
+    };
+    const omittedAreaPt = {
+      type: 'Feature',
+      properties: { ProductionPlace: 'OM-01', ProducerCountry: 'CM' },
+      geometry: { type: 'Point', coordinates: [13.421512, 3.184219] },
+    };
+
     expect(validateEudrFeature(smallPt).valid).toBe(true);
     expect(validateEudrFeature(bigPt).valid).toBe(false);
+
+    const strRes = validateEudrFeature(stringAreaPt);
+    expect(strRes.valid).toBe(false);
+    expect(strRes.issues.some((i) => i.en.includes('Error #14'))).toBe(true);
+
+    const omRes = validateEudrFeature(omittedAreaPt);
+    expect(omRes.valid).toBe(true);
+    expect(omRes.areaHa).toBe(4);
+    expect(omRes.warnings.some((w) => w.en.includes('defaults to 4 ha'))).toBe(true);
+  });
+
+  it('warns when ANY polygon vertex has fewer than 6 decimal digits (Art. 2(28))', () => {
+    const mixedPrecisionPoly = {
+      type: 'Feature',
+      properties: { ProductionPlace: 'MP-01', ProducerCountry: 'CM' },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [
+          [
+            [10.123456, 1.123456],
+            [10.15, 1.12],
+            [10.15, 1.15],
+            [10.123456, 1.15],
+            [10.123456, 1.123456],
+          ],
+        ],
+      },
+    };
+    const res = validateEudrFeature(mixedPrecisionPoly);
+    expect(res.warnings.some((w) => w.en.includes('fewer than 6 decimal'))).toBe(true);
   });
 
   it('rejects polygon with holes (inner ring)', () => {
@@ -90,14 +131,38 @@ describe('Use 1 Triage Verdict Logic', () => {
     expect(gaLogs.status).toBe('no');
   });
 
-  it('flags CITES Appendix II caveat for Doussié / Afzelia', () => {
-    const res = computeTriageVerdict(
+  it('flags CITES Appendix II as CONDITIONAL for sawnwood but excludes #17 finished furniture (while keeping #15 conditional)', () => {
+    const doussieSawn = computeTriageVerdict(
       { speciesId: 'doussie', productForm: 'sawnwood', areaType: 'concession', deforested: 'no', hasGeo: 'yes' },
       'CM',
       'en'
     );
-    expect(res.status).toBe('yes');
-    expect(res.caveats.some((c) => c.includes('CITES Appendix II'))).toBe(true);
+    expect(doussieSawn.status).toBe('conditional');
+    expect(doussieSawn.caveats.some((c) => c.includes('CITES Appendix II'))).toBe(true);
+
+    const doussieFurniture = computeTriageVerdict(
+      { speciesId: 'doussie', productForm: 'furniture', areaType: 'concession', deforested: 'no', hasGeo: 'yes' },
+      'CM',
+      'en'
+    );
+    expect(doussieFurniture.status).toBe('yes');
+    expect(doussieFurniture.caveats.some((c) => c.includes('excluded from CITES #17'))).toBe(true);
+
+    const kevazingoFurniture = computeTriageVerdict(
+      { speciesId: 'kevazingo', productForm: 'furniture', areaType: 'concession', deforested: 'no', hasGeo: 'yes' },
+      'CM',
+      'en'
+    );
+    expect(kevazingoFurniture.status).toBe('conditional');
+  });
+
+  it('adds national log-export restriction caveats for CG/CD/CF/CM raw logs', () => {
+    const cgLogs = computeTriageVerdict(
+      { speciesId: 'okoume', productForm: 'logs', areaType: 'concession', deforested: 'no', hasGeo: 'yes' },
+      'CG',
+      'en'
+    );
+    expect(cgLogs.caveats.some((c) => c.includes('Law 33-2020'))).toBe(true);
   });
 });
 
@@ -205,6 +270,8 @@ describe('Fuzzy Species Autocomplete & CITES Lookup', () => {
   });
 
 import { ROLES } from '../src/state.js';
+import { INTERVIEW_EXCERPTS, getExcerptById } from '../src/data/interview-excerpts.js';
+import { LEGAL_FAQ_ITEMS } from '../src/data/legal-faq.js';
 
 describe('Editorial Homepage Role Cues', () => {
   it('provides concise EN and FR cues for all 5 value-chain roles', () => {
@@ -213,5 +280,51 @@ describe('Editorial Homepage Role Cues', () => {
       expect(r.cueEn).toBeTruthy();
       expect(r.cueFr).toBeTruthy();
     }
+  });
+});
+
+describe('EUDR Legal Compliance Regression Suite (2026 Audit)', () => {
+  it('maps Art. 2(40)(f)-(h) to exact statutory letters: (f) Human Rights, (g) FPIC, (h) Tax/Trade/Customs', () => {
+    const byRef = Object.fromEntries(LEGAL_PILLAR_LABELS.map((p) => [p.articleRef, p]));
+    expect(byRef['EUDR Art. 2(40)(f)'].id).toBe('hr');
+    expect(byRef['EUDR Art. 2(40)(g)'].id).toBe('fpic');
+    expect(byRef['EUDR Art. 2(40)(h)'].id).toBe('tax_trade');
+  });
+
+  it('never returns green OK for an unrecognized/misspelled species in CITES lookup', async () => {
+    const res = await checkCitesStatus('Xyznotarealspecies123');
+    expect(res.status).toBe('unverified');
+    expect(res.appendix).toBe('Unverified');
+
+    const ebony = await checkCitesStatus('Diospyros crassiflora');
+    expect(ebony.status).toBe('ok');
+    expect(ebony.en).toContain('Madagascar');
+
+    const pygeum = await checkCitesStatus('Prunus africana');
+    expect(pygeum.status).toBe('permit_required');
+
+    const bubinga = await checkCitesStatus('Guibourtia demeusei');
+    expect(bubinga.status).toBe('permit_required');
+    expect(bubinga.en).toContain('per SHIPMENT');
+  });
+
+  it('keeps interview-excerpts.js 100% anonymized, authentic, and aligned with cited IDs', () => {
+    for (const requiredId of ['1.2', '2.5', '3.3', '4.4']) {
+      expect(getExcerptById(requiredId)).toBeTruthy();
+    }
+    const serialized = JSON.stringify(INTERVIEW_EXCERPTS);
+    expect(serialized).not.toMatch(/Nkok/i);
+    expect(serialized).not.toMatch(/pass the DDS reference/i);
+    expect(serialized).not.toMatch(/Verification Number/i);
+    expect(serialized).not.toMatch(/80% of the legwork/i);
+  });
+
+  it('includes EUTR timber Art. 38(3) carve-out and Art. 7 EORI dual-operator rule in Legal FAQ', () => {
+    const datesFaq = LEGAL_FAQ_ITEMS.find((f) => f.id === 'dates');
+    expect(datesFaq.en.a).toContain('30 December 2026');
+    expect(datesFaq.en.a).toContain('EUTR');
+    const rolesFaq = LEGAL_FAQ_ITEMS.find((f) => f.id === 'roles');
+    expect(rolesFaq.en.a).toContain('Art. 7');
+    expect(rolesFaq.en.a).toContain('TARIC');
   });
 });

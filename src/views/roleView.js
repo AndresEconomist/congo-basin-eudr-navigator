@@ -84,21 +84,21 @@ export function renderRoleView(navigate) {
       <div class="ed-risk-brief-right">
         <ul class="clean-list">
           ${isStd ? (isFr ? `
-            <li><strong>Contrôles UE :</strong> 3 % des volumes inspectés par les autorités.</li>
+            <li><strong>Contrôles UE (Art. 16(8)) :</strong> au moins <strong>3 % des opérateurs</strong> UE contrôlés chaque année (les quotas en volume ne s’appliquent qu’au Risque Élevé : ≥ 9 % opérateurs & ≥ 9 % volume).</li>
             <li><strong>Preuves Art. 10 & 11 :</strong> pré-contrôle satellite, preuve CLIP (FPIC), quitus fiscaux/CNPS et réconciliation usine.</li>
             <li><strong>Conseil :</strong> en tant que ${roleObj.fr}, préparez ces pièces avant l’embarquement.</li>
           ` : `
-            <li><strong>EU Audit Rate:</strong> 3% of import volumes inspected by authorities.</li>
+            <li><strong>EU Audit Quota (Art. 16(8)):</strong> at least <strong>3% of EU operators</strong> inspected annually (volume quotas apply only to High-Risk origins: ≥ 9% operators & ≥ 9% quantity).</li>
             <li><strong>Art. 10 & 11 Proof:</strong> satellite pre-screening, independent FPIC proof, current tax/social receipts, and volume reconciliation.</li>
             <li><strong>Action:</strong> as ${roleObj.en}, preparing this up front prevents port holds.</li>
           `) : (isFr ? `
-            <li><strong>Contrôles UE :</strong> 1 % des volumes inspectés (Art. 13 simplifié).</li>
-            <li><strong>Piège du Risque Faible :</strong> 100 % des coordonnées GPS et les 8 piliers de légalité restent obligatoires.</li>
-            <li><strong>Vigilance :</strong> toute alerte rouge réactive l’atténuation complète.</li>
+            <li><strong>Contrôles UE (Art. 16(10)) :</strong> au moins <strong>1 % des opérateurs</strong> UE contrôlés par an (Art. 13 simplifié).</li>
+            <li><strong>Piège du Risque Faible :</strong> 100 % des coordonnées GPS et les 8 piliers de légalité (Art. 2(40)) restent obligatoires.</li>
+            <li><strong>Révision 2026 (SWD(2025) 129) :</strong> le classement de mai 2025 n’intégrait pas encore la dégradation forestière et sera réexaminé par la Commission (FAO FRA 2025) ; toute alerte rouge réactive l’atténuation Art. 10/11.</li>
           ` : `
-            <li><strong>EU Audit Rate:</strong> 1% of import volumes inspected (Art. 13 simplified).</li>
-            <li><strong>Low-Risk Trap:</strong> 100% plot GPS coordinates and all 8 national legality pillars remain mandatory.</li>
-            <li><strong>Alert Rule:</strong> any red flag triggers full Art. 10 & 11 checks.</li>
+            <li><strong>EU Audit Quota (Art. 16(10)):</strong> at least <strong>1% of EU operators</strong> inspected annually (Art. 13 simplified).</li>
+            <li><strong>Low-Risk Trap:</strong> 100% plot GPS coordinates and all 8 national legality pillars (Art. 2(40)) remain mandatory.</li>
+            <li><strong>2026 Review Note (SWD(2025) 129):</strong> the May 2025 list did not yet incorporate forest degradation and is scheduled for Commission review (FAO FRA 2025); any red flag triggers full Art. 10 & 11 checks.</li>
           `)}
         </ul>
         <div class="btn-row mt-md">

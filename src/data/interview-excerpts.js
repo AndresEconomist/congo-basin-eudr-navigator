@@ -1,434 +1,443 @@
 /**
- * Industry Field Reality: 42 Anonymized Congo Basin & EU Market Interview Excerpts
- * Source: EUDR_Industry_Interview_Excerpts_Training_Compendium_Anonymized.docx
- * Organized by topic & stakeholder cohort in plain-language EN & FR.
+ * Authentic Anonymized Industry & Regulatory Perspectives on EUDR Implementation
+ * Source: EUDR_Industry_Interview_Excerpts_Training_Compendium_Anonymized.docx (2024–2026, Chatham House Non-Attribution Edition)
+ * Curated set of 20 high-impact excerpts from the 42-excerpt multi-stakeholder compendium.
  */
 
 export const INSIGHT_TOPICS = [
-  { id: 'all', en: 'All Topics (27)', fr: 'Tous les sujets (27)' },
-  { id: 'geolocation', en: 'Geolocation & Mapping', fr: 'Géolocalisation & Cartes' },
-  { id: 'traceability', en: 'Mill Mixing & Traceability', fr: 'Mélange en scierie & Traçabilité' },
-  { id: 'legality', en: 'Legality, FPIC & Governance', fr: 'Légalité, CLIP & Gouvernance' },
-  { id: 'cites', en: 'CITES & Species Rules', fr: 'CITES & Essences' },
-  { id: 'cost_risk', en: 'Costs, Buyers & Benchmarking', fr: 'Coûts, Acheteurs & Risques' },
-  { id: 'smallholders', en: 'Smallholders & Community Forests', fr: 'Petits exploitants & Forêts comm.' },
+  { id: 'all', en: 'All Topics', fr: 'Tous les thèmes' },
+  { id: 'documentation', en: 'Dossiers & Traceability', fr: 'Dossiers & traçabilité' },
+  { id: 'sawmill', en: 'Sawmills & Mixing', fr: 'Scieries & mélanges' },
+  { id: 'risk', en: 'Low-Risk Trap & CITES', fr: 'Piège risque faible & CITES' },
+  { id: 'audits', en: 'EU Audits & Penalties', fr: 'Audits UE & sanctions' },
+  { id: 'certification', en: 'Certification & FLEGT', fr: 'Certification & FLEGT' },
+  { id: 'market', en: 'Market Access & Value', fr: 'Accès marché & valeur' },
+  { id: 'governance', en: 'National Systems & Capacity', fr: 'Systèmes nationaux & capacités' },
 ];
 
 export const INTERVIEW_EXCERPTS = [
-  // Cohort 1: Industrial Timber Exporters & Integrated Concession-Mills
   {
     id: '1.1',
-    topic: 'traceability',
-    cohortEn: 'Industrial Exporter / Concession-Mill',
-    cohortFr: 'Exportateur industriel / Concession-Scierie',
-    uses: ['process', 'walkthrough'],
+    topic: 'audits',
+    cohortEn: 'EU Importers & Downstream Buyers',
+    cohortFr: 'Importateurs UE & acheteurs en aval',
+    roleLabelEn: 'European Timber Importer Representative',
+    roleLabelFr: 'Représentant d’un importateur européen de bois',
+    uses: ['process'],
     en: {
-      quote: '“Our European buyers keep asking for a single polygon per container, but a plywood panel blends veneers from four different cutting blocks.”',
-      takeaway: 'Use physical batch/shift segregation or declare all contributing plots in excess (if 100% are compliant). Mass balance is banned.',
+      quote:
+        '“One of our importers in [one EU Member State] gave us an example that when he buys timber from tropical Africa—sourcing in [tropical African producing countries], for example—his due diligence process is around 700 to 750 pages for one supplier, one product, one country. And he gave me clear evidence of a company in [another EU Member State] sourcing from the same supplier, the same product, same country, where the only due diligence document this company needed was a customs paper. [...] We have one regulation that is valid for all, but it’s not going to be implemented in the same way. And by implementing it unevenly, you divert trade flows.”',
+      takeaway:
+        'Member State inspection rigor varies in practice—prepare a clean, verifiable compliance file rather than relying on minimal port checks.',
     },
     fr: {
-      quote: '« Nos acheteurs européens demandent un seul polygone par conteneur, alors qu’un panneau de contreplaqué mélange des placages de quatre assiettes de coupe. »',
-      takeaway: 'Utilisez la ségrégation physique par lot/équipe ou déclarez toutes les parcelles contributrices (si 100 % conformes). Le bilan massique est interdit.',
+      quote:
+        '« Un de nos importateurs dans [un État membre de l’UE] nous a montré que lorsqu’il achète du bois d’Afrique tropicale, son dossier de diligence raisonnée représente environ 700 à 750 pages pour un fournisseur, un produit et un pays. Il nous a montré la preuve claire d’une entreprise d’[un autre État membre] achetant au même fournisseur où le seul document demandé était un papier douanier. [...] Nous avons un règlement unique, mais une application inégale détourne les flux commerciaux. »',
+      takeaway:
+        'La rigueur des contrôles varie selon les États membres : préparez un dossier solide et vérifiable plutôt que de compter sur un contrôle douanier minimal.',
     },
   },
   {
     id: '1.2',
-    topic: 'cost_risk',
-    cohortEn: 'Industrial Exporter / Concession-Mill',
-    cohortFr: 'Exportateur industriel / Concession-Scierie',
-    uses: ['triage', 'walkthrough'],
+    topic: 'documentation',
+    cohortEn: 'EU Importers & Downstream Buyers',
+    cohortFr: 'Importateurs UE & acheteurs en aval',
+    roleLabelEn: 'European National Timber Trade Federation Representative',
+    roleLabelFr: 'Fédération nationale européenne du commerce du bois',
+    uses: ['walkthrough'],
     en: {
-      quote: '“We already pay for FSC and OLB audits every year, yet buyers still reject shipments if our GeoJSON has one self-crossing vertex.”',
-      takeaway: 'Certifications help with Art. 10 risk assessment, but they never replace a clean TRACES-NT GeoJSON file.',
+      quote:
+        '“If I look at tropical timber concessions in [a major tropical forest basin], they have all the information, they have all the documents, they all have a GIS system where they have their coordinates. It is all there and can be supplied immediately, but they very often don’t know what they need to supply. So we see someone send out a file with 500 megabytes and 100 documents, and the employees [at the European importer] are overwhelmed. They don’t really know what they need there.”',
+      takeaway:
+        'Send a structured, indexed DDS summary dossier mapped to EUDR Art. 9 and Art. 2(40) rather than an unorganized 500 MB file dump.',
     },
     fr: {
-      quote: '« Nous payons déjà des audits FSC et OLB chaque année, mais les acheteurs bloquent le dossier si notre GeoJSON a un seul croisement de ligne. »',
-      takeaway: 'Les certifications aident à l’évaluation des risques (art. 10), mais ne remplacent jamais un fichier GeoJSON conforme TRACES-NT.',
-    },
-  },
-  {
-    id: '1.3',
-    topic: 'geolocation',
-    cohortEn: 'Industrial Exporter / Concession-Mill',
-    cohortFr: 'Exportateur industriel / Concession-Scierie',
-    uses: ['screener', 'process'],
-    en: {
-      quote: '“In dense canopy, handheld GPS drifts by 15 meters—so two adjacent cutting blocks overlapped and triggered a validation error.”',
-      takeaway: 'Always validate polygons for overlaps/kinks and round to 6 decimal places before sending coordinates up-chain.',
-    },
-    fr: {
-      quote: '« Sous couvert dense, le GPS portable dérive de 15 mètres ; deux assiettes voisines se sont chevauchées et ont bloqué la validation. »',
-      takeaway: 'Vérifiez toujours l’absence de croisements et arrondissez à 6 décimales avant d’envoyer les coordonnées.',
+      quote:
+        '« Si je regarde les concessions forestières tropicales dans [un grand bassin forestier tropical], elles ont toutes les informations, tous les documents et un SIG avec leurs coordonnées. Tout est disponible immédiatement, mais elles ne savent souvent pas quoi fournir. Nous voyons des entreprises envoyer un fichier de 500 mégaoctets et 100 documents, et les équipes [chez l’importateur européen] sont débordées. »',
+      takeaway:
+        'Transmettez une synthèse DDR structurée et indexée selon les Art. 9 et 2(40) plutôt qu’un envoi brut de 500 Mo.',
     },
   },
   {
     id: '1.4',
-    topic: 'cites',
-    cohortEn: 'Industrial Exporter / Concession-Mill',
-    cohortFr: 'Exportateur industriel / Concession-Scierie',
-    uses: ['triage', 'walkthrough'],
+    topic: 'risk',
+    cohortEn: 'EU Importers & Downstream Buyers',
+    cohortFr: 'Importateurs UE & acheteurs en aval',
+    roleLabelEn: 'European Timber Importer Association Representative',
+    roleLabelFr: 'Association européenne d’importateurs de bois',
+    uses: ['triage'],
     en: {
-      quote: '“One container of mixed sawnwood had 8% Afzelia (Doussié) inside—customs held the whole shipment for missing an EU CITES Import Permit.”',
-      takeaway: 'Screen every single species in a mixed shipment against CITES Appendix II (#17 / #15) before loading.',
+      quote:
+        '“There are certain countries where you can’t really import from anymore because it’s too complicated to fulfill [EUTR or EUDR]. There is no practical way of mitigating the risks. So our importers have stopped [buying from certain fragile producing countries]—we don’t really have importers from these countries anymore because you cannot mitigate the risks. There is no certification there, and it’s not really feasible to go there yourself and check in the forest.”',
+      takeaway:
+        'Without verifiable plot geolocation and national legality documentation, risk-averse EU buyers may withdraw from fragile origins altogether.',
     },
     fr: {
-      quote: '« Un conteneur de sciages mixtes contenait 8 % de Doussié (Afzelia) — la douane a bloqué tout le lot faute de permis d’importation CITES UE. »',
-      takeaway: 'Vérifiez chaque essence d’un lot mixte par rapport à l’Annexe II CITES (#17 / #15) avant l’empotage.',
+      quote:
+        '« Il y a certains pays d’où l’on ne peut pratiquement plus importer car il est trop complexe de satisfaire [au RBUE ou à l’EUDR]. Il n’y a aucun moyen pratique d’atténuer les risques. Nos importateurs ont donc cessé d’acheter dans certains pays fragiles parce qu’il n’y a pas de certification et qu’il n’est pas réaliste d’aller vérifier soi-même en forêt. »',
+      takeaway:
+        'Sans géolocalisation vérifiable ni preuves nationales de légalité, les acheteurs européens risquent de se retirer des origines jugées trop risquées.',
     },
   },
   {
     id: '1.5',
-    topic: 'traceability',
-    cohortEn: 'Industrial Exporter / Concession-Mill',
-    cohortFr: 'Exportateur industriel / Concession-Scierie',
+    topic: 'market',
+    cohortEn: 'EU Importers & Downstream Buyers',
+    cohortFr: 'Importateurs UE & acheteurs en aval',
+    roleLabelEn: 'European National Timber Trade Federation Representative',
+    roleLabelFr: 'Fédération nationale européenne du commerce du bois',
     uses: ['process'],
     en: {
-      quote: '“At the Special Economic Zone (Nkok), our mill buys logs from 12 different suppliers. Keeping their piles physically separated takes real yard space.”',
-      takeaway: 'SEZ mills must tag logs by origin concession/plot and run segregated production runs for EU-bound orders.',
+      quote:
+        '“They were saying already under EUTR that they should get a premium for a certified product, but the opposite is the case: they have to pay more for getting that product, and the market doesn’t pay the premium. If you as an end consumer walk into a hardware shop in [an EU Member State] and look for a piece of oak—one certified and one not certified—unless you have a very good awareness of what certification is, you wouldn’t pay more for the certified product. [...] It is a market entry mechanism, still.”',
+      takeaway:
+        'Treat EUDR readiness as the mandatory ticket to maintain EU market access rather than expecting an automatic retail price premium.',
     },
     fr: {
-      quote: '« Dans la Zone Économique Spéciale (Nkok), notre usine achète à 12 fournisseurs. Séparer physiquement les parcs à grumes demande de l’organisation. »',
-      takeaway: 'Les usines en ZES doivent marquer les grumes par parcelle d’origine et lancer des séries dédiées pour les commandes UE.',
+      quote:
+        '« On disait déjà sous le RBUE qu’un produit certifié obtiendrait une prime de prix, mais c’est l’inverse : il faut payer plus cher pour l’obtenir et le marché ne paie pas la prime. Si un consommateur entre dans un magasin de bricolage dans [un État membre], il ne paiera pas plus cher pour du bois certifié sans forte sensibilisation. [...] Cela reste avant tout un mécanisme d’accès au marché. »',
+      takeaway:
+        'Considérez la conformité EUDR comme la condition indispensable d’accès au marché UE, et non comme une garantie de prime de prix.',
     },
   },
   {
     id: '1.6',
-    topic: 'legality',
-    cohortEn: 'Industrial Exporter / Concession-Mill',
-    cohortFr: 'Exportateur industriel / Concession-Scierie',
+    topic: 'risk',
+    cohortEn: 'EU Importers & Downstream Buyers',
+    cohortFr: 'Importateurs UE & acheteurs en aval',
+    roleLabelEn: 'European Timber Trade Representative',
+    roleLabelFr: 'Représentant européen du commerce du bois',
+    uses: ['process'],
+    en: {
+      quote:
+        '“With the simplifications of the EUDR, the only ones who now bear all the responsibility and all the requirements to respect are the importers. When policymakers fought over this, I told them: ‘Stop this, you are putting all the obligations of the regulation onto the smallest actors,’ because our importer members are almost all small businesses—not huge pulp and paper multinationals.”',
+      takeaway:
+        'Under Reg. (EU) 2025/2650, downstream EU simplification concentrates full legal due diligence and DDS liability on the primary EU importer—often an SME.',
+    },
+    fr: {
+      quote:
+        '« Avec les simplifications de l’EUDR, les seuls qui portent désormais toute la responsabilité et toutes les exigences à respecter sont les importateurs. J’ai dit aux décideurs : "Arrêtez, vous mettez toutes les obligations sur les plus petits acteurs", car nos membres importateurs sont presque tous des PME, pas des multinationales de la pâte à papier. »',
+      takeaway:
+        'Avec le règlement (UE) 2025/2650, la simplification en aval concentre l’intégralité de la diligence raisonnée et du dépôt DDR sur l’importateur UE — souvent une PME.',
+    },
+  },
+  {
+    id: '1.8',
+    topic: 'certification',
+    cohortEn: 'EU Importers & Downstream Buyers',
+    cohortFr: 'Importateurs UE & acheteurs en aval',
+    roleLabelEn: 'European Timber Wholesaler Representative',
+    roleLabelFr: 'Représentant d’un grossiste européen en bois',
     uses: ['walkthrough'],
     en: {
-      quote: '“Tax receipts and CNPS social security certificates expire every quarter—if one is missing at audit time, the whole legality file stalls.”',
-      takeaway: 'Keep a live quarterly folder of Tax Clearance, CNPS, and Annual Cutting Permits (AAC) linked to each shipment.',
+      quote:
+        '“Certification has become one of the most important tools for risk mitigation, particularly when sourcing from higher-risk countries. [...] At the same time, certification does not automatically guarantee EUDR compliance. Certification assesses management systems and specific actors within the supply chain, whereas EUDR requires importers to evaluate the entire chain and connect the information across all steps.”',
+      takeaway:
+        'Third-party certification (FSC/PEFC/OLB) supports risk assessment and mitigation, but never replaces plot geolocation, legality verification, or DDS filing (Guidance §10).',
     },
     fr: {
-      quote: '« Les quitus fiscaux et attestations CNPS expirent chaque trimestre ; s’il en manque un lors du contrôle, tout le dossier de légalité bloque. »',
-      takeaway: 'Tenez à jour chaque trimestre le dossier fiscal, CNPS et AAC lié à chaque expédition.',
+      quote:
+        '« La certification est devenue l’un des outils les plus importants d’atténuation des risques, surtout dans les pays plus risqués. [...] En même temps, elle ne garantit pas automatiquement la conformité EUDR : elle évalue des systèmes de gestion et certains acteurs, alors que l’EUDR exige de relier les informations sur toute la chaîne. »',
+      takeaway:
+        'La certification volontaire (FSC/PEFC/OLB) aide à évaluer et atténuer les risques, mais ne remplace jamais la géolocalisation, la preuve de légalité ni la DDR (Orientations §10).',
     },
   },
   {
-    id: '1.7',
-    topic: 'cost_risk',
-    cohortEn: 'Industrial Exporter / Concession-Mill',
-    cohortFr: 'Exportateur industriel / Concession-Scierie',
-    uses: ['triage', 'process'],
+    id: '1.9',
+    topic: 'audits',
+    cohortEn: 'EU Importers & Downstream Buyers',
+    cohortFr: 'Importateurs UE & acheteurs en aval',
+    roleLabelEn: 'European Commodity & Trade Representative',
+    roleLabelFr: 'Représentant européen du commerce des matières premières',
+    uses: ['process'],
     en: {
-      quote: '“Some Asian buyers asked us for EUDR polygons too—because their European furniture customers now demand Congo Basin origin proof.”',
-      takeaway: 'Even indirect exports via third-country hubs (China, Vietnam, Turkey) need full plot GeoJSON to enter the EU.',
+      quote:
+        '“What everybody always comes up with is 4% of my turnover. A medium-sized European company said publicly: ‘I can do it once; the second time we’re wiped out.’ So the risks are really big. [...] And one last comment: the boat that is waiting and cannot unload has a cost in itself—waiting is not justified.”',
+      takeaway:
+        'Maximum fines of at least 4% of EU turnover (Art. 25) plus container demurrage mean importers will reject incomplete supplier documentation before vessels even sail.',
     },
     fr: {
-      quote: '« Certains acheteurs asiatiques nous demandent aussi les polygones EUDR, car leurs clients européens exigent la preuve d’origine du Bassin du Congo. »',
-      takeaway: 'Même les exportations indirectes via des hubs tiers (Chine, Vietnam, Turquie) nécessitent le GeoJSON complet pour entrer dans l’UE.',
+      quote:
+        '« Ce qui revient toujours, c’est 4 % de mon chiffre d’affaires. Une entreprise européenne de taille moyenne a déclaré publiquement : "Je peux survivre une fois ; la deuxième fois, nous disparaissons." Les enjeux sont énormes. [...] Et le navire qui attend sans pouvoir décharger engendre déjà un coût considérable. »',
+      takeaway:
+        'Les amendes maximales d’au moins 4 % du CA UE (Art. 25) et les frais de surestarie poussent les importateurs à refuser tout dossier incomplet avant l’embarquement.',
     },
   },
-
-  // Cohort 2: Independent Sawmills, Veneer/Plywood & SEZ Processors
   {
     id: '2.1',
-    topic: 'traceability',
-    cohortEn: 'Sawmill / Veneer / Plywood Mill',
-    cohortFr: 'Scierie / Usine de placage & contreplaqué',
-    uses: ['process', 'walkthrough'],
+    topic: 'sawmill',
+    cohortEn: 'Tropical Producers & Exporters',
+    cohortFr: 'Producteurs & exportateurs tropicaux',
+    roleLabelEn: 'Tropical Timber Concessionaire & Exporter',
+    roleLabelFr: 'Concessionnaire & exportateur de bois tropicaux',
+    uses: ['process'],
     en: {
-      quote: '“When logs arrive at the mill pond without barcoded hammer marks, we can’t link the sawn boards back to the forest plot.”',
-      takeaway: 'Require plot coordinates + national waybill (SIGIF II / SIVL / TRACER) at the mill gate BEFORE unloading.',
+      quote:
+        '“The whole ministry, including the forest minister, was in our concession a few months ago because we wanted to show them that it’s not possible to write the coordinates of every tree on every wood package. A wood package has maybe 40 pieces, and those 40 pieces might come from 40 different trees. [...] We told them: ‘This law was written for a mobile sawmill where it’s one tree after the other, not an industrial sawmill where trees are passing everywhere. We can tell you which trees were sawn between 8:00 and 12:00 today, but we cannot tell you this specific board came from that specific tree.’”',
+      takeaway:
+        'Industrial sawmills do not need single-tree-to-single-board matching: use shift/batch segregation and declare all plausible contributing harvest plots (100% verified, zero unknown wood).',
     },
     fr: {
-      quote: '« Quand les grumes arrivent au parc sans marquage ni code-barres, impossible de relier les sciages à la parcelle forestière. »',
-      takeaway: 'Exigez les coordonnées de la parcelle + la lettre de voiture (SIGIF II / SIVL / TRACER) à l’entrée de l’usine AVANT le déchargement.',
+      quote:
+        '« Tout le ministère, y compris le ministre des Forêts, est venu dans notre concession pour constater qu’il est impossible d’inscrire les coordonnées de chaque arbre sur chaque colis de bois : un colis contient 40 planches qui peuvent venir de 40 arbres différents. [...] Nous pouvons dire quels arbres ont été sciés entre 8 h et 12 h aujourd’hui, mais pas de quel arbre précis vient cette planche exacte. »',
+      takeaway:
+        'Les scieries industrielles n’ont pas à relier chaque planche à un arbre unique : appliquez la ségrégation par lot/équipe et déclarez toutes les parcelles contributrices plausibles (100 % vérifiées).',
     },
   },
   {
     id: '2.2',
-    topic: 'cost_risk',
-    cohortEn: 'Sawmill / Veneer / Plywood Mill',
-    cohortFr: 'Scierie / Usine de placage & contreplaqué',
+    topic: 'governance',
+    cohortEn: 'Tropical Producers & Exporters',
+    cohortFr: 'Producteurs & exportateurs tropicaux',
+    roleLabelEn: 'Tropical Timber Concessionaire & Exporter',
+    roleLabelFr: 'Concessionnaire & exportateur de bois tropicaux',
     uses: ['walkthrough'],
     en: {
-      quote: '“Running an EU-only shift costs 12% more in setup time, so we only run EUDR-segregated batches when the buyer commits to volume.”',
-      takeaway: 'Plan dedicated EU shifts/lines and pass the DDS reference + batch log up to the exporter.',
+      quote:
+        '“You have people in the forest ministry who clearly do not have the technical level needed in their position—not because of bad intentions, but because they were never given the training. And then they talk about introducing traceability systems and asking donors for money for software, when they don’t yet have the capacity to operate it. [...] Financing traceability software without building human capacity first will fail.”',
+      takeaway:
+        'Do not wait for national traceability IT portals to solve EUDR alone—maintain your own auditable GIS polygons, batch logs, and signed legal permits in-house.',
     },
     fr: {
-      quote: '« Une équipe dédiée UE coûte 12 % plus cher en réglage ; nous ne lançons des lots ségrégués EUDR que sur engagement de volume. »',
-      takeaway: 'Planifiez des séries/équipes UE dédiées et transmettez le registre de lot avec les parcelles à l’exportateur.',
-    },
-  },
-  {
-    id: '2.3',
-    topic: 'geolocation',
-    cohortEn: 'Sawmill / Veneer / Plywood Mill',
-    cohortFr: 'Scierie / Usine de placage & contreplaqué',
-    uses: ['screener'],
-    en: {
-      quote: '“One supplier sent us a PDF scan of a hand-drawn map instead of GeoJSON. Our EU importer rejected it in five minutes.”',
-      takeaway: 'Paper maps and PDFs are not accepted by TRACES-NT—convert boundaries into valid WGS84 GeoJSON.',
-    },
-    fr: {
-      quote: '« Un fournisseur nous a envoyé un scan PDF d’une carte dessinée à la main au lieu d’un GeoJSON. L’importateur UE l’a refusé en 5 minutes. »',
-      takeaway: 'Les cartes papier et PDF sont refusés par TRACES-NT : convertissez les limites en GeoJSON WGS84 valide.',
+      quote:
+        '« Dans le ministère des Forêts, certains agents n’ont pas le niveau technique requis — non par mauvaise intention, mais faute de formation. Et on parle de financer des logiciels de traçabilité alors que la capacité humaine pour les exploiter manque encore. [...] Financer un logiciel sans renforcer d’abord les capacités humaines échouera. »',
+      takeaway:
+        'N’attendez pas les seuls portails publics : tenez en interne vos propres polygones SIG vérifiés, registres de lots et permis légaux signés.',
     },
   },
   {
     id: '2.4',
-    topic: 'legality',
-    cohortEn: 'Sawmill / Veneer / Plywood Mill',
-    cohortFr: 'Scierie / Usine de placage & contreplaqué',
-    uses: ['walkthrough'],
+    topic: 'documentation',
+    cohortEn: 'Tropical Producers & Exporters',
+    cohortFr: 'Producteurs & exportateurs tropicaux',
+    roleLabelEn: 'Tropical Timber Concessionaire & Exporter',
+    roleLabelFr: 'Concessionnaire & exportateur de bois tropicaux',
+    uses: ['process'],
     en: {
-      quote: '“Sawmill residues and offcuts turned into briquettes or finger-jointed boards are still in EUDR scope if made from virgin logs—only end-of-life waste is exempt.”',
-      takeaway: 'By-products from primary milling (offcuts, sawdust briquettes) require the same plot geolocation as prime sawnwood.',
+      quote:
+        '“We have two hats. Our companies in [producing countries] are outside the EU—they are only delivering data to the customer. Then our small trading unit in [an EU Member State] imports from our own companies, so it wears the hat of an EU Operator. For our EU unit, it is critical to know how TRACES will work, how the interfaces connect, and how country risk ratings and certification databases will function in practice.”',
+      takeaway:
+        'Non-EU subsidiaries prepare and transmit plot/legality data; the EU-established legal entity is the EUDR Operator responsible for TRACES-NT DDS submission.',
     },
     fr: {
-      quote: '« Les chutes de scierie transformées en briquettes ou bois aboutés restent sous EUDR ; seuls les déchets en fin de vie sont exemptés. »',
-      takeaway: 'Les sous-produits de première transformation exigent la même géolocalisation que les sciages principaux.',
+      quote:
+        '« Nous avons deux casquettes. Nos sociétés dans [les pays producteurs] sont hors UE : elles fournissent uniquement les données au client. Puis notre petite entité commerciale dans [un État membre] importe de nos propres sociétés et porte la casquette d’Opérateur UE, qui doit maîtriser TRACES, les interfaces et le classement des risques. »',
+      takeaway:
+        'Les filiales hors UE préparent les données parcelles/légalité ; c’est l’entité établie dans l’UE qui porte le statut d’Opérateur EUDR et dépose la DDR dans TRACES-NT.',
     },
   },
   {
     id: '2.5',
-    topic: 'cites',
-    cohortEn: 'Sawmill / Veneer / Plywood Mill',
-    cohortFr: 'Scierie / Usine de placage & contreplaqué',
-    uses: ['triage'],
+    topic: 'market',
+    cohortEn: 'Tropical Producers & Exporters',
+    cohortFr: 'Producteurs & exportateurs tropicaux',
+    roleLabelEn: 'Tropical Timber Producer Representative',
+    roleLabelFr: 'Représentant des producteurs de bois tropicaux',
+    uses: ['home', 'triage'],
     en: {
-      quote: '“Even a thin face veneer of Khaya (African mahogany) on a poplar core triggers CITES Appendix II permit rules under Annotation #17.”',
-      takeaway: 'Veneer and plywood containing CITES-listed species require CITES permits regardless of thickness.',
+      quote:
+        '“Wood today is no longer a neutral commodity as it was a few decades ago; it is a regulated product. A parcel of wood without documentation no longer has the same value for an importer as a parcel of wood backed by legal harvest proof and environmental management certification. A parcel without documents and a parcel with a full dossier are two completely different products on the market.”',
+      takeaway:
+        'Documentation is now part of the product itself—concessions that deliver complete EUDR dossiers protect commercial value and buyer trust.',
     },
     fr: {
-      quote: '« Même un placage fin de Khaya (acajou d’Afrique) sur âme peuplier déclenche les règles CITES Annexe II (#17). »',
-      takeaway: 'Les placages et contreplaqués contenant une essence CITES exigent des permis CITES quelle que soit l’épaisseur.',
+      quote:
+        '« Le bois n’est plus aujourd’hui une matière première neutre comme il y a quelques décennies ; c’est un produit réglementé. Un colis de bois sans documentation n’a plus la même valeur pour un importateur qu’un colis appuyé par des preuves de récolte légale et de gestion environnementale. Ce sont deux produits complètement différents sur le marché. »',
+      takeaway:
+        'La documentation fait désormais partie intégrante du produit : un dossier EUDR complet protège votre valeur commerciale et la fidélité des acheteurs.',
     },
   },
   {
     id: '2.6',
-    topic: 'cost_risk',
-    cohortEn: 'Sawmill / Veneer / Plywood Mill',
-    cohortFr: 'Scierie / Usine de placage & contreplaqué',
-    uses: ['process'],
+    topic: 'governance',
+    cohortEn: 'Tropical Producers & Exporters',
+    cohortFr: 'Producteurs & exportateurs tropicaux',
+    roleLabelEn: 'Senior Forestry Official, Producer-Country Forestry Ministry',
+    roleLabelFr: 'Haut fonctionnaire, Ministère des Forêts d’un pays producteur',
+    uses: ['walkthrough'],
     en: {
-      quote: '“If one supplier in a 10-supplier plywood batch has a deforestation alert, the entire batch becomes non-compliant for the EU.”',
-      takeaway: 'Screen every supplier’s polygon BEFORE mixing logs into a veneer or plywood production batch.',
+      quote:
+        '“In [our region], our operators are concessionaires, but the land still belongs to the State. Don’t you have the impression of settling EUDR implementation purely private-to-private without involving national competent authorities? We don’t even know which clauses govern the use of our national geolocation data, which can touch on national sovereignty. And what about our small producers who don’t have the same management systems as big exporters—won’t they be marginalized?”',
+      takeaway:
+        'Engage early with national forestry ministries on geolocation sharing and support smallholders/community forests with mapped boundaries so they stay connected to EU chains.',
     },
     fr: {
-      quote: '« Si un seul fournisseur sur 10 dans un lot de contreplaqué a une alerte déforestation, tout le lot devient non conforme pour l’UE. »',
-      takeaway: 'Analysez le polygone de chaque fournisseur AVANT de mélanger les grumes dans une série de déroulage.',
+      quote:
+        '« Dans [notre région], nos opérateurs sont des concessionnaires, mais la terre appartient à l’État. N’avez-vous pas l’impression de régler l’EUDR de privé à privé sans impliquer les autorités nationales ? Et qu’en est-il de nos petits producteurs qui n’ont pas les mêmes systèmes de gestion que les grands exportateurs : ne risquent-ils pas d’être marginalisés ? »',
+      takeaway:
+        'Impliquez les ministères des Forêts sur le partage des données géographiques et accompagnez la cartographie des petits producteurs et forêts communautaires.',
     },
   },
-
-  // Cohort 3: EU Operators, Importers & Downstream Traders
   {
     id: '3.1',
-    topic: 'cost_risk',
-    cohortEn: 'EU Operator / Importer',
-    cohortFr: 'Opérateur / Importateur UE',
-    uses: ['process', 'walkthrough'],
+    topic: 'audits',
+    cohortEn: 'EU Competent Authorities',
+    cohortFr: 'Autorités compétentes de l’UE',
+    roleLabelEn: 'EU Member State Competent Authority Representative',
+    roleLabelFr: 'Représentant d’une autorité compétente d’un État membre UE',
+    uses: ['process'],
     en: {
-      quote: '“Our customs broker won’t even file the import declaration until we give them the TRACES-NT DDS Reference Number and Verification Number.”',
-      takeaway: 'No DDS Reference Number in SAD Box 44 = container blocked at EU border.',
+      quote:
+        '“We will adopt an attitude of ‘pédagogie’ [education and guidance] by publishing as much documentation upstream as possible. In our initial controls, there will be an adaptation period for our own inspectors as well as for companies. Our goal is not to punish someone who is struggling to get into compliance; it is to accompany all sectors so that over the medium to long term, controls become stricter and the regulation works effectively.”',
+      takeaway:
+        'Good-faith operators who build documented due diligence systems early are far better positioned during initial Competent Authority reviews than companies that wait.',
     },
     fr: {
-      quote: '« Notre transitaire ne dépose même pas la déclaration en douane sans le numéro de référence DDR TRACES-NT et le code de vérification. »',
-      takeaway: 'Sans numéro de référence DDR en case 44 du DAU, le conteneur est bloqué à la frontière UE.',
+      quote:
+        '« Nous adopterons une attitude de pédagogie en publiant un maximum de documentation en amont. Lors des premiers contrôles, il y aura une période d’adaptation pour nos inspecteurs comme pour les entreprises. Notre objectif n’est pas de sanctionner une entreprise qui s’efforce de se mettre en conformité, mais d’accompagner les filières avant que les contrôles ne se durcissent. »',
+      takeaway:
+        'Les entreprises de bonne foi dotées d’un système documenté seront bien mieux préparées lors des premiers contrôles que celles qui attendent la dernière minute.',
     },
   },
   {
     id: '3.2',
-    topic: 'cost_risk',
-    cohortEn: 'EU Operator / Importer',
-    cohortFr: 'Opérateur / Importateur UE',
+    topic: 'audits',
+    cohortEn: 'EU Competent Authorities',
+    cohortFr: 'Autorités compétentes de l’UE',
+    roleLabelEn: 'EU Member State Competent Authority Representative',
+    roleLabelFr: 'Représentant d’une autorité compétente d’un État membre UE',
     uses: ['walkthrough'],
     en: {
-      quote: '“Even though Gabon and Congo are Low Risk, our legal counsel warns we still face 4% turnover fines if our geolocation or legality documents are missing.”',
-      takeaway: 'Low-Risk Art. 13 still requires 100% geolocation + 100% national legality proof.',
+      quote:
+        '“You will have two weeks’ time: you will get the examination order first and then the login data [to the Service Portal], and you have to give us the information within two weeks. [...] We do not plan to do a very strict enforcement at the beginning because we also need to evaluate and see what’s coming in. At the beginning, it’s a mutual learning process.”',
+      takeaway:
+        'Keep your 5-year EUDR archive indexed by shipment and DDS reference number—when an audit notice arrives, you may have as little as two weeks to upload proof.',
     },
     fr: {
-      quote: '« Même si le Gabon et le Congo sont à risque faible, nos juristes rappellent l’amende de 4 % du CA si la géolocalisation ou la légalité manque. »',
-      takeaway: 'Le risque faible (art. 13) exige toujours 100 % de géolocalisation et 100 % de preuves de légalité nationale.',
+      quote:
+        '« Vous aurez deux semaines : vous recevez d’abord l’avis de contrôle puis les identifiants du portail, et vous devez nous transmettre les informations sous deux semaines. [...] Au début, il s’agit aussi d’un processus d’apprentissage mutuel. »',
+      takeaway:
+        'Archivez chaque dossier pendant 5 ans par expédition et numéro de référence DDR : en cas de contrôle, le délai de réponse peut être aussi court que deux semaines.',
     },
   },
   {
     id: '3.3',
-    topic: 'legality',
-    cohortEn: 'EU Operator / Importer',
-    cohortFr: 'Opérateur / Importateur UE',
+    topic: 'documentation',
+    cohortEn: 'EU Competent Authorities',
+    cohortFr: 'Autorités compétentes de l’UE',
+    roleLabelEn: 'EU Member State Competent Authority Representative',
+    roleLabelFr: 'Représentant d’une autorité compétente d’un État membre UE',
     uses: ['walkthrough'],
     en: {
-      quote: '“For Cameroon, DRC, and Equatorial Guinea (Standard Risk), our Competent Authority expects documented Art. 10/11 risk mitigation—not just a supplier self-declaration.”',
-      takeaway: 'Standard-Risk shipments need verifiable evidence: satellite checks, independent audits, FPIC minutes, and tax/customs receipts.',
+      quote:
+        '“We have heard this concern from companies that they feel in limbo because they don’t have a fixed checklist. We try in our discussions with supply chain actors to clarify as much as possible, but everyone wants a checklist. The problem is that situations are so specific that we cannot come up with one universal checklist—it is up to the operator to demonstrate how their due diligence addresses the specific risks.”',
+      takeaway:
+        'EUDR is a risk-based obligation, not a static customs form: use country document lists as practical guides, then document how your file proves negligible risk for your specific supply chain.',
     },
     fr: {
-      quote: '« Pour le Cameroun, la RDC et la Guinée équatoriale (risque standard), les autorités attendent une atténuation documentée (art. 10/11), pas une simple auto-déclaration. »',
-      takeaway: 'Les envois à risque standard exigent des preuves vérifiables : contrôle satellite, audits, PV CLIP (FPIC) et quittances fiscales.',
+      quote:
+        '« Nous entendons cette inquiétude des entreprises qui voudraient une liste fixe. Tout le monde veut une checklist. Le problème, c’est que les situations sont si spécifiques que nous ne pouvons pas établir une checklist universelle : il appartient à l’opérateur de démontrer comment sa diligence raisonnée répond aux risques propres à sa chaîne. »',
+      takeaway:
+        'L’EUDR est une obligation fondée sur le risque, pas un formulaire figé : utilisez les listes nationales comme repères pratiques et justifiez comment votre dossier atteint un risque négligeable.',
     },
   },
   {
     id: '3.4',
-    topic: 'cost_risk',
-    cohortEn: 'EU Operator / Importer',
-    cohortFr: 'Opérateur / Importateur UE',
-    uses: ['triage', 'walkthrough'],
+    topic: 'risk',
+    cohortEn: 'EU Competent Authorities',
+    cohortFr: 'Autorités compétentes de l’UE',
+    roleLabelEn: 'EU Member State Competent Authority Inspector',
+    roleLabelFr: 'Inspecteur d’une autorité compétente d’un État membre UE',
+    uses: ['triage', 'process'],
     en: {
-      quote: '“Downstream EU traders used to worry about re-filing DDSs; after the 2025/26 simplification, they only need to keep the upstream DDS reference for 5 years.”',
-      takeaway: 'Only the first EU Operator placing the product on the EU market files the DDS; downstream operators/traders pass on and archive the reference.',
+      quote:
+        '“I think there is a misconception among importers that countries identified as ‘low risk’ for deforestation are also low risk concerning legality. That is an issue for [certain tropical forest regions]. [...] The benchmarking lists countries based on deforestation risk, but you still need to comply with Article 9 even for a low-risk country, and you must still verify there is no circumvention or mixing with unknown or high-risk products.”',
+      takeaway:
+        'Beware the “Low-Risk Trap”: Low-Risk status (Gabon, Rep. of Congo, CAR) simplifies Art. 10/11 only if there are no red flags—Art. 9 geolocation, national legality proof, and anti-mixing checks remain 100% mandatory.',
     },
     fr: {
-      quote: '« Les négociants en aval craignaient de devoir redéposer des DDR ; depuis la simplification 2025/26, ils conservent simplement la référence amont 5 ans. »',
-      takeaway: 'Seul le premier opérateur UE mettant le produit sur le marché dépose la DDR ; l’aval archive et transmet la référence.',
-    },
-  },
-  {
-    id: '3.5',
-    topic: 'geolocation',
-    cohortEn: 'EU Operator / Importer',
-    cohortFr: 'Opérateur / Importateur UE',
-    uses: ['screener'],
-    en: {
-      quote: '“We ask exporters to pre-screen every plot on Sentinel-2 and GFW before shipping. Catching a 2022 road-clearing alert before loading saves €40,000 in demurrage.”',
-      takeaway: 'Pre-screen every plot with the Deforestation Screener before signing the bill of lading.',
-    },
-    fr: {
-      quote: '« Nous demandons aux exportateurs de pré-analyser chaque parcelle sur Sentinel-2 et GFW avant expédition : éviter un blocage économise 40 000 € de surestaries. »',
-      takeaway: 'Pré-analysez chaque parcelle avant l’émission du connaissement.',
+      quote:
+        '« Il existe une idée fausse chez certains importateurs selon laquelle un pays classé "risque faible" pour la déforestation le serait aussi pour la légalité. [...] Le classement évalue le risque de déforestation, mais vous devez toujours respecter l’article 9 même pour un pays à risque faible, et vérifier l’absence de contournement ou de mélange avec des bois inconnus ou à risque. »',
+      takeaway:
+        'Attention au « piège du risque faible » : même pour le Gabon, le Congo ou la RCA, l’Art. 9 (géolocalisation), les preuves de légalité nationale et l’absence de mélange restent 100 % obligatoires.',
     },
   },
   {
     id: '3.6',
-    topic: 'legality',
-    cohortEn: 'EU Operator / Importer',
-    cohortFr: 'Opérateur / Importateur UE',
-    uses: ['walkthrough'],
+    topic: 'audits',
+    cohortEn: 'EU Competent Authorities',
+    cohortFr: 'Autorités compétentes de l’UE',
+    roleLabelEn: 'EU Member State Competent Authority Representative',
+    roleLabelFr: 'Représentant d’une autorité compétente d’un État membre UE',
+    uses: ['process'],
     en: {
-      quote: '“With the EU-Cameroon FLEGT VPA terminated in 2025, there is no green-lane FLEGT license coming—we treat Cameroon like any Standard-Risk origin.”',
-      takeaway: 'Cameroon exports must complete full EUDR Art. 9, 10, and 11 due diligence.',
+      quote:
+        '“Remember that we are talking about ex-post controls—after the placing on the market of the product, the trading, or the import. This means we have to absolutely avoid customs stoppages. We need to check companies after they have put commodities on the market, avoid unnecessary customs blockages, and train our inspectors.”',
+      takeaway:
+        'Customs clearance checks that a valid DDS reference number is declared, while deep legality and geolocation audits occur ex-post over the next 5 years (Art. 26(10): customs release is NOT proof of EUDR compliance).',
     },
     fr: {
-      quote: '« Avec la résiliation de l’APV FLEGT Cameroun en 2025, aucune licence FLEGT ne dispensera de la diligence raisonnée complète. »',
-      takeaway: 'Les exportations du Cameroun doivent suivre la diligence raisonnée complète (art. 9, 10 et 11).',
-    },
-  },
-
-  // Cohort 4: Independent Producers, Community Forests & Smallholders
-  {
-    id: '4.1',
-    topic: 'smallholders',
-    cohortEn: 'Community Forest / Smallholder',
-    cohortFr: 'Forêt communautaire / Petit exploitant',
-    uses: ['screener', 'walkthrough'],
-    en: {
-      quote: '“Our agroforestry and community plots are 2 to 3 hectares each—mapping every corner on foot took weeks until we learned plots under 4 ha can use a single GPS point.”',
-      takeaway: 'Plots strictly under 4 hectares can submit a single WGS84 Point [lon, lat] with 6 decimals instead of a full polygon.',
-    },
-    fr: {
-      quote: '« Nos parcelles agroforestières font 2 à 3 ha ; nous avons gagné des semaines en apprenant que les parcelles < 4 ha peuvent utiliser un simple point GPS. »',
-      takeaway: 'Les parcelles strictement inférieures à 4 ha peuvent fournir un point WGS84 unique [lon, lat] à 6 décimales.',
-    },
-  },
-  {
-    id: '4.2',
-    topic: 'smallholders',
-    cohortEn: 'Community Forest / Smallholder',
-    cohortFr: 'Forêt communautaire / Petit exploitant',
-    uses: ['legality', 'walkthrough'],
-    en: {
-      quote: '“Community forests often lack formal digital tax portals, so we keep stamped paper receipts and signed village assembly minutes.”',
-      takeaway: 'Organize scanned paper permits, management conventions, and village minutes into a single digital folder for the exporter.',
-    },
-    fr: {
-      quote: '« Les forêts communautaires n’ont pas toujours de portail fiscal numérique : nous archivons les reçus tamponnés et PV d’assemblée villageoise. »',
-      takeaway: 'Numérisez permis papier, conventions de gestion et PV villageois dans un dossier unique pour l’exportateur.',
+      quote:
+        '« N’oubliez pas qu’il s’agit de contrôles a posteriori — après la mise sur le marché ou l’importation. Cela signifie qu’il faut absolument éviter les blocages douaniers inutiles et contrôler les entreprises après la mise en libre pratique. »',
+      takeaway:
+        'La douane vérifie la présence d’un numéro de référence DDR valide, tandis que les audits de fond sur la légalité et les parcelles ont lieu a posteriori sur 5 ans (Art. 26(10) : le dédouanement ne vaut pas preuve de conformité).',
     },
   },
   {
     id: '4.3',
-    topic: 'legality',
-    cohortEn: 'Community Forest / Smallholder',
-    cohortFr: 'Forêt communautaire / Petit exploitant',
+    topic: 'certification',
+    cohortEn: 'Industry & Trade Associations',
+    cohortFr: 'Associations & fédérations professionnelles',
+    roleLabelEn: 'European Timber Trade / Importer Representative',
+    roleLabelFr: 'Représentant européen du commerce / de l’importation de bois',
     uses: ['walkthrough'],
     en: {
-      quote: '“If an artisanal permit (Vente de Coupe / Coupe familiale) is only meant for the domestic market, selling it to an export mill creates a legality red flag.”',
-      takeaway: 'Verify that the forest title explicitly authorizes commercial export—not just local domestic use.',
+      quote:
+        '“That’s a big frustration within Europe: you work on a VPA [Voluntary Partnership Agreement] for years and years, you make agreements, and then suddenly the Commission introduces new rules. [...] With a FLEGT license, the legality part is covered, but you still have to collect the geolocation data and enter everything into the system. My request to the EU would be to honor the FLEGT license at a higher standing in the EUDR process.”',
+      takeaway:
+        'Under EUDR Art. 10(3), a valid FLEGT license satisfies ONLY legality (Art. 3(b))—operators must still collect plot geolocation, verify deforestation-free status, and submit a DDS.',
     },
     fr: {
-      quote: '« Si un permis artisanal ou familial est réservé au marché local, le vendre à une scierie exportatrice crée une non-conformité légale majeure. »',
-      takeaway: 'Vérifiez que le titre forestier autorise explicitement l’exportation commerciale.',
+      quote:
+        '« C’est une grande frustration en Europe : on travaille sur un APV [Accord de Partenariat Volontaire] pendant des années, puis la Commission introduit de nouvelles règles. [...] Avec une autorisation FLEGT, la légalité est couverte, mais il faut quand même collecter la géolocalisation et tout saisir dans le système. »',
+      takeaway:
+        'Selon l’Art. 10(3) EUDR, une autorisation FLEGT valide couvre UNIQUEMENT la légalité (Art. 3(b)) : la géolocalisation, le critère zéro déforestation et la DDR restent obligatoires.',
     },
   },
-
-  // Cohort 5: Satellite, Traceability & Certification Auditors
+  {
+    id: '4.4',
+    topic: 'risk',
+    cohortEn: 'Industry & Trade Associations',
+    cohortFr: 'Associations & fédérations professionnelles',
+    roleLabelEn: 'European National Timber Association Representative',
+    roleLabelFr: 'Représentant d’une fédération nationale européenne du bois',
+    uses: ['triage', 'walkthrough'],
+    en: {
+      quote:
+        '“Another big worry in [our Member State] is the CITES license. To protect species is not the same as to block imports, yet in [our Member State], even when you have an export license from the origin country, you also need an EU import permit—and national authorities repeat the study work, ask for additional information, and it takes weeks and months until the export license expires. If major African species like Sapelli are listed under CITES in the future, it would create a massive problem for importers worldwide.”',
+      takeaway:
+        'For CITES Appendix II species (Afzelia, Pterocarpus, Khaya, Pericopsis elata, Guibourtia), start both origin Export Permit and EU Import Permit applications months ahead—and declare exact botanical names.',
+    },
+    fr: {
+      quote:
+        '« Un autre grand sujet d’inquiétude dans [notre État membre] concerne le permis CITES : même avec un permis d’exportation du pays d’origine, il faut aussi un permis d’importation UE — et les autorités nationales refont l’étude, demandent des pièces complémentaires, et cela prend des semaines ou des mois jusqu’à l’expiration du permis d’exportation. »',
+      takeaway:
+        'Pour les essences CITES Annexe II (Afzelia, Pterocarpus, Khaya, Pericopsis elata, Guibourtia), lancez les demandes de permis d’exportation ET d’importation UE plusieurs mois à l’avance avec le nom botanique exact.',
+    },
+  },
   {
     id: '5.1',
-    topic: 'geolocation',
-    cohortEn: 'GIS & Satellite Auditor',
-    cohortFr: 'Auditeur SIG & Satellite',
-    uses: ['screener'],
-    en: {
-      quote: '“Global Forest Watch shows tree cover loss—including legal selective logging or windfall—so a red pixel is a screening trigger, not automatic proof of EUDR deforestation.”',
-      takeaway: 'Always pair automated GFW alerts with End-2020 vs. Latest Sentinel-2 imagery to distinguish selective harvesting from land-use conversion.',
-    },
-    fr: {
-      quote: '« Global Forest Watch détecte toute perte de couvert — y compris l’exploitation sélective légale ou les chablis : un pixel rouge est une alerte à vérifier, pas une preuve automatique. »',
-      takeaway: 'Croisez toujours les alertes GFW avec l’imagerie Sentinel-2 Fin-2020 vs Actuel pour distinguer coupe sélective et déforestation.',
-    },
-  },
-  {
-    id: '5.2',
-    topic: 'legality',
-    cohortEn: 'Legal & Governance Auditor',
-    cohortFr: 'Auditeur juridique & gouvernance',
+    topic: 'certification',
+    cohortEn: 'Certification & Audit Bodies',
+    cohortFr: 'Organismes de certification & auditeurs',
+    roleLabelEn: 'Voluntary Forest Certification Scheme Representative',
+    roleLabelFr: 'Représentant d’un système volontaire de certification forestière',
     uses: ['walkthrough'],
     en: {
-      quote: '“In Equatorial Guinea and Gabon, FPIC is weakly codified in national forestry statutes—so EU importers must collect independent consultation proof anyway.”',
-      takeaway: 'EUDR Art. 2(40)(f)/(g) checks international human rights & FPIC standards alongside national statutes.',
+      quote:
+        '“Voluntary certification goes beyond legality—we have around 70+ requirements covering environmental, social, biodiversity, and Free, Prior and Informed Consent (FPIC) criteria, and we conduct yearly audits on the ground to ensure systems work properly. Under EUDR, the EU cannot go onto the ground in producing countries to check; they rely on due diligence statements and remote data.”',
+      takeaway:
+        'Independent field audits help verify social, labour, and FPIC criteria that satellite imagery cannot detect—providing strong supporting evidence for Art. 10/11 risk mitigation.',
     },
     fr: {
-      quote: '« En Guinée équatoriale et au Gabon, le CLIP (FPIC) est peu codifié dans la loi forestière ; l’importateur UE doit tout de même recueillir des preuves de consultation. »',
-      takeaway: 'L’art. 2(40)(f)/(g) EUDR inclut les droits humains et le CLIP même lorsque la loi nationale est lacunaire.',
-    },
-  },
-  {
-    id: '5.3',
-    topic: 'traceability',
-    cohortEn: 'Certification Auditor (FSC/OLB)',
-    cohortFr: 'Auditeur certification (FSC/OLB)',
-    uses: ['walkthrough'],
-    en: {
-      quote: '“FSC’s EUDR Regulatory Module and OLB add-ons cover 80% of the legwork, especially chain-of-custody and social clauses—but you still need GeoJSON and DDS submission.”',
-      takeaway: 'Use FSC/PEFC/OLB certificates to fast-track Art. 10 risk assessment while keeping GeoJSON and TRACES-NT separate.',
-    },
-    fr: {
-      quote: '« Le module EUDR du FSC et les extensions OLB couvrent 80 % du travail sur la chaîne de contrôle et le social, mais il faut toujours le GeoJSON et la DDR. »',
-      takeaway: 'Appuyez-vous sur FSC/PEFC/OLB pour accélérer l’art. 10 tout en gérant le GeoJSON et TRACES-NT.',
-    },
-  },
-
-  // Cohort 6: Policy, Customs & Freight Forwarders
-  {
-    id: '6.1',
-    topic: 'cites',
-    cohortEn: 'Customs & Freight Forwarder',
-    cohortFr: 'Douane & Transitaire',
-    uses: ['process', 'walkthrough'],
-    en: {
-      quote: '“Scientific names are mandatory for all wood in TRACES-NT. Writing ‘African Hardwood’ on the invoice will fail the customs cross-check.”',
-      takeaway: 'Use exact Latin binomial names (e.g., Aucoumea klaineana, Entandrophragma cylindricum) matching the EPPO database.',
-    },
-    fr: {
-      quote: '« Les noms scientifiques sont obligatoires pour tout bois dans TRACES-NT. Écrire « bois dur africain » sur la facture bloque le contrôle douanier. »',
-      takeaway: 'Indiquez les noms latins exacts (ex. Aucoumea klaineana, Entandrophragma cylindricum) conformes à la base OEPP/EPPO.',
-    },
-  },
-  {
-    id: '6.2',
-    topic: 'cost_risk',
-    cohortEn: 'Customs & Freight Forwarder',
-    cohortFr: 'Douane & Transitaire',
-    uses: ['triage', 'process'],
-    en: {
-      quote: '“Wooden pallets and crates (HS 4415) carrying machinery or cocoa are exempt—only empty pallets sold as a standalone product need a DDS.”',
-      takeaway: 'Packaging used exclusively to support, protect, or carry another product is outside EUDR scope (FAQ 2.5).',
-    },
-    fr: {
-      quote: '« Les palettes et caisses en bois (SH 4415) transportant des machines ou du cacao sont exemptées — seules les palettes vendues vides nécessitent une DDR. »',
-      takeaway: 'L’emballage servant uniquement à transporter un autre produit est hors champ EUDR (FAQ 2.5).',
+      quote:
+        '« La certification volontaire va au-delà de la légalité — plus de 70 critères environnementaux, sociaux, de biodiversité et de CLIP (FPIC), avec des audits annuels sur le terrain. Sous l’EUDR, l’UE ne peut pas inspecter sur place dans les pays producteurs et s’appuie sur les DDR et les données à distance. »',
+      takeaway:
+        'Les audits indépendants sur le terrain aident à vérifier les critères sociaux, du travail et du CLIP invisibles par satellite — un appui précieux pour l’atténuation des risques (Art. 10/11).',
     },
   },
 ];
+
+export function getExcerptById(id) {
+  return INTERVIEW_EXCERPTS.find((e) => e.id === id) || null;
+}

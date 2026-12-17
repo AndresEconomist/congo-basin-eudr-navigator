@@ -65,6 +65,7 @@ function hasZCoordinates(coords, geomType) {
 
 function checkCoordBoundsAndPrecision(coords, geomType) {
   let outOfBounds = false;
+  let minDecimals = Infinity;
   let maxDecimals = 0;
   let unclosedRing = false;
   let hasHoles = false;
@@ -92,6 +93,7 @@ function checkCoordBoundsAndPrecision(coords, geomType) {
       if (lon < -180 || lon > 180 || lat < -90 || lat > 90) outOfBounds = true;
       const dLon = (String(lon).split('.')[1] || '').length;
       const dLat = (String(lat).split('.')[1] || '').length;
+      minDecimals = Math.min(minDecimals, dLon, dLat);
       maxDecimals = Math.max(maxDecimals, dLon, dLat);
 
       const curRounded = `${round6(lon)},${round6(lat)}`;
@@ -109,6 +111,7 @@ function checkCoordBoundsAndPrecision(coords, geomType) {
     } else {
       const dLon = (String(lon).split('.')[1] || '').length;
       const dLat = (String(lat).split('.')[1] || '').length;
+      minDecimals = Math.min(dLon, dLat);
       maxDecimals = Math.max(dLon, dLat);
     }
   } else if (geomType === 'Polygon') {
@@ -117,7 +120,14 @@ function checkCoordBoundsAndPrecision(coords, geomType) {
     coords.forEach((poly) => poly.forEach((ring, idx) => inspectRing(ring, idx)));
   }
 
-  return { outOfBounds, maxDecimals, unclosedRing, hasHoles, truncationCollision };
+  return {
+    outOfBounds,
+    minDecimals: minDecimals === Infinity ? 0 : minDecimals,
+    maxDecimals,
+    unclosedRing,
+    hasHoles,
+    truncationCollision,
+  };
 }
 
 /**
@@ -145,7 +155,7 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
   }
 
   const isPoint = geom.type === 'Point';
-  const { outOfBounds, maxDecimals, unclosedRing, hasHoles, truncationCollision } =
+  const { outOfBounds, minDecimals, maxDecimals, unclosedRing, hasHoles, truncationCollision } =
     checkCoordBoundsAndPrecision(geom.coordinates, geom.type);
 
   if (outOfBounds) {
@@ -197,10 +207,10 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
     });
   }
 
-  if (maxDecimals < 5) {
+  if (minDecimals < 6) {
     warnings.push({
-      en: `Coordinates have ${maxDecimals} decimals; EUDR recommends 6 decimal places (~0.11 m precision).`,
-      fr: `Les coordonnées ont ${maxDecimals} décimales ; l’EUDR recommande 6 décimales (~0,11 m de précision).`,
+      en: `At least one coordinate has fewer than 6 decimal digits (min detected: ${minDecimals}). EUDR Art. 2(28) requires at least 6 decimal digits (~0.11 m precision); TRACES-NT truncates > 6 decimals and pads < 6 with zeroes (note: trailing zeros may be omitted by JSON numeric parsing).`,
+      fr: `Au moins une coordonnée comporte moins de 6 décimales (min. détecté : ${minDecimals}). L’Art. 2(28) EUDR exige au moins 6 décimales (~0,11 m) ; TRACES-NT tronque au-delà de 6 décimales et complète par des zéros en deçà.`,
     });
   }
 
@@ -209,20 +219,35 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
   let bbox = null;
 
   if (isPoint) {
+    const hasAreaProp = props.Area !== undefined && props.Area !== null && props.Area !== '';
+    if (hasAreaProp && typeof props.Area === 'string') {
+      issues.push({
+        en: `Point "Area" property is encoded as text ("${props.Area}"). TRACES-NT parses string Area as 0 ha and rejects the upload (Error #14)—use a JSON number (e.g. ${Number(props.Area) || 2}).`,
+        fr: `La propriété « Area » du point est en texte ("${props.Area}"). TRACES-NT l’interprète comme 0 ha et rejette le fichier (Erreur #14) : utilisez un nombre JSON (ex. ${Number(props.Area) || 2}).`,
+      });
+    }
     const propArea = Number(props.Area);
-    areaHa = Number.isFinite(propArea) && propArea > 0 ? propArea : 1.5;
+    if (!hasAreaProp) {
+      areaHa = 4; // Matches TRACES-NT GeoJSON Specification (Aug 2026, p. 3) default for Point without Area
+      warnings.push({
+        en: 'Point omits the numeric "Area" property. Per TRACES-NT GeoJSON Specification (Aug 2026), omitted Area defaults to 4 ha—add numeric Area (≤ 4 ha) if the plot is smaller.',
+        fr: 'Le point omet la propriété numérique « Area ». Selon la spécification GeoJSON TRACES-NT (août 2026), une surface omise vaut 4 ha par défaut : ajoutez une valeur numérique (≤ 4 ha) si la parcelle est plus petite.',
+      });
+    } else {
+      areaHa = Number.isFinite(propArea) && propArea > 0 ? propArea : 4;
+    }
     const [lon, lat] = geom.coordinates;
     const d = 0.0025; // ~275m preview box around point for imagery sampling
     bbox = [lon - d, lat - d, lon + d, lat + d];
-    if (areaHa >= 4) {
+    if (areaHa > 4) {
       issues.push({
-        en: `Declared Area is ${areaHa} ha (>= 4 ha). EUDR requires a full Polygon, not a single Point.`,
-        fr: `La surface déclarée est de ${areaHa} ha (>= 4 ha). L’EUDR exige un polygone complet, pas un simple point.`,
+        en: `Declared Area is ${areaHa} ha (> 4 ha). EUDR Art. 2(28) requires a closed Polygon for plots of more than 4 hectares, not a single Point.`,
+        fr: `La surface déclarée est de ${areaHa} ha (> 4 ha). L’Art. 2(28) EUDR exige un polygone fermé pour toute parcelle de plus de 4 hectares, et non un point unique.`,
       });
     } else {
       warnings.push({
-        en: 'Point geometry (< 4 ha smallholder rule). For timber concessions >= 4 ha, use a closed Polygon.',
-        fr: 'Géométrie ponctuelle (règle < 4 ha). Pour les parcelles >= 4 ha, utilisez un polygone fermé.',
+        en: 'Point geometry (≤ 4 ha smallholder rule, Art. 2(28)). For any plot of more than 4 hectares (> 4 ha), use a closed Polygon.',
+        fr: 'Géométrie ponctuelle (règle ≤ 4 ha, Art. 2(28)). Pour toute parcelle de plus de 4 hectares (> 4 ha), utilisez un polygone fermé.',
       });
     }
   } else {

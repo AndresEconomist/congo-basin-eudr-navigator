@@ -3,11 +3,11 @@ import { INSIGHT_TOPICS, INTERVIEW_EXCERPTS } from '../data/interview-excerpts.j
 import { renderUiIcon } from '../components/icons.js';
 
 const ROLE_TO_COHORT = {
-  importer: ['EU Operator / Importer', 'Customs & Freight Forwarder'],
-  exporter: ['Industrial Exporter / Concession-Mill', 'Customs & Freight Forwarder'],
-  mill: ['Sawmill / Veneer / Plywood Mill', 'Industrial Exporter / Concession-Mill'],
-  concession: ['Industrial Exporter / Concession-Mill', 'GIS & Satellite Auditor'],
-  producer: ['Community Forest / Smallholder', 'Legal & Governance Auditor'],
+  importer: ['EU Importers & Downstream Buyers', 'EU Competent Authorities'],
+  exporter: ['Tropical Producers & Exporters', 'Industry & Trade Associations'],
+  mill: ['Tropical Producers & Exporters', 'Certification & Audit Bodies'],
+  concession: ['Tropical Producers & Exporters', 'Certification & Audit Bodies'],
+  producer: ['Tropical Producers & Exporters', 'EU Competent Authorities'],
 };
 
 export function renderInsightsView() {
@@ -37,14 +37,14 @@ export function renderInsightsView() {
     el.innerHTML = `
       <div class="ed-page-head">
         <div>
-          <span class="ed-eyebrow">${isFr ? 'Retours du terrain • 27 extraits' : 'Field Insights • 27 Interviews'}</span>
+          <span class="ed-eyebrow">${isFr ? `Retours du terrain • ${INTERVIEW_EXCERPTS.length} extraits clés (sur 42 entretiens)` : `Field Insights • ${INTERVIEW_EXCERPTS.length} Curated Excerpts (from 42-Interview Compendium)`}</span>
           <div class="title-with-icon">
             ${renderUiIcon('quote', 'header-svg')}
-            <h1>${isFr ? 'Ce que disent les acteurs du Bassin du Congo' : 'Insights from Congo Basin Timber Operators & Auditors'}</h1>
+            <h1>${isFr ? 'Ce que disent les acteurs de la filière bois' : 'Insights from Timber Operators, Importers & EU Regulators'}</h1>
           </div>
           <p>${isFr
-            ? 'Extraits anonymisés de nos entretiens filière, traduits en recommandations pratiques.'
-            : 'Anonymized excerpts from industry interviews, organized by topic with actionable takeaways.'}</p>
+            ? 'Extraits strictement anonymisés (règle de Chatham House) de consultations filière et autorités (2024–2026), traduits en recommandations pratiques.'
+            : 'Strictly anonymized excerpts (Chatham House non-attribution) from industry and regulatory consultations (2024–2026), organized by topic with actionable takeaways.'}</p>
         </div>
       </div>
 
@@ -53,14 +53,14 @@ export function renderInsightsView() {
         <div class="ed-eyebrow">${isFr ? `À la une pour votre rôle : ${activeRole.fr}` : `Spotlight for Your Role: ${activeRole.en}`}</div>
         <blockquote class="ed-pull-quote">${spotlight[appState.lang].quote}</blockquote>
         <div class="ins-spotlight-foot">
-          <span><strong>${isFr ? spotlight.cohortFr : spotlight.cohortEn}</strong> · #${spotlight.id}</span>
+          <span><strong>${isFr ? spotlight.roleLabelFr : spotlight.roleLabelEn}</strong> · #${spotlight.id}</span>
           <span><strong>${isFr ? 'À retenir :' : 'Takeaway:'}</strong> ${spotlight[appState.lang].takeaway}</span>
         </div>
       </section>
 
       <div class="card mb-md">
         <div class="ins-toolbar">
-          <input type="text" id="ins-search" value="${query}" placeholder="${isFr ? 'Rechercher (ex. CITES, Nkok, GeoJSON, FPIC)...' : 'Search (e.g. CITES, Nkok, GeoJSON, FPIC)...'}" />
+          <input type="text" id="ins-search" value="${query}" placeholder="${isFr ? 'Rechercher (ex. CITES, risque faible, scierie, FLEGT, checklist)...' : 'Search (e.g. CITES, Low-Risk, sawmill, FLEGT, checklist)...'}" />
           <label class="ins-role-toggle">
             <input type="checkbox" id="ins-role-only" ${forMyRoleOnly ? 'checked' : ''} />
             <span>${isFr ? `Pour mon rôle (${activeRole.fr})` : `For my role (${activeRole.en})`}</span>
@@ -79,7 +79,7 @@ export function renderInsightsView() {
           <article class="ed-insight-item">
             <div class="insight-meta">
               <span class="badge badge-low">#${ex.id}</span>
-              <span class="muted">${isFr ? ex.cohortFr : ex.cohortEn}</span>
+              <span class="muted">${isFr ? ex.roleLabelFr : ex.roleLabelEn}</span>
             </div>
             <blockquote class="ed-quote-body">${ex[appState.lang].quote}</blockquote>
             <div class="ed-quote-takeaway">
