@@ -85,20 +85,24 @@ export function renderRoleView(navigate) {
         <ul class="clean-list">
           ${isStd ? (isFr ? `
             <li><strong>Contrôles UE (Art. 16(8)) :</strong> au moins <strong>3 % des opérateurs</strong> UE contrôlés chaque année (les quotas en volume ne s’appliquent qu’au Risque Élevé : ≥ 9 % opérateurs & ≥ 9 % volume).</li>
-            <li><strong>Preuves Art. 10 & 11 :</strong> pré-contrôle satellite, preuve CLIP (FPIC), quitus fiscaux/CNPS et réconciliation usine.</li>
+            <li><strong>Évaluation (Art. 10) vs Atténuation (Art. 11) :</strong> l’évaluation des risques Art. 10 est toujours obligatoire en Risque Standard ; les mesures d’atténuation Art. 11 s’appliquent si un risque non négligeable demeure (pré-contrôle satellite hors conversion, preuve CLIP/FPIC, quitus fiscaux/${country.socialSecurity || 'CNPS/CNSS/INSESO'} et réconciliation usine).</li>
+            <li><strong>Certification ≠ voie verte :</strong> FSC, PEFC ou OLB facilitent l’évaluation des risques mais ne dispensent jamais de la géolocalisation, de la légalité ni de la DDR.</li>
             <li><strong>Conseil :</strong> en tant que ${roleObj.fr}, préparez ces pièces avant l’embarquement.</li>
           ` : `
             <li><strong>EU Audit Quota (Art. 16(8)):</strong> at least <strong>3% of EU operators</strong> inspected annually (volume quotas apply only to High-Risk origins: ≥ 9% operators & ≥ 9% quantity).</li>
-            <li><strong>Art. 10 & 11 Proof:</strong> satellite pre-screening, independent FPIC proof, current tax/social receipts, and volume reconciliation.</li>
+            <li><strong>Art. 10 Assessment vs. Art. 11 Mitigation:</strong> Art. 10 risk assessment always applies to Standard-Risk origins; Art. 11 mitigation measures follow whenever non-negligible risk is identified (conversion-free satellite check, independent FPIC proof, current tax/${country.socialSecurity || 'CNPS/CNSS/INSESO'} receipts, and mill volume reconciliation).</li>
+            <li><strong>Certification ≠ “Green Lane”:</strong> FSC, PEFC, or OLB help assess/mitigate risk, but never replace plot geolocation, national legality proof, or DDS filing.</li>
             <li><strong>Action:</strong> as ${roleObj.en}, preparing this up front prevents port holds.</li>
           `) : (isFr ? `
             <li><strong>Contrôles UE (Art. 16(10)) :</strong> au moins <strong>1 % des opérateurs</strong> UE contrôlés par an (Art. 13 simplifié).</li>
-            <li><strong>Piège du Risque Faible :</strong> 100 % des coordonnées GPS et les 8 piliers de légalité (Art. 2(40)) restent obligatoires.</li>
-            <li><strong>Révision 2026 (SWD(2025) 129) :</strong> le classement de mai 2025 n’intégrait pas encore la dégradation forestière et sera réexaminé par la Commission (FAO FRA 2025) ; toute alerte rouge réactive l’atténuation Art. 10/11.</li>
+            <li><strong>Risque faible ≠ exonération (Orientations CE v3, 20 juil. 2026) :</strong> le classement seul ne suffit jamais — 100 % des coordonnées GPS et les 8 piliers de légalité (Art. 2(40), incl. ${country.socialSecurity || 'CNSS'}) restent obligatoires, notamment dans les contextes fragiles (ex. RCA).</li>
+            <li><strong>Certification ≠ voie verte :</strong> les labels volontaires (FSC/PEFC/OLB) ne remplacent pas la DDR ni la preuve de légalité.</li>
+            <li><strong>Révision (SWD(2025) 129) :</strong> le classement de mai 2025 n’intégrait pas encore la dégradation forestière et fait l’objet d’une révision (FAO FRA 2025) ; toute alerte rouge réactive les Art. 10 & 11.</li>
           ` : `
             <li><strong>EU Audit Quota (Art. 16(10)):</strong> at least <strong>1% of EU operators</strong> inspected annually (Art. 13 simplified).</li>
-            <li><strong>Low-Risk Trap:</strong> 100% plot GPS coordinates and all 8 national legality pillars (Art. 2(40)) remain mandatory.</li>
-            <li><strong>2026 Review Note (SWD(2025) 129):</strong> the May 2025 list did not yet incorporate forest degradation and is scheduled for Commission review (FAO FRA 2025); any red flag triggers full Art. 10 & 11 checks.</li>
+            <li><strong>Benchmarking Is Not Enough (EC Guidance v3, 20 July 2026):</strong> low-risk status alone never suffices—100% plot GPS coordinates and all 8 national legality pillars (Art. 2(40), incl. ${country.socialSecurity || 'CNSS'}) remain mandatory, especially in fragile governance contexts (e.g., CAR).</li>
+            <li><strong>Certification ≠ “Green Lane”:</strong> voluntary schemes (FSC/PEFC/OLB) do not exempt an operator from geolocation, legality proof, or DDS filing.</li>
+            <li><strong>Review Note (SWD(2025) 129):</strong> the May 2025 tier list did not yet include forest degradation and is scheduled for Commission review (FAO FRA 2025); any red flag triggers full Art. 10 & 11 duties.</li>
           `)}
         </ul>
         <div class="btn-row mt-md">

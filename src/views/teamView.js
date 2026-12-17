@@ -1,5 +1,6 @@
 import { appState } from '../state.js';
 import { renderUiIcon } from '../components/icons.js';
+import { LAST_UPDATED_STAMP, LEGAL_DISCLAIMER } from '../data/legal-disclaimer.js';
 
 const TEAM_MEMBERS = [
   {
@@ -106,6 +107,16 @@ export function renderTeamView(navigate) {
         </article>
       `).join('')}
     </div>
+
+    <section class="card mt-md" id="legal-disclaimer">
+      <div class="ed-step-label">${renderUiIcon('alert', 'inline-icon')} ${isFr ? LEGAL_DISCLAIMER.titleFr : LEGAL_DISCLAIMER.titleEn}</div>
+      <div class="mt-xs" style="font-size:13.5px; line-height:1.55; color:var(--ink-soft);">
+        ${(isFr ? LEGAL_DISCLAIMER.paragraphsFr : LEGAL_DISCLAIMER.paragraphsEn)
+          .map((p) => `<p style="margin:0 0 8px 0;">${p}</p>`)
+          .join('')}
+        <p class="muted" style="margin:8px 0 0 0; font-size:12px;">${isFr ? LAST_UPDATED_STAMP.fr : LAST_UPDATED_STAMP.en}</p>
+      </div>
+    </section>
 
     <div class="btn-row mt-md">
       <button class="btn-ed-primary" id="btn-team-home">${isFr ? '← Retour à l’accueil' : '← Back to Home'}</button>

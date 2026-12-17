@@ -1,5 +1,6 @@
 import './style.css';
 import { appState, ROLES, subscribe, updateState } from './state.js';
+import { LAST_UPDATED_STAMP, LEGAL_DISCLAIMER } from './data/legal-disclaimer.js';
 import { COMMODITIES } from './data/commodities.js';
 import { CONGO_BASIN_COUNTRIES, COUNTRY_FLAGS } from './data/countries-legality.js';
 import { renderHomeView } from './views/homeView.js';
@@ -92,10 +93,37 @@ function renderApp() {
           <strong>${isFr
             ? 'Préparé par une équipe du Groupe de la Banque mondiale · Financé par l’Umbrella Facility for Trade Trust Fund'
             : 'Prepared by a team from the World Bank Group · Financed by the Umbrella Facility for Trade Trust Fund'}</strong>
-          <button class="btn-ed-link" id="btn-open-team">${isFr ? 'Équipe du projet →' : 'Meet the Team →'}</button>
+          <div class="footer-credit-actions">
+            <span class="footer-updated">${isFr ? LAST_UPDATED_STAMP.fr : LAST_UPDATED_STAMP.en}</span>
+            <button class="btn-ed-link" id="btn-open-team">${isFr ? 'Équipe du projet →' : 'Meet the Team →'}</button>
+          </div>
+        </div>
+        <div class="footer-disclaimer">
+          <span>${isFr ? LEGAL_DISCLAIMER.shortFr : LEGAL_DISCLAIMER.shortEn}</span>
+          <button type="button" class="btn-ed-link footer-disclaimer-btn" id="btn-open-disclaimer">
+            ${isFr ? 'Lire l’avertissement juridique complet →' : 'Read Full Legal Disclaimer →'}
+          </button>
         </div>
       </div>
     </footer>
+
+    <div class="disclaimer-modal-backdrop hidden" id="disclaimer-modal" role="dialog" aria-modal="true" aria-labelledby="disclaimer-modal-title">
+      <div class="disclaimer-modal card">
+        <div class="disclaimer-modal-head">
+          <h2 id="disclaimer-modal-title">${isFr ? LEGAL_DISCLAIMER.titleFr : LEGAL_DISCLAIMER.titleEn}</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-close-disclaimer" aria-label="${isFr ? 'Fermer' : 'Close'}">✕</button>
+        </div>
+        <div class="disclaimer-modal-body">
+          ${(isFr ? LEGAL_DISCLAIMER.paragraphsFr : LEGAL_DISCLAIMER.paragraphsEn)
+            .map((p) => `<p>${p}</p>`)
+            .join('')}
+        </div>
+        <div class="disclaimer-modal-foot">
+          <span class="muted">${isFr ? LAST_UPDATED_STAMP.fr : LAST_UPDATED_STAMP.en}</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-ack-disclaimer">${isFr ? 'J’ai compris' : 'Close'}</button>
+        </div>
+      </div>
+    </div>
   `;
 
   root.querySelector('#brand-home').addEventListener('click', () => navigate('home'));
@@ -112,6 +140,15 @@ function renderApp() {
     }, 40);
   });
   root.querySelector('#btn-open-team')?.addEventListener('click', () => navigate('team'));
+
+  const modal = root.querySelector('#disclaimer-modal');
+  const closeModal = () => modal?.classList.add('hidden');
+  root.querySelector('#btn-open-disclaimer')?.addEventListener('click', () => modal?.classList.remove('hidden'));
+  root.querySelector('#btn-close-disclaimer')?.addEventListener('click', closeModal);
+  root.querySelector('#btn-ack-disclaimer')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
 
   const main = root.querySelector('#main-content');
   let viewEl;

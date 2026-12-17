@@ -10,10 +10,18 @@ import {
 import { renderUiIcon } from '../components/icons.js';
 import { mountSpeciesLookup } from '../components/speciesLookup.js';
 
-const MITIGATION_ACTIONS = [
-  { id: 'sat_check', en: 'Pre-shipment satellite deforestation screening (0 ha post-2020 loss)', fr: 'Pré-analyse satellite avant expédition (0 ha perte post-2020)' },
+const getMitigationActions = (country) => [
+  {
+    id: 'sat_check',
+    en: 'Satellite screening confirms no forest conversion/degradation (selective-harvest disturbance explained by Management Plan & AAC)',
+    fr: 'Analyse satellite confirmant l’absence de conversion/dégradation (ouvertures de coupe sélective justifiées par le Plan d’aménagement & AAC)',
+  },
   { id: 'fpic_audit', en: 'Independent FPIC / community consultation minutes verified', fr: 'PV de consultation CLIP (FPIC) vérifiés indépendamment' },
-  { id: 'tax_cnps', en: 'Quarterly tax clearance & CNPS/INSESO social security verified', fr: 'Quitus fiscal et sécurité sociale CNPS/INSESO vérifiés' },
+  {
+    id: 'tax_cnps',
+    en: `Quarterly tax clearance & ${country.socialSecurity || 'CNPS/CNSS/INSESO'} social security verified`,
+    fr: `Quitus fiscal et sécurité sociale (${country.socialSecurity || 'CNPS/CNSS/INSESO'}) vérifiés`,
+  },
   { id: 'coc_recon', en: 'Mill input/output volume & batch segregation reconciled', fr: 'Réconciliation des volumes entrée/sortie et lots en scierie' },
 ];
 
@@ -72,9 +80,10 @@ export function computeWalkthroughGaps(state) {
     }
   });
 
+  const mitigationActions = getMitigationActions(country);
   if (country.riskTier === 'standard') {
     const mit = wt.mitigationChecked[country.code] || {};
-    MITIGATION_ACTIONS.forEach((m) => {
+    mitigationActions.forEach((m) => {
       if (!mit[m.id]) {
         gaps.push({
           owner: isFr ? 'Importateur UE (Art. 10/11)' : 'EU Importer (Art. 10/11)',
@@ -87,7 +96,7 @@ export function computeWalkthroughGaps(state) {
   const totalChecks =
     1 +
     LEGAL_PILLAR_LABELS.length +
-    (country.riskTier === 'standard' ? MITIGATION_ACTIONS.length : 0);
+    (country.riskTier === 'standard' ? mitigationActions.length : 0);
   const completedChecks = Math.max(0, totalChecks - gaps.filter((g) => !g.item.includes('CITES')).length);
   const readinessPct = Math.round((completedChecks / totalChecks) * 100);
 
@@ -110,7 +119,8 @@ export function renderWalkthroughView(navigate) {
     const mitChecked = wt.mitigationChecked[country.code] || {};
 
     const docsDone = LEGAL_PILLAR_LABELS.filter((p) => countryChecked[p.id]).length;
-    const mitDone = MITIGATION_ACTIONS.filter((m) => mitChecked[m.id]).length;
+    const mitigationActions = getMitigationActions(country);
+    const mitDone = mitigationActions.filter((m) => mitChecked[m.id]).length;
 
     el.innerHTML = `
       <div class="ed-page-head wt-head-flex">
@@ -279,17 +289,17 @@ export function renderWalkthroughView(navigate) {
           <details class="card wt-accordion" ${country.riskTier === 'standard' ? 'open' : ''}>
             <summary class="wt-acc-summary">
               <span>${renderUiIcon(country.riskTier === 'standard' ? 'alert' : 'shield', 'inline-icon')} ${country.riskTier === 'standard'
-                ? (isFr ? 'C. Plan d’atténuation des risques (Risque Standard — Art. 10 & 11)' : 'C. Risk Mitigation Plan (Standard Risk — Art. 10 & 11)')
+                ? (isFr ? 'C. Évaluation (Art. 10) & Atténuation des risques (Art. 11 — Risque Standard)' : 'C. Art. 10 Risk Assessment & Art. 11 Mitigation (Standard Risk)')
                 : (isFr ? 'C. Diligence simplifiée (Pays Risque Faible — Art. 13)' : 'C. Simplified Due Diligence (Low Risk — Art. 13)')}</span>
-              <span class="wt-acc-count">${country.riskTier === 'standard' ? `${mitDone} / ${MITIGATION_ACTIONS.length} ${isFr ? 'prêts' : 'ready'}` : 'Art. 13'}</span>
+              <span class="wt-acc-count">${country.riskTier === 'standard' ? `${mitDone} / ${mitigationActions.length} ${isFr ? 'prêts' : 'ready'}` : 'Art. 13'}</span>
             </summary>
             <div class="wt-acc-body">
               ${country.riskTier === 'standard' ? `
                 <p class="muted" style="margin-top:0">${isFr
-                  ? `${country.fr.name} est classé Risque Standard : cochez les preuves d’atténuation réunies avant l’expédition.`
-                  : `${country.en.name} is Standard Risk: verify these Art. 10/11 mitigation evidences before shipment.`}</p>
+                  ? `${country.fr.name} est classé Risque Standard : l’évaluation des risques Art. 10 s’applique toujours ; si un risque non négligeable demeure, cochez les preuves d’atténuation Art. 11 réunies avant l’expédition.`
+                  : `${country.en.name} is Standard Risk: Art. 10 risk assessment always applies; where non-negligible risk is identified, verify these Art. 11 mitigation evidences before shipment.`}</p>
                 <div class="check-grid">
-                  ${MITIGATION_ACTIONS.map((m) => `
+                  ${mitigationActions.map((m) => `
                     <label class="check-item">
                       <input type="checkbox" data-mit="${m.id}" ${mitChecked[m.id] ? 'checked' : ''} />
                       <span>${isFr ? m.fr : m.en}</span>
@@ -305,8 +315,8 @@ export function renderWalkthroughView(navigate) {
               ` : `
                 <div class="info-banner">
                   ${isFr
-                    ? `${country.fr.name} est classé Risque Faible (Art. 13) : l’atténuation Art. 10/11 est dispensée uniquement s’il n’y a aucune alerte de déforestation, dégradation, CITES ou contournement. Géolocalisation et documents ci-dessus restent 100 % obligatoires (et les opérateurs UE non-PME restent soumis au rapport annuel Art. 12(3)).`
-                    : `${country.en.name} is Low Risk (Art. 13): Art. 10/11 mitigation is waived only when no red flags, degradation alerts, or circumvention risks exist. 100% geolocation and the documents above remain mandatory (and non-SME EU operators remain subject to Art. 12(3) annual public reporting).`}
+                    ? `${country.fr.name} est classé Risque Faible (Art. 13) : l’atténuation Art. 10/11 est dispensée uniquement s’il n’y a aucune alerte de déforestation, dégradation, CITES ou contournement. Selon les Orientations CE v3 (20 juil. 2026), le classement seul ne suffit jamais : géolocalisation et documents légaux ci-dessus restent 100 % obligatoires (et les opérateurs UE non-PME restent soumis au rapport annuel Art. 12(3)).`
+                    : `${country.en.name} is Low Risk (Art. 13): Art. 10/11 mitigation is waived only when no red flags, degradation alerts, or circumvention risks exist. Per EC Guidance v3 (20 July 2026), benchmarking alone is never sufficient—100% geolocation and all legality documents above remain mandatory (and non-SME EU operators remain subject to Art. 12(3) annual public reporting).`}
                 </div>
               `}
             </div>

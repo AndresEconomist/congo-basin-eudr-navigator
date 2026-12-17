@@ -54,7 +54,7 @@ export const ROLE_RESPONSIBILITIES = {
       collectUpstream: [
         'Plot GeoJSON + Annual Cutting Permit (AAC) from every supplying concession or mill',
         'National traceability waybills (SIGIF II / SIVL / TRACER / shipping guides)',
-        'Up-to-date quarterly tax clearance, social security (CNPS/INSESO), and CITES Export Permit',
+        'Up-to-date quarterly tax clearance, social security (CNPS / CNSS / INSESO per country), and CITES Export Permit',
       ],
       doInHouse: [
         'Screen every supplier plot on satellite imagery BEFORE loading containers',
@@ -73,7 +73,7 @@ export const ROLE_RESPONSIBILITIES = {
       collectUpstream: [
         'GeoJSON des parcelles + Autorisation Annuelle de Coupe (AAC) de chaque concession ou scierie',
         'Lettres de voiture nationales (SIGIF II / SIVL / TRACER / guides d’expédition)',
-        'Quitus fiscal trimestriel, sécurité sociale (CNPS/INSESO) et Permis d’Exportation CITES',
+        'Quitus fiscal trimestriel, sécurité sociale (CNPS / CNSS / INSESO selon le pays) et Permis d’Exportation CITES',
       ],
       doInHouse: [
         'Pré-analyser chaque parcelle fournisseur sur carte satellite AVANT l’empotage',
@@ -133,7 +133,7 @@ export const ROLE_RESPONSIBILITIES = {
       ],
       doInHouse: [
         'Clean polygons to 6 decimals (no self-intersections or holes) and check against 2020 forest baseline',
-        'Keep Management Plan, AAC, EIES, Carnet de chantier, tax, and CNPS receipts current',
+        'Keep Management Plan, AAC, EIES, Carnet de chantier, tax, and social security (CNPS / CNSS / INSESO) receipts current',
       ],
       handoverDownstream: [
         'Validated GeoJSON per AAC + one-page Legality Summary Sheet with key permit dates/numbers',
@@ -150,7 +150,7 @@ export const ROLE_RESPONSIBILITIES = {
       ],
       doInHouse: [
         'Nettoyer les polygones à 6 décimales (sans croisements ni trous) et vérifier la référence 2020',
-        'Maintenir à jour Plan d’aménagement, AAC, EIES, Carnet de chantier, impôts et CNPS',
+        'Maintenir à jour Plan d’aménagement, AAC, EIES, Carnet de chantier, impôts et cotisations sociales (CNPS / CNSS / INSESO)',
       ],
       handoverDownstream: [
         'GeoJSON validé par AAC + fiche récapitulative de légalité avec numéros et dates des titres',

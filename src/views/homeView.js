@@ -16,8 +16,8 @@ function getLiveInsight(country, roleId, commodityKey, isFr) {
 
   if (isStandard) {
     return isFr
-      ? `${country.fr.name} est classé Risque Standard (≥ 3 % des opérateurs UE contrôlés par an, Art. 16) : au-delà des coordonnées GPS et permis, l’importateur UE doit documenter un plan d’atténuation des risques (Art. 10 & 11).`
-      : `${country.en.name} is Standard Risk (≥ 3% of EU operators inspected/yr, Art. 16): beyond GPS plots and permits, the EU importer must document an Art. 10 & 11 risk mitigation plan.`;
+      ? `${country.fr.name} est classé Risque Standard (≥ 3 % des opérateurs UE contrôlés/an, Art. 16) : l’importateur UE doit réaliser une évaluation des risques (Art. 10) et, si un risque non négligeable est identifié, appliquer une atténuation documentée (Art. 11).`
+      : `${country.en.name} is Standard Risk (≥ 3% of EU operators inspected/yr, Art. 16): the EU importer must always conduct an Art. 10 risk assessment and, where non-negligible risk is found, apply documented Art. 11 mitigation.`;
   }
 
   if (roleId === 'importer') {
@@ -56,6 +56,11 @@ export function renderHomeView(navigate) {
             ${isFr ? 'Personnaliser mon guide ↓' : 'Personalize My Guide ↓'}
           </button>
         </div>
+        <p class="muted mt-xs" style="font-size:12.5px; max-width:520px;">
+          ${isFr
+            ? 'Prototype (travail en cours) — outil strictement informatif et pédagogique, ne pouvant servir à des décisions commerciales ou de conformité.'
+            : 'Prototype (work in progress) — for informational and educational purposes only; must not be used for compliance or commercial decision-making.'}
+        </p>
       </div>
 
       <aside class="ed-rules-card ed-video-card">
@@ -80,7 +85,7 @@ export function renderHomeView(navigate) {
             <div class="ed-rule-chip">
               <span class="ed-rule-num-sm">01</span>
               <div>
-                <strong>${isFr ? 'Zéro déforestation' : 'Zero Deforestation'}</strong>
+                <strong>${isFr ? 'Zéro déforestation ni dégradation' : 'No Deforestation or Forest Degradation'}</strong>
                 <span>${isFr ? 'Après le 31 déc. 2020' : 'After 31 Dec 2020'}</span>
               </div>
             </div>

@@ -63,13 +63,14 @@ export const CONGO_BASIN_COUNTRIES = [
   {
     code: 'CM',
     riskTier: 'standard', // 3% audit quota, full Art. 9+10+11
+    socialSecurity: 'CNPS',
     en: {
       name: 'Cameroon',
-      riskLabel: 'Standard Risk (Full Art. 10 & 11 Risk Mitigation)',
+      riskLabel: 'Standard Risk (Art. 10 Risk Assessment & Art. 11 Mitigation)',
       lawTitle: 'Law No. 2024/008 of 24 July 2024 (Forestry & Wildlife Regime)',
       authority: 'MINFOF (Ministry of Forestry and Wildlife) & MINEPDED',
       traceability: 'SIGIF II (SIGIF 2.0) — Mandatory digital tracking & barcoded waybills',
-      vpaStatus: 'FLEGT VPA Terminated (June 2025) — rely on national legality + EUDR DD',
+      vpaStatus: 'FLEGT VPA Terminated effective 30 Nov 2025 (Council Decision (EU) 2025/1976; ceased 1 Dec 2025) — rely on national legality + EUDR DD',
       exportRule: 'Partial raw log export restrictions & quota rules; domestic processing promoted.',
       pillars: {
         land: 'Forest Title Allocation (UFA Provisional/Definitive Convention, Vente de Coupe, or Community Forest Management Convention) + Agrément.',
@@ -88,7 +89,7 @@ export const CONGO_BASIN_COUNTRIES = [
       lawTitle: 'Loi n° 2024-008 du 24 juillet 2024 (Régime des forêts et de la faune)',
       authority: 'MINFOF (Ministère des Forêts et de la Faune) & MINEPDED',
       traceability: 'SIGIF II (SIGIF 2.0) — Traçabilité numérique obligatoire & lettres de voiture sécurisées',
-      vpaStatus: 'APV FLEGT résilié (juin 2025) — s’appuyer sur la légalité nationale + DDR EUDR',
+      vpaStatus: 'APV FLEGT résilié au 30 nov. 2025 (Décision (UE) 2025/1976 ; caduc au 1er déc. 2025) — s’appuyer sur la légalité nationale + DDR EUDR',
       exportRule: 'Restrictions partielles sur l’exportation de grumes et quotas ; transformation locale encouragée.',
       pillars: {
         land: 'Titre forestier officiel (Convention provisoire/définitive UFA, Vente de Coupe, ou Convention de Forêt Communautaire) + Agrément.',
@@ -110,6 +111,7 @@ export const CONGO_BASIN_COUNTRIES = [
   {
     code: 'GA',
     riskTier: 'low', // 1% audit quota, Art. 13 simplified DD (geolocation & legality still mandatory!)
+    socialSecurity: 'CNSS',
     en: {
       name: 'Gabon',
       riskLabel: 'Low Risk (Simplified Art. 13 DD — Geolocation & Legality Still Mandatory)',
@@ -157,6 +159,7 @@ export const CONGO_BASIN_COUNTRIES = [
   {
     code: 'CG',
     riskTier: 'low',
+    socialSecurity: 'CNSS',
     en: {
       name: 'Republic of Congo',
       riskLabel: 'Low Risk (Simplified Art. 13 DD — Geolocation & Legality Still Mandatory)',
@@ -204,6 +207,7 @@ export const CONGO_BASIN_COUNTRIES = [
   {
     code: 'CD',
     riskTier: 'standard',
+    socialSecurity: 'CNSS',
     en: {
       name: 'DR Congo (DRC)',
       riskLabel: 'Standard Risk (Full Art. 10 & 11 Risk Mitigation)',
@@ -251,6 +255,7 @@ export const CONGO_BASIN_COUNTRIES = [
   {
     code: 'CF',
     riskTier: 'low',
+    socialSecurity: 'CNSS',
     en: {
       name: 'Central African Republic (CAR)',
       riskLabel: 'Low Risk (Simplified Art. 13 DD — Geolocation & Legality Still Mandatory)',
@@ -298,6 +303,7 @@ export const CONGO_BASIN_COUNTRIES = [
   {
     code: 'GQ',
     riskTier: 'standard',
+    socialSecurity: 'INSESO',
     en: {
       name: 'Equatorial Guinea',
       riskLabel: 'Standard Risk (Full Art. 10 & 11 Risk Mitigation — Enhanced Checks)',

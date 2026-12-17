@@ -1,4 +1,5 @@
 import { appState } from '../state.js';
+import { LAST_UPDATED_STAMP } from '../data/legal-disclaimer.js';
 import { LEGAL_FAQ_ITEMS } from '../data/legal-faq.js';
 import { CONGO_BASIN_COUNTRIES, COUNTRY_FLAGS } from '../data/countries-legality.js';
 import { renderUiIcon } from '../components/icons.js';
@@ -29,8 +30,8 @@ export function renderFaqView() {
             <h1>${isFr ? 'L’EUDR expliqué simplement (Références juridiques)' : 'EUDR Explained Simply (Lawyer’s Legal Reference)'}</h1>
           </div>
           <p>${isFr
-            ? 'Synthèse claire du Règlement (UE) 2023/1115 (modifié par 2025/2650), de la FAQ UE v5 et des lois des 6 pays.'
-            : 'Plain-language summary of Regulation (EU) 2023/1115 (as amended by 2025/2650), EU FAQ v5, and all 6 national laws.'}</p>
+            ? `Synthèse claire du Règlement (UE) 2023/1115 (modifié par 2025/2650), des Orientations CE v3 (20 juil. 2026), de la FAQ de mai 2026, du Règl. d’exécution (UE) 2026/1565 (Système d’information EUDR) et des lois des 6 pays. · <strong>${LAST_UPDATED_STAMP.fr}</strong>`
+            : `Plain-language summary of Regulation (EU) 2023/1115 (as amended by 2025/2650), EC Guidance v3 (20 July 2026), May 2026 FAQ, Implementing Reg. (EU) 2026/1565 (EUDR Information System), and all 6 national laws. · <strong>${LAST_UPDATED_STAMP.en}</strong>`}</p>
         </div>
       </div>
 

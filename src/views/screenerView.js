@@ -148,10 +148,10 @@ export function renderScreenerView(navigate) {
         </div>
 
         <div class="screener-disclosure mt-xs" style="margin-bottom:0">
-          <strong>${isFr ? 'Avertissement (Art. 10(2) & Orientations EUDR 3e éd., 2026) :' : 'Disclosure (EUDR Art. 10(2) & Guidance 3rd Ed., 2026):'}</strong>
+          <strong>${isFr ? 'Avertissement (Art. 10(2) & Orientations CE v3, 20 juil. 2026) :' : 'Disclosure (EUDR Art. 10(2) & EC Guidance v3, 20 July 2026):'}</strong>
           ${isFr
-            ? 'Données satellites publiques gratuites (EOX Sentinel-2, Esri Wayback, GFW) à titre indicatif uniquement — non contraignantes juridiquement ; une vérification terrain, de la dégradation forestière et de la légalité reste indispensable.'
-            : 'Free public satellite data (EOX Sentinel-2, Esri Wayback, GFW) for illustration & early screening only—not legally binding; qualified staff, forest degradation review, and legality verification remain mandatory.'}
+            ? 'Données satellites publiques gratuites (EOX Sentinel-2, Esri Wayback, GFW) à titre indicatif uniquement — en forêt naturelle, une coupe sélective légale (AAC) peut créer une ouverture ponctuelle du couvert qui s’explique par le Plan d’aménagement sans constituer une conversion forestière. Une vérification terrain et juridique reste indispensable.'
+            : 'Free public satellite data (EOX Sentinel-2, Esri Wayback, GFW) for illustration only—in natural forests, legal selective logging under an approved AAC creates localized canopy openings explained by the Management Plan rather than forest conversion. Qualified staff and legality verification remain mandatory.'}
         </div>
       </section>
     </div>

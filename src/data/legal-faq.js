@@ -1,8 +1,9 @@
 /**
  * EUDR Lawyer's Plain-Language FAQ & Regulatory Cross-Reference
- * Sources: Reg. (EU) 2023/1115, Amending Reg. (EU) 2025/2650, Commission Guidance (3rd Ed., 4 May 2026, C(2026) 3056 final),
- * EU FAQ v5 (April 2026), Supply Chain Infographics (4th Ed., April 2026), Benchmarking Reg. (EU) 2025/1093 / SWD(2025) 129 final,
- * CITES Appendices (5 March 2026), and TRACES-NT GeoJSON Spec (17 Aug 2026).
+ * Sources: Reg. (EU) 2023/1115, Amending Reg. (EU) 2025/2650, EC Guidance v3 (20 July 2026, C(2026) 3896),
+ * EU FAQ (May 2026), Implementing Reg. (EU) 2026/1565 (13 July 2026, EUDR Information System / TRACES),
+ * Delegated Reg. (EU) 2026/2102 (13 July 2026, Annex I CN codes), Supply Chain Infographics (4th Ed., April 2026),
+ * Benchmarking Reg. (EU) 2025/1093 / SWD(2025) 129 final, CITES Appendices (5 March 2026), and GeoJSON Spec (17 Aug 2026).
  */
 
 export const LEGAL_FAQ_ITEMS = [
@@ -36,11 +37,11 @@ export const LEGAL_FAQ_ITEMS = [
     article: 'Art. 13, Art. 16(8)–(10), Reg. (EU) 2025/1093 & SWD(2025) 129',
     en: {
       q: 'Which Congo Basin countries are Low Risk vs. Standard Risk, and what changes?',
-      a: 'Low Risk (≥ 1% of EU operators inspected/yr, Art. 16(10)): Gabon, Republic of Congo, and Central African Republic. Standard Risk (≥ 3% of EU operators inspected/yr, Art. 16(8)): Cameroon, DR Congo, and Equatorial Guinea. (Only High Risk adds a volume quota: ≥ 9% of operators AND ≥ 9% of quantity.) IMPORTANT: Low Risk (Art. 13) ONLY skips formal Art. 10/11 risk assessment & mitigation when no red flags or circumvention risks exist—100% of Art. 9 geolocation (≥ 6 decimals) and all 8 Art. 2(40) legality pillars remain mandatory. Note (SWD(2025) 129): forest degradation was not yet factored into the May 2025 list, and the Commission plans a 2026 review using FAO FRA 2025.',
+      a: 'Low Risk (≥ 1% of EU operators inspected/yr, Art. 16(10)): Gabon, Republic of Congo, and Central African Republic. Standard Risk (≥ 3% of EU operators inspected/yr, Art. 16(8)): Cameroon, DR Congo, and Equatorial Guinea. (Only High Risk adds a volume quota: ≥ 9% of operators AND ≥ 9% of quantity.) IMPORTANT (EC Guidance v3, 20 July 2026): Low-risk benchmarking is never sufficient on its own—Art. 13 skips formal Art. 10 risk assessment and Art. 11 mitigation ONLY when no red flags or circumvention risks exist; 100% of Art. 9 geolocation (≥ 6 decimals) and all 8 Art. 2(40) legality pillars remain mandatory. For Standard Risk, Art. 10 risk assessment always applies, and Art. 11 mitigation follows where non-negligible risk is identified. Note (SWD(2025) 129): forest degradation was not yet factored into the May 2025 list (FAO FRA 2025 review scheduled).',
     },
     fr: {
       q: 'Quels pays du Bassin du Congo sont à risque faible vs standard, et qu’est-ce qui change ?',
-      a: 'Risque faible (≥ 1 % des opérateurs UE contrôlés/an, Art. 16(10)) : Gabon, République du Congo, RCA. Risque standard (≥ 3 % des opérateurs UE contrôlés/an, Art. 16(8)) : Cameroun, RDC, Guinée équatoriale. (Seul le Risque Élevé ajoute un quota en volume : ≥ 9 % des opérateurs ET ≥ 9 % des quantités.) IMPORTANT : Le risque faible (Art. 13) dispense uniquement des Art. 10/11 en l’absence d’alerte — la géolocalisation (≥ 6 décimales) et les 8 piliers de légalité (Art. 2(40)) restent 100 % obligatoires. Note (SWD(2025) 129) : le classement de mai 2025 n’intégrait pas encore la dégradation forestière et sera réexaminé en 2026 (FAO FRA 2025).',
+      a: 'Risque faible (≥ 1 % des opérateurs UE contrôlés/an, Art. 16(10)) : Gabon, République du Congo, RCA. Risque standard (≥ 3 % des opérateurs UE contrôlés/an, Art. 16(8)) : Cameroun, RDC, Guinée équatoriale. (Seul le Risque Élevé ajoute un quota en volume : ≥ 9 % des opérateurs ET ≥ 9 % des quantités.) IMPORTANT (Orientations CE v3, 20 juil. 2026) : Le classement faible risque ne suffit jamais à lui seul — l’Art. 13 dispense de l’évaluation Art. 10 et de l’atténuation Art. 11 UNIQUEMENT en l’absence d’alerte ou de contournement ; géolocalisation (≥ 6 décimales) et 8 piliers de légalité (Art. 2(40)) restent 100 % obligatoires. En Risque Standard, l’évaluation Art. 10 s’applique toujours, suivie de l’atténuation Art. 11 si un risque non négligeable demeure. Note (SWD(2025) 129) : la dégradation forestière n’était pas encore intégrée au classement de mai 2025.',
     },
   },
   {

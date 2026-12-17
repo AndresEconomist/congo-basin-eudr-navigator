@@ -166,10 +166,10 @@ export function renderProcessView(navigate) {
               : 'The EU Operator bears legal liability (maximum fines of at least 4% of EU annual turnover, plus confiscation & bans — Art. 25). Customs release is NOT proof of compliance (Art. 26(10)).'}</p>
           </div>
           <div class="ed-pillar-col">
-            <h3>${isFr ? 'Contrôles & Permis CITES' : 'Risk Audits & CITES Permits'}</h3>
+            <h3>${isFr ? 'Contrôles & Ports d’entrée UE' : 'Audits & EU Port Differences'}</h3>
             <p>${isFr
-              ? `L’autorité contrôle ${isStd ? 'au moins 3 % des opérateurs UE/an (Risque standard, Art. 16(8))' : 'au moins 1 % des opérateurs UE/an (Risque faible, Art. 16(10))'}, et vérifie tout permis CITES Annexe II.`
-              : `Authorities inspect ${isStd ? 'at least 3% of EU operators/yr (Standard Risk, Art. 16(8))' : 'at least 1% of EU operators/yr (Low Risk, Art. 16(10))'}, plus CITES Appendix II Export/Import permits if listed.`}</p>
+              ? `L’autorité contrôle ${isStd ? 'au moins 3 % des opérateurs UE/an (Risque standard, Art. 16(8))' : 'au moins 1 % des opérateurs UE/an (Risque faible, Art. 16(10))'}, plus les permis CITES. NB : l’intensité des contrôles varie selon les ports et États membres (Entretien 1.1) — alignez votre dossier avec votre acheteur UE.`
+              : `Authorities inspect ${isStd ? 'at least 3% of EU operators/yr (Standard Risk, Art. 16(8))' : 'at least 1% of EU operators/yr (Low Risk, Art. 16(10))'}, plus CITES permits. Note: inspection practices vary across EU ports of entry and Member States (Interview 1.1)—align early with your EU buyer.`}</p>
           </div>
         </div>
       </section>
@@ -181,17 +181,17 @@ export function renderProcessView(navigate) {
           : (isFr ? `02 · Diligence simplifiée (${country.fr.name} — Risque Faible, Art. 13)` : `02 · Simplified Due Diligence (${country.en.name} — Low Risk, Art. 13)`)}</div>
         ${isStd ? `
           <p class="mt-xs">${isFr
-            ? `Comme ${country.fr.name} est classé Risque Standard, l’opérateur UE doit documenter une atténuation (Art. 10 & 11) avant de déposer la DDR :`
-            : `Because ${country.en.name} is Standard Risk, the EU Operator must document Art. 10 & 11 risk mitigation before filing the DDS:`}</p>
+            ? `Comme ${country.fr.name} est classé Risque Standard, l’opérateur UE doit toujours mener une évaluation des risques (Art. 10) et, si un risque non négligeable apparaît, documenter des mesures d’atténuation (Art. 11) avant le dépôt :`
+            : `Because ${country.en.name} is Standard Risk, the EU Operator must always conduct an Art. 10 risk assessment and, where non-negligible risk is identified, document Art. 11 mitigation measures before filing:`}</p>
           <div class="stage-grid">
-            <div class="mini-box"><strong>${isFr ? '1. Pré-contrôle satellite' : '1. Satellite Pre-Screening'}</strong><p>${isFr ? '0 ha de perte post-2020 avant embarquement.' : '0 ha post-2020 loss before loading.'}</p></div>
+            <div class="mini-box"><strong>${isFr ? '1. Pré-contrôle satellite (hors conversion)' : '1. Satellite Screen (No Conversion)'}</strong><p>${isFr ? 'Vérifier l’absence de déforestation/dégradation ; toute perturbation d’exploitation sélective s’explique par le Plan d’aménagement & AAC.' : 'Confirm no forest conversion/degradation; expected selective-harvest canopy openings are explained by the Management Plan & AAC.'}</p></div>
             <div class="mini-box"><strong>${isFr ? '2. Preuve sociale & CLIP' : '2. Independent FPIC Proof'}</strong><p>${isFr ? 'PV de consultation communautaire signés.' : 'Signed community consultation minutes.'}</p></div>
-            <div class="mini-box"><strong>${isFr ? '3. Fiscalité & volumes' : '3. Tax & Volume Checks'}</strong><p>${isFr ? 'Quitus fiscaux + bilans entrée/sortie usine.' : 'Tax receipts + mill input/output checks.'}</p></div>
+            <div class="mini-box"><strong>${isFr ? '3. Fiscalité & volumes' : '3. Tax & Volume Checks'}</strong><p>${isFr ? `Quitus fiscaux / ${country.socialSecurity || 'CNPS/CNSS/INSESO'} + bilans entrée/sortie usine.` : `Tax / ${country.socialSecurity || 'CNPS/CNSS/INSESO'} receipts + mill input/output checks.`}</p></div>
           </div>
         ` : `
           <p class="mt-xs">${isFr
-            ? `${country.fr.name} bénéficie de l’Art. 13 (pas d’atténuation Art. 10/11 sauf alerte rouge). Piège à éviter : 100 % des parcelles GPS et des 8 piliers de légalité (Art. 2(40)) restent obligatoires. <em>Note (SWD(2025) 129) : le classement de mai 2025 n’intégrait pas encore la dégradation forestière et fait l’objet d’une révision en 2026.</em>`
-            : `${country.en.name} qualifies for Art. 13 (no formal Art. 10/11 mitigation unless red flags appear). Watch the trap: 100% GPS coordinates and all 8 national legality pillars (Art. 2(40)) remain mandatory. <em>Note (SWD(2025) 129): the May 2025 tier list did not yet include forest degradation and is scheduled for Commission review in 2026.</em>`}</p>
+            ? `${country.fr.name} bénéficie de l’Art. 13 (pas d’atténuation Art. 10/11 sauf alerte rouge). Attention (Orientations CE v3, 20 juil. 2026) : le classement faible risque ne suffit jamais à lui seul — 100 % des parcelles GPS et des 8 piliers de légalité (Art. 2(40)) restent obligatoires (enjeux particulièrement sensibles en contexte fragile, ex. RCA). <em>Note (SWD(2025) 129) : le classement de mai 2025 n’intégrait pas encore la dégradation forestière et fait l’objet d’une révision (FAO FRA 2025).</em>`
+            : `${country.en.name} qualifies for Art. 13 (no formal Art. 10/11 mitigation unless red flags appear). Caution (EC Guidance v3, 20 July 2026): low-risk benchmarking is never sufficient on its own—100% GPS coordinates and all 8 national legality pillars (Art. 2(40)) remain mandatory (particularly vital in fragile contexts such as CAR). <em>Note (SWD(2025) 129): the May 2025 tier list did not yet include forest degradation and is scheduled for Commission review (FAO FRA 2025).</em>`}</p>
         `}
       </section>
 
@@ -246,7 +246,7 @@ export function renderProcessView(navigate) {
           </div>
           <div class="mini-box">
             <strong>${isFr ? 'Permis & Légalité (Art. 2(40))' : 'Permits & Legality (Art. 2(40))'}</strong>
-            <p>${isFr ? 'Titre forestier, Plan d’aménagement, AAC, EIES, impôts, CNPS, CLIP et lettre de voiture.' : 'Forest title, Management Plan, AAC, ESIA, tax & social receipts, FPIC, and waybill.'}</p>
+            <p>${isFr ? `Titre forestier, Plan d’aménagement, AAC, EIES, impôts, ${country.socialSecurity || 'CNPS/CNSS/INSESO'}, CLIP et lettre de voiture.` : `Forest title, Management Plan, AAC, ESIA, tax & ${country.socialSecurity || 'CNPS/CNSS/INSESO'} receipts, FPIC, and waybill.`}</p>
           </div>
         </div>
         <div class="btn-row mt-md">

@@ -128,14 +128,22 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
   if (country.riskTier === 'standard') {
     caveats.push(
       isFr
-        ? `${country.fr.name} est classé Risque Standard (≥ 3 % des opérateurs UE contrôlés/an) : l’importateur UE doit documenter une évaluation et atténuation des risques (Art. 10 & 11).`
-        : `${country.en.name} is Standard Risk (≥ 3% of EU operators inspected/yr): the EU importer must document full Art. 10 & 11 risk assessment and mitigation.`
+        ? `${country.fr.name} est classé Risque Standard (≥ 3 % des opérateurs UE contrôlés/an) : l’importateur UE doit réaliser une évaluation des risques (Art. 10) et, si un risque non négligeable demeure, appliquer une atténuation (Art. 11).`
+        : `${country.en.name} is Standard Risk (≥ 3% of EU operators inspected/yr): the EU importer must conduct an Art. 10 risk assessment and apply Art. 11 mitigation if non-negligible risk remains.`
     );
   } else {
     caveats.push(
       isFr
-        ? `${country.fr.name} est classé Risque Faible (Art. 13, ≥ 1 % des opérateurs UE contrôlés/an) : la géolocalisation et les 8 piliers de légalité (Art. 2(40)) restent 100 % obligatoires.`
-        : `${country.en.name} is Low Risk (Art. 13, ≥ 1% of EU operators inspected/yr): 100% geolocation and all 8 national legality pillars (Art. 2(40)) remain mandatory.`
+        ? `${country.fr.name} est classé Risque Faible (Art. 13, ≥ 1 % des opérateurs UE contrôlés/an) : selon les Orientations CE v3 (20 juil. 2026), le classement seul ne suffit pas — géolocalisation et 8 piliers de légalité (Art. 2(40)) restent 100 % obligatoires.`
+        : `${country.en.name} is Low Risk (Art. 13, ≥ 1% of EU operators inspected/yr): per EC Guidance v3 (20 July 2026), benchmarking alone is never sufficient—100% geolocation and all 8 national legality pillars (Art. 2(40)) remain mandatory.`
+    );
+  }
+
+  if (isWood) {
+    caveats.push(
+      isFr
+        ? 'Certification ≠ voie verte : FSC, PEFC ou OLB facilitent la gestion des risques mais ne dispensent ni de la géolocalisation, ni des preuves de légalité, ni de la DDR.'
+        : 'Certification ≠ “Green Lane”: FSC, PEFC, or OLB assist risk assessment, but never exempt a shipment from plot geolocation, legality proof, or DDS filing.'
     );
   }
 

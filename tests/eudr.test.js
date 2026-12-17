@@ -327,4 +327,16 @@ describe('EUDR Legal Compliance Regression Suite (2026 Audit)', () => {
     expect(rolesFaq.en.a).toContain('Art. 7');
     expect(rolesFaq.en.a).toContain('TARIC');
   });
+
+  it('assigns exact CEMAC/DRC social security institutes and Cameroon VPA 30 Nov 2025 termination', () => {
+    const byCode = Object.fromEntries(CONGO_BASIN_COUNTRIES.map((c) => [c.code, c]));
+    expect(byCode.CM.socialSecurity).toBe('CNPS');
+    expect(byCode.GA.socialSecurity).toBe('CNSS');
+    expect(byCode.CG.socialSecurity).toBe('CNSS');
+    expect(byCode.CD.socialSecurity).toBe('CNSS');
+    expect(byCode.CF.socialSecurity).toBe('CNSS');
+    expect(byCode.GQ.socialSecurity).toBe('INSESO');
+    expect(byCode.CM.en.vpaStatus).toContain('30 Nov 2025');
+    expect(byCode.CM.en.vpaStatus).toContain('2025/1976');
+  });
 });
