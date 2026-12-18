@@ -14,15 +14,15 @@ const getMitigationActions = (country) => [
   {
     id: 'sat_check',
     en: 'Satellite screening confirms no forest conversion/degradation (selective-harvest disturbance explained by Management Plan & AAC)',
-    fr: 'Analyse satellite confirmant l’absence de conversion/dégradation (ouvertures de coupe sélective justifiées par le Plan d’aménagement & AAC)',
+    fr: 'Analyse satellite confirmant l’absence de conversion ou de dégradation (ouvertures de coupe sélective justifiées par le plan d’aménagement et l’AAC)',
   },
-  { id: 'fpic_audit', en: 'Independent FPIC / community consultation minutes verified', fr: 'PV de consultation CLIP (FPIC) vérifiés indépendamment' },
+  { id: 'fpic_audit', en: 'Independent FPIC / community consultation minutes verified', fr: 'PV de consultation CLIP (FPIC) vérifiés de manière indépendante' },
   {
     id: 'tax_cnps',
     en: `Quarterly tax clearance & ${country.socialSecurity || 'CNPS/CNSS/INSESO'} social security verified`,
     fr: `Quitus fiscal et sécurité sociale (${country.socialSecurity || 'CNPS/CNSS/INSESO'}) vérifiés`,
   },
-  { id: 'coc_recon', en: 'Mill input/output volume & batch segregation reconciled', fr: 'Réconciliation des volumes entrée/sortie et lots en scierie' },
+  { id: 'coc_recon', en: 'Mill input/output volume & batch segregation reconciled', fr: 'Bilan matière (volumes entrée/sortie) et séparation des lots en scierie vérifiés' },
 ];
 
 export function computeWalkthroughGaps(state) {
@@ -47,14 +47,14 @@ export function computeWalkthroughGaps(state) {
       });
     } else if (wt.customCites.appendix === 'II' || wt.customCites.appendix === 'III') {
       gaps.push({
-        owner: isFr ? 'Exportateur & Importateur UE' : 'Exporter & EU Importer',
+        owner: isFr ? 'Exportateur et importateur UE' : 'Exporter & EU Importer',
         item: isFr
-          ? `Permis Export CITES + Permis Import UE obligatoires pour ${wt.customCites.scientificName}`
+          ? `Permis d’exportation CITES et permis d’importation UE obligatoires pour ${wt.customCites.scientificName}`
           : `Mandatory Origin CITES Export Permit + EU Import Permit for ${wt.customCites.scientificName}`,
       });
     } else if (wt.customCites.status === 'unverified') {
       gaps.push({
-        owner: isFr ? 'Exportateur & Importateur UE' : 'Exporter & EU Importer',
+        owner: isFr ? 'Exportateur et importateur UE' : 'Exporter & EU Importer',
         item: isFr
           ? `Vérifier le nom scientifique exact et le statut CITES de « ${wt.customCites.scientificName} » sur Species+`
           : `Verify exact scientific name and CITES status for “${wt.customCites.scientificName}” on Species+`,
@@ -62,9 +62,9 @@ export function computeWalkthroughGaps(state) {
     }
   } else if (isWood && species.citesAppendix === 'II') {
     gaps.push({
-      owner: isFr ? 'Exportateur & Importateur UE' : 'Exporter & EU Importer',
+      owner: isFr ? 'Exportateur et importateur UE' : 'Exporter & EU Importer',
       item: isFr
-        ? `Permis Export CITES + Permis Import UE obligatoires pour ${species.tradeName} (${species.scientificName})`
+        ? `Permis d’exportation CITES et permis d’importation UE obligatoires pour ${species.tradeName} (${species.scientificName})`
         : `Mandatory Origin CITES Export Permit + EU Import Permit for ${species.tradeName} (${species.scientificName})`,
     });
   }
@@ -86,7 +86,7 @@ export function computeWalkthroughGaps(state) {
     mitigationActions.forEach((m) => {
       if (!mit[m.id]) {
         gaps.push({
-          owner: isFr ? 'Importateur UE (Art. 10/11)' : 'EU Importer (Art. 10/11)',
+          owner: isFr ? 'Importateur UE (art. 10 et 11)' : 'EU Importer (Art. 10/11)',
           item: isFr ? m.fr : m.en,
         });
       }
@@ -128,10 +128,10 @@ export function renderWalkthroughView(navigate) {
           <span class="ed-eyebrow">${COUNTRY_FLAGS[country.code] || ''} ${country[appState.lang].name} · ${activeRole[appState.lang]}</span>
           <div class="title-with-icon">
             ${renderUiIcon('clipboard', 'header-svg')}
-            <h1>${isFr ? 'Exigences du dossier DDR (DDS Dossier)' : 'DDS Dossier Requirements'}</h1>
+            <h1>${isFr ? 'Exigences du dossier DDR (diligence raisonnée)' : 'DDS Dossier Requirements'}</h1>
           </div>
           <p>${isFr
-            ? 'Cet outil ne génère pas de déclaration officielle TRACES-NT : il présente les éléments probables qu’un dossier de Diligence Raisonnée doit réunir pour votre pays et votre rôle.'
+            ? 'Cet outil ne dépose pas de déclaration officielle dans TRACES : il présente les éléments probables qu’un dossier de diligence raisonnée doit réunir pour votre pays et votre rôle.'
             : 'This page does not file an official TRACES-NT statement—it shows the likely elements and supporting paperwork a Due Diligence Statement (DDS) dossier should include.'}</p>
         </div>
         <div class="wt-readiness-box">
@@ -147,19 +147,19 @@ export function renderWalkthroughView(navigate) {
 
       <!-- Intro: What EUDR Requires vs. Matching Paperwork -->
       <section class="card mb-md">
-        <div class="ed-step-label">${renderUiIcon('book', 'inline-icon')} ${isFr ? 'Ce que l’EUDR exige en général → Pièces correspondantes' : 'What EUDR Requires in General → Matching Paperwork'}</div>
+        <div class="ed-step-label">${renderUiIcon('book', 'inline-icon')} ${isFr ? 'Ce que le RDUE exige en général → Pièces justificatives correspondantes' : 'What EUDR Requires in General → Matching Paperwork'}</div>
         <div class="wt-intro-grid mt-xs">
           <div class="mini-box">
-            <strong>${isFr ? '1. Zéro déforestation & dégradation (Art. 3(a) & 2(13)(b))' : '1. Zero Deforestation & Degradation (Art. 3(a) & 2(13)(b))'}</strong>
-            <p>${isFr ? 'Preuves typiques : synthèse d’analyse satellite fin-2020 vs actuel, et registres de ségrégation des lots en usine.' : 'Likely paperwork: 2020 vs. Latest satellite screening summary and mill batch segregation records.'}</p>
+            <strong>${isFr ? '1. Zéro déforestation ni dégradation (art. 3, point a), et 2, point 13) b))' : '1. Zero Deforestation & Degradation (Art. 3(a) & 2(13)(b))'}</strong>
+            <p>${isFr ? 'Preuves typiques : synthèse d’analyse satellite fin 2020 / situation actuelle et registres de séparation physique des lots en usine.' : 'Likely paperwork: 2020 vs. Latest satellite screening summary and mill batch segregation records.'}</p>
           </div>
           <div class="mini-box">
-            <strong>${isFr ? '2. Légalité nationale (Art. 3(b) & 2(40))' : '2. National Legality (Art. 3(b) & 2(40))'}</strong>
-            <p>${isFr ? 'Preuves typiques : titres forestiers, permis annuels (AAC), EIES, quitus fiscaux/sociaux, CLIP (FPIC) et lettres de voiture.' : 'Likely paperwork: forest titles, cutting permits (AAC), ESIA, tax/social receipts, FPIC minutes, and waybills.'}</p>
+            <strong>${isFr ? '2. Légalité nationale (art. 3, point b), et 2, point 40))' : '2. National Legality (Art. 3(b) & 2(40))'}</strong>
+            <p>${isFr ? 'Preuves typiques : titres forestiers, permis annuels (AAC), EIES, quitus fiscaux et sociaux, CLIP (FPIC) et lettres de voiture.' : 'Likely paperwork: forest titles, cutting permits (AAC), ESIA, tax/social receipts, FPIC minutes, and waybills.'}</p>
           </div>
           <div class="mini-box">
-            <strong>${isFr ? '3. Géolocalisation & Produit (Art. 9)' : '3. Geolocation & Product Info (Art. 9)'}</strong>
-            <p>${isFr ? 'Preuves typiques : GeoJSON WGS84 à ≥ 6 décimales (point ≤ 4 ha, polygone > 4 ha), noms scientifiques, période de récolte et permis CITES si listés.' : 'Likely paperwork: ≥ 6-decimal WGS84 GeoJSON (point ≤ 4 ha, polygon > 4 ha), scientific names, harvest date/range, and CITES permits if listed.'}</p>
+            <strong>${isFr ? '3. Géolocalisation et produit (art. 9)' : '3. Geolocation & Product Info (Art. 9)'}</strong>
+            <p>${isFr ? 'Preuves typiques : GeoJSON WGS84 à ≥ 6 décimales (point ≤ 4 ha, polygone > 4 ha), noms scientifiques, période de récolte et permis CITES si l’essence est inscrite.' : 'Likely paperwork: ≥ 6-decimal WGS84 GeoJSON (point ≤ 4 ha, polygon > 4 ha), scientific names, harvest date/range, and CITES permits if listed.'}</p>
           </div>
         </div>
       </section>
@@ -170,40 +170,40 @@ export function renderWalkthroughView(navigate) {
           <details class="card wt-accordion mb-md" open>
             <summary class="wt-acc-summary">
               <span>${renderUiIcon('fileText', 'inline-icon')} ${isWood
-                ? (isFr ? 'A. Produit, Essence & Vérification CITES' : 'A. Product, Species & CITES Check')
+                ? (isFr ? 'A. Produit, essence et vérification CITES' : 'A. Product, Species & CITES Check')
                 : (isFr ? `A. Produit (${activeCommodity.fr.name})` : `A. Commodity Scope (${activeCommodity.en.name})`)}</span>
               <span class="wt-acc-count">${isWood ? (wt.customCites?.scientificName || species.tradeName.split('/')[0].trim()) : activeCommodity[appState.lang].name}</span>
             </summary>
             <div class="wt-acc-body">
               ${isWood ? `
                 <div class="field-group mb-sm">
-                  <label>${isFr ? 'Rechercher une essence (vérification CITES & nom scientifique)' : 'Search Timber Species (CITES & Scientific Name Check)'}</label>
+                  <label>${isFr ? 'Rechercher une essence (vérification CITES et nom scientifique)' : 'Search Timber Species (CITES & Scientific Name Check)'}</label>
                   <div id="wt-species-lookup"></div>
                   <small class="muted">${isFr
-                    ? 'Le nom scientifique complet (latin) doit obligatoirement figurer dans la DDR (Art. 9(1)(a) EUDR), même pour les essences non listées CITES.'
+                    ? 'Le nom scientifique complet (latin) doit obligatoirement figurer dans la DDR (art. 9, par. 1, point a), du RDUE), même pour les essences non inscrites aux Annexes CITES.'
                     : 'The full scientific (Latin) name must be included on the DDS (EUDR Art. 9(1)(a)), even for species not listed under CITES.'}</small>
                 </div>
                 <div class="info-banner mt-sm">
-                  <strong>${isFr ? 'Comment déclarer le produit et le poids dans TRACES-NT (Art. 9(1)(a)–(b) & Annexe II)' : 'How to Declare Products & Weight in TRACES-NT (Art. 9(1)(a)–(b) & Annex II)'}</strong>
+                  <strong>${isFr ? 'Comment déclarer le produit et le poids dans TRACES (art. 9, par. 1, points a)–b), et annexe II)' : 'How to Declare Products & Weight in TRACES-NT (Art. 9(1)(a)–(b) & Annex II)'}</strong>
                   <p class="mt-xs" style="margin-bottom:0.45rem;">${isFr
-                    ? 'Indiquez le <strong>code SH à 6 chiffres</strong> ou le <strong>code NC UE à 8 chiffres</strong> correspondant à la déclaration en douane, accompagné d’une description libre (nom commercial) et du <strong>nom scientifique complet</strong>. Pour la quantité, déclarez toujours la <strong>masse nette en kilogrammes (kg)</strong> et, lorsqu’elle s’applique (ex. bois scié ou grumes), l’<strong>unité supplémentaire en m³</strong>.'
+                    ? 'Indiquez le <strong>code SH à 6 chiffres</strong> ou le <strong>code NC UE à 8 chiffres</strong> correspondant à la déclaration en douane, accompagné d’une description libre (nom commercial) et du <strong>nom scientifique complet</strong>. Pour la quantité, déclarez toujours la <strong>masse nette en kilogrammes (kg)</strong> et, lorsqu’elle s’applique (ex. sciages ou grumes), l’<strong>unité supplémentaire en m³</strong>.'
                     : 'Enter the <strong>6-digit HS</strong> or <strong>8-digit EU CN code</strong> matching the customs declaration, along with a free-text product description (trade name) and the <strong>full scientific name</strong>. For quantity, always declare <strong>net mass in kilograms (kg)</strong> plus the <strong>supplementary unit in m³</strong> where applicable (e.g., logs or sawnwood).'}</p>
                   <div class="mini-box" style="margin-top:0.5rem;">
                     <strong>${isFr ? 'Exemple (bois scié du Bassin du Congo) :' : 'Example (Congo Basin sawnwood):'}</strong>
                     <div class="muted mt-xs">${isFr
-                      ? 'Code SH / NC : <code>4407 27 99</code> (sous-position dédiée Sapelli <code>4407 27</code>) · Description : <em>Planches de Sapelli séchées au séchoir</em> · Nom scientifique : <em>Entandrophragma cylindricum</em> · Quantité : <strong>18 500 kg</strong> (masse nette) · <strong>25,0 m³</strong> (unité supplémentaire)'
+                      ? 'Code SH / NC : <code>4407 27 99</code> (sous-position dédiée Sapelli <code>4407 27</code>) · Description : <em>Avivés de Sapelli séchés au séchoir (KD)</em> · Nom scientifique : <em>Entandrophragma cylindricum</em> · Quantité : <strong>18 500 kg</strong> (masse nette) · <strong>25,0 m³</strong> (unité supplémentaire)'
                       : 'HS / CN Code: <code>4407 27 99</code> (dedicated Sapelli subheading <code>4407 27</code>) · Description: <em>Kiln-dried Sapelli sawnwood planks</em> · Scientific name: <em>Entandrophragma cylindricum</em> · Quantity: <strong>18,500 kg</strong> (net mass) · <strong>25.0 m³</strong> (supplementary unit)'}</div>
                   </div>
                 </div>
                 <blockquote class="quote-callout mt-sm">
                   <div class="quote-callout-head">
                     ${renderUiIcon('quote', 'quote-icon')}
-                    <strong>${isFr ? 'Attention aux noms d’essences & délais CITES' : 'Watch Species Names & CITES Permit Delays'}</strong>
+                    <strong>${isFr ? 'Attention aux noms d’essences et aux délais CITES' : 'Watch Species Names & CITES Permit Delays'}</strong>
                   </div>
                   <p>${isFr
-                    ? '« Un autre grand sujet d’inquiétude concerne les licences CITES : même avec un permis d’exportation du pays d’origine, il faut aussi un permis d’importation UE — les autorités refont l’étude et cela prend des semaines ou des mois jusqu’à l’expiration du permis d’exportation. »'
+                    ? '« Un autre grand sujet d’inquiétude concerne les permis CITES : même avec un permis d’exportation du pays d’origine, il faut aussi un permis d’importation UE — les autorités refont l’étude et cela prend des semaines ou des mois jusqu’à l’expiration du permis d’exportation. »'
                     : '“Another big worry is the CITES license: even when you have an export license from the origin country, you also need an EU import permit—and national authorities repeat the study work, ask for additional information, and it takes weeks and months until the export license expires.”'}</p>
-                  <cite>— ${isFr ? 'Fédération nationale européenne du bois (Entretien 4.4) · Déclarez toujours le nom botanique latin exact (Art. 9(1)(a)) pour éviter tout blocage douanier.' : 'European National Timber Association Representative (Interview 4.4) · Always declare the exact Latin botanical scientific name (Art. 9(1)(a)) to avoid customs holds.'}</cite>
+                  <cite>— ${isFr ? 'Fédération nationale européenne du bois (Entretien 4.4) · Déclarez toujours le nom botanique latin exact (art. 9, par. 1, point a)) pour éviter tout blocage douanier.' : 'European National Timber Association Representative (Interview 4.4) · Always declare the exact Latin botanical scientific name (Art. 9(1)(a)) to avoid customs holds.'}</cite>
                 </blockquote>
               ` : `
                 <div class="info-banner mb-sm">
@@ -211,7 +211,7 @@ export function renderWalkthroughView(navigate) {
                   <div class="muted mt-xs">${isFr ? 'Les contrôles CITES bois ne s’appliquent pas à cette matière première.' : 'CITES timber species checks are not applicable to this commodity.'}</div>
                 </div>
                 <div class="info-banner mt-xs">
-                  <strong>${isFr ? 'Comment déclarer le produit et le poids dans TRACES-NT (Art. 9(1)(a)–(b) & Annexe II)' : 'How to Declare Products & Weight in TRACES-NT (Art. 9(1)(a)–(b) & Annex II)'}</strong>
+                  <strong>${isFr ? 'Comment déclarer le produit et le poids dans TRACES (art. 9, par. 1, points a)–b), et annexe II)' : 'How to Declare Products & Weight in TRACES-NT (Art. 9(1)(a)–(b) & Annex II)'}</strong>
                   <p class="mt-xs" style="margin-bottom:0.45rem;">${isFr
                     ? 'Indiquez le <strong>code SH à 6 chiffres</strong> ou le <strong>code NC UE à 8 chiffres</strong> figurant sur la déclaration en douane, une description libre du produit (nom commercial) et la <strong>masse nette en kilogrammes (kg)</strong> (plus l’unité supplémentaire si prévue par l’Annexe I du règlement (CEE) n° 2658/87).'
                     : 'Enter the <strong>6-digit HS</strong> or <strong>8-digit EU CN code</strong> matching the customs declaration, a free-text product description (trade name), and <strong>net mass in kilograms (kg)</strong> (plus any supplementary unit defined in Annex I to Reg. (EEC) No 2658/87).'}</p>
@@ -289,14 +289,14 @@ export function renderWalkthroughView(navigate) {
           <details class="card wt-accordion" ${country.riskTier === 'standard' ? 'open' : ''}>
             <summary class="wt-acc-summary">
               <span>${renderUiIcon(country.riskTier === 'standard' ? 'alert' : 'shield', 'inline-icon')} ${country.riskTier === 'standard'
-                ? (isFr ? 'C. Évaluation (Art. 10) & Atténuation des risques (Art. 11 — Risque Standard)' : 'C. Art. 10 Risk Assessment & Art. 11 Mitigation (Standard Risk)')
-                : (isFr ? 'C. Diligence simplifiée (Pays Risque Faible — Art. 13)' : 'C. Simplified Due Diligence (Low Risk — Art. 13)')}</span>
+                ? (isFr ? 'C. Évaluation (art. 10) et atténuation des risques (art. 11 — risque standard)' : 'C. Art. 10 Risk Assessment & Art. 11 Mitigation (Standard Risk)')
+                : (isFr ? 'C. Diligence simplifiée (pays à risque faible — art. 13)' : 'C. Simplified Due Diligence (Low Risk — Art. 13)')}</span>
               <span class="wt-acc-count">${country.riskTier === 'standard' ? `${mitDone} / ${mitigationActions.length} ${isFr ? 'prêts' : 'ready'}` : 'Art. 13'}</span>
             </summary>
             <div class="wt-acc-body">
               ${country.riskTier === 'standard' ? `
                 <p class="muted" style="margin-top:0">${isFr
-                  ? `${country.fr.name} est classé Risque Standard : l’évaluation des risques Art. 10 s’applique toujours ; si un risque non négligeable demeure, cochez les preuves d’atténuation Art. 11 réunies avant l’expédition.`
+                  ? `${country.fr.name} est classé en risque standard : l’évaluation des risques au titre de l’art. 10 s’applique toujours ; si un risque non négligeable demeure, cochez les preuves d’atténuation de l’art. 11 réunies avant l’expédition.`
                   : `${country.en.name} is Standard Risk: Art. 10 risk assessment always applies; where non-negligible risk is identified, verify these Art. 11 mitigation evidences before shipment.`}</p>
                 <div class="check-grid">
                   ${mitigationActions.map((m) => `
@@ -307,15 +307,15 @@ export function renderWalkthroughView(navigate) {
                   `).join('')}
                 </div>
                 <div class="info-banner mt-sm">
-                  <strong>${isFr ? 'Opérateurs UE non-PME (Art. 11(2) & Art. 12(3)) :' : 'Non-SME EU Operators (Art. 11(2) & Art. 12(3)):'}</strong>
+                  <strong>${isFr ? 'Opérateurs UE non-PME (art. 11, par. 2, et art. 12, par. 3) :' : 'Non-SME EU Operators (Art. 11(2) & Art. 12(3)):'}</strong>
                   ${isFr
-                    ? 'Les opérateurs UE non-PME doivent en outre désigner un responsable conformité au niveau de la direction, mettre en place une fonction d’audit indépendant (Art. 11(2)) et publier un rapport annuel sur leur système de diligence raisonnée (Art. 12(3)).'
+                    ? 'Les opérateurs UE non-PME doivent en outre désigner un responsable de la conformité au niveau de la direction, mettre en place une fonction d’audit indépendante (art. 11, par. 2) et publier un rapport annuel sur leur système de diligence raisonnée (art. 12, par. 3).'
                     : 'Non-SME EU operators must additionally appoint a management-level compliance officer, maintain an independent audit function (Art. 11(2)), and publish an annual public report on their due diligence system (Art. 12(3)).'}
                 </div>
               ` : `
                 <div class="info-banner">
                   ${isFr
-                    ? `${country.fr.name} est classé Risque Faible (Art. 13) : l’atténuation Art. 10/11 est dispensée uniquement s’il n’y a aucune alerte de déforestation, dégradation, CITES ou contournement. Selon les Orientations CE v3 (20 juil. 2026), le classement seul ne suffit jamais : géolocalisation et documents légaux ci-dessus restent 100 % obligatoires (et les opérateurs UE non-PME restent soumis au rapport annuel Art. 12(3)).`
+                    ? `${country.fr.name} est classé en risque faible (art. 13) : l’évaluation et l’atténuation (art. 10 et 11) ne sont dispensées qu’en l’absence de toute alerte de déforestation, de dégradation, CITES ou de contournement. Selon les Orientations CE v3 (20 juil. 2026), le classement seul ne suffit jamais : géolocalisation et documents légaux ci-dessus restent 100 % obligatoires (et les opérateurs UE non-PME restent soumis au rapport annuel au titre de l’art. 12, par. 3).`
                     : `${country.en.name} is Low Risk (Art. 13): Art. 10/11 mitigation is waived only when no red flags, degradation alerts, or circumvention risks exist. Per EC Guidance v3 (20 July 2026), benchmarking alone is never sufficient—100% geolocation and all legality documents above remain mandatory (and non-SME EU operators remain subject to Art. 12(3) annual public reporting).`}
                 </div>
               `}
@@ -348,7 +348,7 @@ export function renderWalkthroughView(navigate) {
             <h3>${renderUiIcon('alert', 'inline-icon')} ${isFr ? `Éléments probables à réunir (${gaps.length})` : `Likely Elements Needed (${gaps.length})`}</h3>
             ${gaps.length === 0 ? `<div class="text-ok">✓ ${isFr ? 'Tous les éléments indicatifs sont couverts.' : 'All illustrative dossier elements covered.'}</div>` : `
               <ul class="gap-list">
-                ${gaps.map((g) => `<li><span class="gap-owner">${g.owner}:</span> ${g.item}</li>`).join('')}
+                ${gaps.map((g) => `<li><span class="gap-owner">${g.owner}${isFr ? ' :' : ':'}</span> ${g.item}</li>`).join('')}
               </ul>
             `}
           </section>

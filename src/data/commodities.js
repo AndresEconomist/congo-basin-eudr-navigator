@@ -16,10 +16,10 @@ export const COMMODITIES = [
       exemptions: 'IN SCOPE: Sawmill residues, wood chips & sawdust (4401) are NOT exempt as waste. EXEMPT: Printed books/newspapers (ex 49 removed by Reg. 2025/2650), bamboo/rattan, 100% end-of-life recycled waste, and wooden pallets/crates (ex 4415) used purely to support/carry another product (standalone pallets sold as goods remain IN scope).',
     },
     fr: {
-      name: 'Bois & Produits dérivés',
-      short: 'Grumes, sciages, placages, contreplaqués, pâte, papier, meubles & constructions en bois',
+      name: 'Bois et produits dérivés',
+      short: 'Grumes, sciages, placages, contreplaqués, pâte, papier, meubles et constructions en bois',
       examples: 'Bois sciés (4407), placages (4408), contreplaqués (4412), menuiserie (4418), sièges en bois (ex 9401), meubles en bois (9403 30/40/50/60/91), constructions préfabriquées en bois (9406 10)',
-      exemptions: 'COUVERTS : Les chutes de scierie, copeaux et sciures (4401) NE sont PAS exemptés comme déchets. EXEMPTÉS : Livres et imprimés (ex 49 retiré par le Règl. 2025/2650), bambou/rotin, produits 100 % issus de déchets en fin de vie, et palettes/caisses (ex 4415) servant uniquement à transporter un autre produit (les palettes vendues en tant que telles restent COUVERTES).',
+      exemptions: 'COUVERTS : les chutes de scierie, copeaux et sciures (4401) NE sont PAS exemptés comme déchets. EXEMPTÉS : livres et imprimés (ex 49 retiré par le règl. 2025/2650), bambou et rotin, produits issus à 100 % de déchets en fin de vie, et palettes ou caisses (ex 4415) servant uniquement à transporter un autre produit (les palettes vendues en tant que telles restent COUVERTES).',
     },
   },
   {
@@ -54,7 +54,7 @@ export const COMMODITIES = [
     fr: {
       name: 'Café',
       short: 'Café vert, torréfié ou décaféiné, coques et pellicules',
-      examples: 'Fèves Robusta & Arabica (0901)',
+      examples: 'Fèves Robusta et Arabica (0901)',
       exemptions: 'Les extraits de café soluble (2101) sont hors Annexe I sauf mention contraire.',
     },
   },
@@ -91,7 +91,7 @@ export const COMMODITIES = [
       name: 'Caoutchouc naturel',
       short: 'Caoutchouc naturel, latex, feuilles, pneus, chambres à air',
       examples: 'Caoutchouc naturel TSR (4001 22), pneumatiques neufs (4011)',
-      exemptions: 'Le caoutchouc synthétique est hors champ ; les mélanges naturel+synthétique sont couverts.',
+      exemptions: 'Le caoutchouc synthétique est hors champ ; les mélanges naturel + synthétique sont couverts.',
     },
   },
   {

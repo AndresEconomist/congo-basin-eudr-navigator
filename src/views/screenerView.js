@@ -30,7 +30,7 @@ export function renderScreenerView(navigate) {
   el.innerHTML = `
     <div class="ed-page-head">
       <div>
-        <span class="ed-eyebrow">${isFr ? 'Vérification Satellite • Fin 2020 vs Actuel' : 'Satellite Screener • End 2020 vs. Latest'}</span>
+        <span class="ed-eyebrow">${isFr ? 'Vérification satellite • Fin 2020 / Situation actuelle' : 'Satellite Screener • End 2020 vs. Latest'}</span>
         <div class="title-with-icon">
           ${renderUiIcon('satellite', 'header-svg')}
           <h1>${isFr ? 'Vérifier le risque de déforestation d’une parcelle' : 'Check Polygon Deforestation Risk'}</h1>
@@ -51,7 +51,7 @@ export function renderScreenerView(navigate) {
 
         <div class="sc-tab-pane" data-sc-pane="presets">
           <div class="field-group">
-            <label>${isFr ? 'Choisir une parcelle exemple' : 'Select a Demo Plot'}</label>
+            <label>${isFr ? 'Choisir une parcelle d’exemple' : 'Select a Demo Plot'}</label>
             <select id="sc-preset" autocomplete="off">
               <option value="">${isFr ? '— Sélectionner —' : '— Select a demo plot —'}</option>
               <optgroup label="${isFr ? 'Concessions Bassin du Congo (6 pays)' : 'Congo Basin Concessions (6 Countries)'}">
@@ -60,7 +60,7 @@ export function renderScreenerView(navigate) {
               <optgroup label="${isFr ? 'Plantation forestière' : 'Timber Plantation'}">
                 ${plantationPresets.map(([k, p]) => `<option value="${k}">${isFr ? p.frLabel : p.enLabel}</option>`).join('')}
               </optgroup>
-              <optgroup label="${isFr ? 'Déforestation & Références mondiales' : 'Deforestation & Global Benchmarks'}">
+              <optgroup label="${isFr ? 'Déforestation et parcelles de référence' : 'Deforestation & Global Benchmarks'}">
                 ${globalPresets.map(([k, p]) => `<option value="${k}">${isFr ? p.frLabel : p.enLabel}</option>`).join('')}
               </optgroup>
             </select>
@@ -96,7 +96,7 @@ export function renderScreenerView(navigate) {
             </select>
           </div>
           <div class="field-group">
-            <label>${isFr ? 'ID de parcelle' : 'Plot ID'}</label>
+            <label>${isFr ? 'Identifiant de parcelle' : 'Plot ID'}</label>
             <input type="text" id="sc-plot-id" placeholder="${isFr ? 'ex. UFA-10047' : 'e.g. UFA-10047'}" />
           </div>
         </div>
@@ -104,8 +104,8 @@ export function renderScreenerView(navigate) {
         <div id="sc-validation" class="validation-box hidden"></div>
 
         <div class="btn-row mt-sm">
-          <button class="btn btn-primary" id="sc-run-btn" disabled>${isFr ? 'Lancer l’analyse 2020 vs Actuel' : 'Run 2020 vs. Latest Check'}</button>
-          <button class="btn btn-secondary btn-sm hidden" id="sc-clean-btn">${isFr ? 'Nettoyer 6 décimales' : 'Auto-Clean 6 Decimals'}</button>
+          <button class="btn btn-primary" id="sc-run-btn" disabled>${isFr ? 'Lancer l’analyse 2020 / Actuel' : 'Run 2020 vs. Latest Check'}</button>
+          <button class="btn btn-secondary btn-sm hidden" id="sc-clean-btn">${isFr ? 'Arrondir à 6 décimales' : 'Auto-Clean 6 Decimals'}</button>
         </div>
 
         <div id="sc-result" class="result-box hidden"></div>
@@ -148,9 +148,9 @@ export function renderScreenerView(navigate) {
         </div>
 
         <div class="screener-disclosure mt-xs" style="margin-bottom:0">
-          <strong>${isFr ? 'Avertissement (Art. 10(2) & Orientations CE v3, 20 juil. 2026) :' : 'Disclosure (EUDR Art. 10(2) & EC Guidance v3, 20 July 2026):'}</strong>
+          <strong>${isFr ? 'Avertissement (art. 10, par. 2, et Orientations CE v3, 20 juil. 2026) :' : 'Disclosure (EUDR Art. 10(2) & EC Guidance v3, 20 July 2026):'}</strong>
           ${isFr
-            ? 'Données satellites publiques gratuites (EOX Sentinel-2, Esri Wayback, GFW) à titre indicatif uniquement — en forêt naturelle, une coupe sélective légale (AAC) peut créer une ouverture ponctuelle du couvert qui s’explique par le Plan d’aménagement sans constituer une conversion forestière. Une vérification terrain et juridique reste indispensable.'
+            ? 'Données satellites publiques gratuites (EOX Sentinel-2, Esri Wayback, GFW) à titre indicatif uniquement — en forêt naturelle, une coupe sélective légale (AAC) peut créer une ouverture ponctuelle du couvert qui s’explique par le plan d’aménagement sans constituer une conversion forestière. Une vérification terrain et juridique reste indispensable.'
             : 'Free public satellite data (EOX Sentinel-2, Esri Wayback, GFW) for illustration only—in natural forests, legal selective logging under an approved AAC creates localized canopy openings explained by the Management Plan rather than forest conversion. Qualified staff and legality verification remain mandatory.'}
         </div>
       </section>
@@ -216,7 +216,7 @@ export function renderScreenerView(navigate) {
       valBox.innerHTML = `
         <div><strong>${isFr ? 'Surface :' : 'Area:'}</strong> ${currentValidation.areaHa.toFixed(2)} ha (${feature.geometry.type})</div>
         <ul>${issuesHtml}${warnHtml}</ul>
-        ${currentValidation.valid && currentValidation.warnings.length === 0 ? `<div class="text-ok">✓ ${isFr ? 'GeoJSON conforme TRACES-NT' : 'TRACES-NT Geometry Valid'}</div>` : ''}
+        ${currentValidation.valid && currentValidation.warnings.length === 0 ? `<div class="text-ok">✓ ${isFr ? 'GeoJSON conforme à TRACES' : 'TRACES-NT Geometry Valid'}</div>` : ''}
       `;
 
       el.querySelector('#sc-run-btn').disabled = !currentValidation.valid;
@@ -288,7 +288,7 @@ export function renderScreenerView(navigate) {
     el.querySelector('#sc-mode-btn').addEventListener('click', (e) => {
       const next = mapCtrl.mode === 'swipe' ? 'side' : 'swipe';
       mapCtrl.setMode(next);
-      e.target.textContent = next === 'side' ? (isFr ? 'Mode Rideau' : 'Swipe Mode') : (isFr ? 'Côte à côte' : 'Side-by-Side');
+      e.target.textContent = next === 'side' ? (isFr ? 'Mode rideau' : 'Swipe Mode') : (isFr ? 'Côte à côte' : 'Side-by-Side');
     });
 
     el.querySelector('#sc-toggle-forest').addEventListener('change', (e) => {
@@ -310,7 +310,7 @@ export function renderScreenerView(navigate) {
       if (!currentFeature || !currentValidation?.valid) return;
       const runBtn = el.querySelector('#sc-run-btn');
       runBtn.disabled = true;
-      runBtn.textContent = isFr ? 'Analyse satellite en cours...' : 'Running satellite check...';
+      runBtn.textContent = isFr ? 'Analyse satellite en cours…' : 'Running satellite check...';
 
       try {
         const scenes = await findSentinel2Scenes(currentValidation.bbox).catch(() => null);
@@ -338,10 +338,10 @@ export function renderScreenerView(navigate) {
           <div class="likelihood-tag"><strong>${isFr ? 'Probabilité :' : 'Likelihood:'}</strong> ${result.likelihood}</div>
           <p>${result.summary}</p>
           <div class="metrics-mini">
-            <span><strong>${isFr ? 'Forêt 2020 :' : '2020 Forest:'}</strong> ${result.jrc.reachable ? `${result.jrc.forestPct.toFixed(1)}%` : 'N/A'}</span>
-            <span><strong>${isFr ? 'Perte fusionnée :' : 'Fused Loss:'}</strong> ${result.gfw.reachable ? `${result.gfw.lossPct.toFixed(1)}% (${result.gfw.lossHa.toFixed(2)} ha)` : 'N/A'}</span>
-            <span><strong>${isFr ? 'Détail :' : 'Breakdown:'}</strong> ${result.gfw.reachable ? `GFW ${result.gfw.gfwLossPct.toFixed(1)}% · 10m ${result.gfw.opticalLossPct.toFixed(1)}%` : 'N/A'}</span>
-            <span><strong>ΔNDVI:</strong> ${result.deltaNdvi !== null ? result.deltaNdvi.toFixed(2) : 'N/A'}</span>
+            <span><strong>${isFr ? 'Forêt 2020 :' : '2020 Forest:'}</strong> ${result.jrc.reachable ? `${result.jrc.forestPct.toFixed(1)}${isFr ? ' %' : '%'}` : 'N/A'}</span>
+            <span><strong>${isFr ? 'Perte fusionnée :' : 'Fused Loss:'}</strong> ${result.gfw.reachable ? `${result.gfw.lossPct.toFixed(1)}${isFr ? ' %' : '%'} (${result.gfw.lossHa.toFixed(2)} ha)` : 'N/A'}</span>
+            <span><strong>${isFr ? 'Détail :' : 'Breakdown:'}</strong> ${result.gfw.reachable ? `GFW ${result.gfw.gfwLossPct.toFixed(1)}${isFr ? ' %' : '%'} · 10 m ${result.gfw.opticalLossPct.toFixed(1)}${isFr ? ' %' : '%'}` : 'N/A'}</span>
+            <span><strong>${isFr ? 'ΔNDVI :' : 'ΔNDVI:'}</strong> ${result.deltaNdvi !== null ? result.deltaNdvi.toFixed(2) : 'N/A'}</span>
           </div>
         `;
         el.querySelector('#sc-export-row').classList.remove('hidden');
@@ -352,7 +352,7 @@ export function renderScreenerView(navigate) {
         resBox.innerHTML = `<div class="result-head">${isFr ? 'Erreur d’analyse' : 'Screening Error'}</div><p>${err.message}</p>`;
       } finally {
         runBtn.disabled = false;
-        runBtn.textContent = isFr ? 'Lancer l’analyse 2020 vs Actuel' : 'Run 2020 vs. Latest Check';
+        runBtn.textContent = isFr ? 'Lancer l’analyse 2020 / Actuel' : 'Run 2020 vs. Latest Check';
       }
     });
 

@@ -24,13 +24,13 @@ export function renderFaqView() {
     el.innerHTML = `
       <div class="ed-page-head">
         <div>
-          <span class="ed-eyebrow">${isFr ? 'Base juridique & Codes forestiers' : 'Legal Basis & Forestry Codes'}</span>
+          <span class="ed-eyebrow">${isFr ? 'Base juridique et codes forestiers' : 'Legal Basis & Forestry Codes'}</span>
           <div class="title-with-icon">
             ${renderUiIcon('book', 'header-svg')}
-            <h1>${isFr ? 'L’EUDR expliqué simplement (Références juridiques)' : 'EUDR Explained Simply (Lawyer’s Legal Reference)'}</h1>
+            <h1>${isFr ? 'Le RDUE (EUDR) expliqué simplement — Références juridiques' : 'EUDR Explained Simply (Lawyer’s Legal Reference)'}</h1>
           </div>
           <p>${isFr
-            ? `Synthèse claire du Règlement (UE) 2023/1115 (modifié par 2025/2650), des Orientations CE v3 (20 juil. 2026), de la FAQ de mai 2026, du Règl. d’exécution (UE) 2026/1565 (Système d’information EUDR) et des lois des 6 pays. · <strong>${LAST_UPDATED_STAMP.fr}</strong>`
+            ? `Synthèse claire du règlement (UE) 2023/1115 (modifié par le règlement (UE) 2025/2650), des Orientations CE v3 (20 juil. 2026), de la FAQ de mai 2026, du règlement d’exécution (UE) 2026/1565 (Système d’information RDUE) et des codes forestiers des 6 pays. · <strong>${LAST_UPDATED_STAMP.fr}</strong>`
             : `Plain-language summary of Regulation (EU) 2023/1115 (as amended by 2025/2650), EC Guidance v3 (20 July 2026), May 2026 FAQ, Implementing Reg. (EU) 2026/1565 (EUDR Information System), and all 6 national laws. · <strong>${LAST_UPDATED_STAMP.en}</strong>`}</p>
         </div>
       </div>
@@ -38,7 +38,7 @@ export function renderFaqView() {
       <div class="faq-split">
         <div class="faq-main-col">
           <div class="field-group mb-sm">
-            <input type="text" id="faq-search" value="${query}" placeholder="${isFr ? 'Filtrer les FAQ (ex. CITES, 4 ha, Art. 13, mélange)...' : 'Filter FAQs (e.g. CITES, 4 ha, Art. 13, mixing)...'}" />
+            <input type="text" id="faq-search" value="${query}" placeholder="${isFr ? 'Filtrer la FAQ (ex. CITES, 4 ha, art. 13, mélange)…' : 'Filter FAQs (e.g. CITES, 4 ha, Art. 13, mixing)...'}" />
           </div>
           <section class="faq-list">
             ${filteredFaq.map((item, idx) => `

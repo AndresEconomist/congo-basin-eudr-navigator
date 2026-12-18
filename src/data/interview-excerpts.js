@@ -6,13 +6,13 @@
 
 export const INSIGHT_TOPICS = [
   { id: 'all', en: 'All Topics', fr: 'Tous les thèmes' },
-  { id: 'documentation', en: 'Dossiers & Traceability', fr: 'Dossiers & traçabilité' },
-  { id: 'sawmill', en: 'Sawmills & Mixing', fr: 'Scieries & mélanges' },
-  { id: 'risk', en: 'Low-Risk Trap & CITES', fr: 'Piège risque faible & CITES' },
-  { id: 'audits', en: 'EU Audits & Penalties', fr: 'Audits UE & sanctions' },
-  { id: 'certification', en: 'Certification & FLEGT', fr: 'Certification & FLEGT' },
-  { id: 'market', en: 'Market Access & Value', fr: 'Accès marché & valeur' },
-  { id: 'governance', en: 'National Systems & Capacity', fr: 'Systèmes nationaux & capacités' },
+  { id: 'documentation', en: 'Dossiers & Traceability', fr: 'Dossiers et traçabilité' },
+  { id: 'sawmill', en: 'Sawmills & Mixing', fr: 'Scieries et mélanges' },
+  { id: 'risk', en: 'Low-Risk Trap & CITES', fr: 'Piège risque faible et CITES' },
+  { id: 'audits', en: 'EU Audits & Penalties', fr: 'Audits UE et sanctions' },
+  { id: 'certification', en: 'Certification & FLEGT', fr: 'Certification et FLEGT' },
+  { id: 'market', en: 'Market Access & Value', fr: 'Accès marché et valeur' },
+  { id: 'governance', en: 'National Systems & Capacity', fr: 'Systèmes nationaux et capacités' },
 ];
 
 export const INTERVIEW_EXCERPTS = [
@@ -55,7 +55,7 @@ export const INTERVIEW_EXCERPTS = [
       quote:
         '« Si je regarde les concessions forestières tropicales dans [un grand bassin forestier tropical], elles ont toutes les informations, tous les documents et un SIG avec leurs coordonnées. Tout est disponible immédiatement, mais elles ne savent souvent pas quoi fournir. Nous voyons des entreprises envoyer un fichier de 500 mégaoctets et 100 documents, et les équipes [chez l’importateur européen] sont débordées. »',
       takeaway:
-        'Transmettez une synthèse DDR structurée et indexée selon les Art. 9 et 2(40) plutôt qu’un envoi brut de 500 Mo.',
+        'Transmettez une synthèse DDR structurée et indexée selon les art. 9 et 2, point 40), plutôt qu’un envoi brut de 500 Mo.',
     },
   },
   {
@@ -74,7 +74,7 @@ export const INTERVIEW_EXCERPTS = [
     },
     fr: {
       quote:
-        '« Il y a certains pays d’où l’on ne peut pratiquement plus importer car il est trop complexe de satisfaire [au RBUE ou à l’EUDR]. Il n’y a aucun moyen pratique d’atténuer les risques. Nos importateurs ont donc cessé d’acheter dans certains pays fragiles parce qu’il n’y a pas de certification et qu’il n’est pas réaliste d’aller vérifier soi-même en forêt. »',
+        '« Il y a certains pays d’où l’on ne peut pratiquement plus importer car il est trop complexe de satisfaire [au RBUE ou au RDUE]. Il n’y a aucun moyen pratique d’atténuer les risques. Nos importateurs ont donc cessé d’acheter dans certains pays fragiles parce qu’il n’y a pas de certification et qu’il n’est pas réaliste d’aller vérifier soi-même en forêt. »',
       takeaway:
         'Sans géolocalisation vérifiable ni preuves nationales de légalité, les acheteurs européens risquent de se retirer des origines jugées trop risquées.',
     },
@@ -97,7 +97,7 @@ export const INTERVIEW_EXCERPTS = [
       quote:
         '« On disait déjà sous le RBUE qu’un produit certifié obtiendrait une prime de prix, mais c’est l’inverse : il faut payer plus cher pour l’obtenir et le marché ne paie pas la prime. Si un consommateur entre dans un magasin de bricolage dans [un État membre], il ne paiera pas plus cher pour du bois certifié sans forte sensibilisation. [...] Cela reste avant tout un mécanisme d’accès au marché. »',
       takeaway:
-        'Considérez la conformité EUDR comme la condition indispensable d’accès au marché UE, et non comme une garantie de prime de prix.',
+        'Considérez la conformité au RDUE comme la condition indispensable d’accès au marché européen, et non comme une garantie de prime de prix.',
     },
   },
   {
@@ -116,7 +116,7 @@ export const INTERVIEW_EXCERPTS = [
     },
     fr: {
       quote:
-        '« Avec les simplifications de l’EUDR, les seuls qui portent désormais toute la responsabilité et toutes les exigences à respecter sont les importateurs. J’ai dit aux décideurs : "Arrêtez, vous mettez toutes les obligations sur les plus petits acteurs", car nos membres importateurs sont presque tous des PME, pas des multinationales de la pâte à papier. »',
+        '« Avec les simplifications du RDUE, les seuls qui portent désormais toute la responsabilité et toutes les exigences à respecter sont les importateurs. J’ai dit aux décideurs : "Arrêtez, vous mettez toutes les obligations sur les plus petits acteurs", car nos membres importateurs sont presque tous des PME, pas des multinationales de la pâte à papier. »',
       takeaway:
         'Avec le règlement (UE) 2025/2650, la simplification en aval concentre l’intégralité de la diligence raisonnée et du dépôt DDR sur l’importateur UE — souvent une PME.',
     },
@@ -137,9 +137,9 @@ export const INTERVIEW_EXCERPTS = [
     },
     fr: {
       quote:
-        '« La certification est devenue l’un des outils les plus importants d’atténuation des risques, surtout dans les pays plus risqués. [...] En même temps, elle ne garantit pas automatiquement la conformité EUDR : elle évalue des systèmes de gestion et certains acteurs, alors que l’EUDR exige de relier les informations sur toute la chaîne. »',
+        '« La certification est devenue l’un des outils les plus importants d’atténuation des risques, surtout dans les pays plus risqués. [...] En même temps, elle ne garantit pas automatiquement la conformité au RDUE : elle évalue des systèmes de gestion et certains acteurs, alors que le RDUE exige de relier les informations sur toute la chaîne. »',
       takeaway:
-        'La certification volontaire (FSC/PEFC/OLB) aide à évaluer et atténuer les risques, mais ne remplace jamais la géolocalisation, la preuve de légalité ni la DDR (Orientations §10).',
+        'La certification volontaire (FSC/PEFC/OLB) aide à évaluer et atténuer les risques, mais ne remplace jamais la géolocalisation, la preuve de légalité ni la DDR (Orientations, § 10).',
     },
   },
   {
@@ -160,7 +160,7 @@ export const INTERVIEW_EXCERPTS = [
       quote:
         '« Ce qui revient toujours, c’est 4 % de mon chiffre d’affaires. Une entreprise européenne de taille moyenne a déclaré publiquement : "Je peux survivre une fois ; la deuxième fois, nous disparaissons." Les enjeux sont énormes. [...] Et le navire qui attend sans pouvoir décharger engendre déjà un coût considérable. »',
       takeaway:
-        'Les amendes maximales d’au moins 4 % du CA UE (Art. 25) et les frais de surestarie poussent les importateurs à refuser tout dossier incomplet avant l’embarquement.',
+        'Les amendes maximales d’au moins 4 % du chiffre d’affaires dans l’UE (art. 25) et les frais de surestaries poussent les importateurs à refuser tout dossier incomplet avant l’embarquement.',
     },
   },
   {
@@ -181,7 +181,7 @@ export const INTERVIEW_EXCERPTS = [
       quote:
         '« Tout le ministère, y compris le ministre des Forêts, est venu dans notre concession pour constater qu’il est impossible d’inscrire les coordonnées de chaque arbre sur chaque colis de bois : un colis contient 40 planches qui peuvent venir de 40 arbres différents. [...] Nous pouvons dire quels arbres ont été sciés entre 8 h et 12 h aujourd’hui, mais pas de quel arbre précis vient cette planche exacte. »',
       takeaway:
-        'Les scieries industrielles n’ont pas à relier chaque planche à un arbre unique : appliquez la ségrégation par lot/équipe et déclarez toutes les parcelles contributrices plausibles (100 % vérifiées).',
+        'Les scieries industrielles n’ont pas à relier chaque planche à un arbre unique : appliquez la séparation physique par lot ou par équipe et déclarez toutes les parcelles contributrices plausibles (100 % vérifiées).',
     },
   },
   {
@@ -223,7 +223,7 @@ export const INTERVIEW_EXCERPTS = [
       quote:
         '« Nous avons deux casquettes. Nos sociétés dans [les pays producteurs] sont hors UE : elles fournissent uniquement les données au client. Puis notre petite entité commerciale dans [un État membre] importe de nos propres sociétés et porte la casquette d’Opérateur UE, qui doit maîtriser TRACES, les interfaces et le classement des risques. »',
       takeaway:
-        'Les filiales hors UE préparent les données parcelles/légalité ; c’est l’entité établie dans l’UE qui porte le statut d’Opérateur EUDR et dépose la DDR dans TRACES-NT.',
+        'Les filiales hors UE préparent les données parcelles et légalité ; c’est l’entité établie dans l’UE qui porte le statut d’opérateur RDUE et dépose la DDR dans TRACES.',
     },
   },
   {
@@ -244,7 +244,7 @@ export const INTERVIEW_EXCERPTS = [
       quote:
         '« Le bois n’est plus aujourd’hui une matière première neutre comme il y a quelques décennies ; c’est un produit réglementé. Un colis de bois sans documentation n’a plus la même valeur pour un importateur qu’un colis appuyé par des preuves de récolte légale et de gestion environnementale. Ce sont deux produits complètement différents sur le marché. »',
       takeaway:
-        'La documentation fait désormais partie intégrante du produit : un dossier EUDR complet protège votre valeur commerciale et la fidélité des acheteurs.',
+        'La documentation fait désormais partie intégrante du produit : un dossier RDUE complet protège votre valeur commerciale et la fidélité des acheteurs.',
     },
   },
   {
@@ -253,7 +253,7 @@ export const INTERVIEW_EXCERPTS = [
     cohortEn: 'Tropical Producers & Exporters',
     cohortFr: 'Producteurs & exportateurs tropicaux',
     roleLabelEn: 'Senior Forestry Official, Producer-Country Forestry Ministry',
-    roleLabelFr: 'Haut fonctionnaire, Ministère des Forêts d’un pays producteur',
+    roleLabelFr: 'Haut fonctionnaire, ministère des Forêts d’un pays producteur',
     uses: ['walkthrough'],
     en: {
       quote:
@@ -263,7 +263,7 @@ export const INTERVIEW_EXCERPTS = [
     },
     fr: {
       quote:
-        '« Dans [notre région], nos opérateurs sont des concessionnaires, mais la terre appartient à l’État. N’avez-vous pas l’impression de régler l’EUDR de privé à privé sans impliquer les autorités nationales ? Et qu’en est-il de nos petits producteurs qui n’ont pas les mêmes systèmes de gestion que les grands exportateurs : ne risquent-ils pas d’être marginalisés ? »',
+        '« Dans [notre région], nos opérateurs sont des concessionnaires, mais la terre appartient à l’État. N’avez-vous pas l’impression de régler le RDUE de privé à privé sans impliquer les autorités nationales ? Et qu’en est-il de nos petits producteurs qui n’ont pas les mêmes systèmes de gestion que les grands exportateurs : ne risquent-ils pas d’être marginalisés ? »',
       takeaway:
         'Impliquez les ministères des Forêts sur le partage des données géographiques et accompagnez la cartographie des petits producteurs et forêts communautaires.',
     },
@@ -328,7 +328,7 @@ export const INTERVIEW_EXCERPTS = [
       quote:
         '« Nous entendons cette inquiétude des entreprises qui voudraient une liste fixe. Tout le monde veut une checklist. Le problème, c’est que les situations sont si spécifiques que nous ne pouvons pas établir une checklist universelle : il appartient à l’opérateur de démontrer comment sa diligence raisonnée répond aux risques propres à sa chaîne. »',
       takeaway:
-        'L’EUDR est une obligation fondée sur le risque, pas un formulaire figé : utilisez les listes nationales comme repères pratiques et justifiez comment votre dossier atteint un risque négligeable.',
+        'Le RDUE est une obligation fondée sur le risque, pas un formulaire figé : utilisez les listes nationales comme repères pratiques et justifiez comment votre dossier atteint un risque négligeable.',
     },
   },
   {
@@ -349,7 +349,7 @@ export const INTERVIEW_EXCERPTS = [
       quote:
         '« Il existe une idée fausse chez certains importateurs selon laquelle un pays classé "risque faible" pour la déforestation le serait aussi pour la légalité. [...] Le classement évalue le risque de déforestation, mais vous devez toujours respecter l’article 9 même pour un pays à risque faible, et vérifier l’absence de contournement ou de mélange avec des bois inconnus ou à risque. »',
       takeaway:
-        'Attention au « piège du risque faible » : même pour le Gabon, le Congo ou la RCA, l’Art. 9 (géolocalisation), les preuves de légalité nationale et l’absence de mélange restent 100 % obligatoires.',
+        'Attention au « piège du risque faible » : même pour le Gabon, la République du Congo ou la RCA, l’art. 9 (géolocalisation), les preuves de légalité nationale et l’absence de mélange restent 100 % obligatoires.',
     },
   },
   {
@@ -370,7 +370,7 @@ export const INTERVIEW_EXCERPTS = [
       quote:
         '« N’oubliez pas qu’il s’agit de contrôles a posteriori — après la mise sur le marché ou l’importation. Cela signifie qu’il faut absolument éviter les blocages douaniers inutiles et contrôler les entreprises après la mise en libre pratique. »',
       takeaway:
-        'La douane vérifie la présence d’un numéro de référence DDR valide, tandis que les audits de fond sur la légalité et les parcelles ont lieu a posteriori sur 5 ans (Art. 26(10) : le dédouanement ne vaut pas preuve de conformité).',
+        'La douane vérifie la présence d’un numéro de référence DDR valide, tandis que les audits de fond sur la légalité et les parcelles ont lieu a posteriori sur 5 ans (art. 26, par. 10 : la mise en libre pratique ne vaut pas preuve de conformité).',
     },
   },
   {
@@ -389,9 +389,9 @@ export const INTERVIEW_EXCERPTS = [
     },
     fr: {
       quote:
-        '« C’est une grande frustration en Europe : on travaille sur un APV [Accord de Partenariat Volontaire] pendant des années, puis la Commission introduit de nouvelles règles. [...] Avec une autorisation FLEGT, la légalité est couverte, mais il faut quand même collecter la géolocalisation et tout saisir dans le système. »',
+        '« C’est une grande frustration en Europe : on travaille sur un APV [Accord de partenariat volontaire] pendant des années, puis la Commission introduit de nouvelles règles. [...] Avec une autorisation FLEGT, la légalité est couverte, mais il faut quand même collecter la géolocalisation et tout saisir dans le système. »',
       takeaway:
-        'Selon l’Art. 10(3) EUDR, une autorisation FLEGT valide couvre UNIQUEMENT la légalité (Art. 3(b)) : la géolocalisation, le critère zéro déforestation et la DDR restent obligatoires.',
+        'Selon l’art. 10, par. 3, du RDUE, une autorisation FLEGT valide couvre UNIQUEMENT la légalité (art. 3, point b)) : la géolocalisation, le critère zéro déforestation et la DDR restent obligatoires.',
     },
   },
   {
@@ -431,9 +431,9 @@ export const INTERVIEW_EXCERPTS = [
     },
     fr: {
       quote:
-        '« La certification volontaire va au-delà de la légalité — plus de 70 critères environnementaux, sociaux, de biodiversité et de CLIP (FPIC), avec des audits annuels sur le terrain. Sous l’EUDR, l’UE ne peut pas inspecter sur place dans les pays producteurs et s’appuie sur les DDR et les données à distance. »',
+        '« La certification volontaire va au-delà de la légalité — plus de 70 critères environnementaux, sociaux, de biodiversité et de CLIP (FPIC), avec des audits annuels sur le terrain. Sous le RDUE, l’UE ne peut pas inspecter sur place dans les pays producteurs et s’appuie sur les DDR et les données à distance. »',
       takeaway:
-        'Les audits indépendants sur le terrain aident à vérifier les critères sociaux, du travail et du CLIP invisibles par satellite — un appui précieux pour l’atténuation des risques (Art. 10/11).',
+        'Les audits indépendants sur le terrain aident à vérifier les critères sociaux, du travail et du CLIP invisibles par satellite — un appui précieux pour l’atténuation des risques (art. 10 et 11).',
     },
   },
 ];

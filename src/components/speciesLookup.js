@@ -24,7 +24,7 @@ export function mountSpeciesLookup(containerEl, { initialValue = '', initialResu
             value="${initialValue}"
             autocomplete="off"
             placeholder="${isFr
-              ? 'Tapez une essence (ex. Doussié, Afzelia, Sapelli, Pericopsis...)'
+              ? 'Saisissez une essence (ex. Doussié, Afzelia, Sapelli, Pericopsis…)'
               : 'Type any species (e.g. Doussié, Afzelia, Sapelli, Pericopsis...)'}"
           />
           <ul class="species-ac-list hidden" role="listbox"></ul>
@@ -37,7 +37,7 @@ export function mountSpeciesLookup(containerEl, { initialValue = '', initialResu
       <div class="species-api-result hidden"></div>
 
       <details class="species-token-drawer mt-xs">
-        <summary>${isFr ? 'Clé API Species+ / CITES (optionnel)' : 'Optional Species+ / CITES API Token'}</summary>
+        <summary>${isFr ? 'Clé API Species+ / CITES (facultatif)' : 'Optional Species+ / CITES API Token'}</summary>
         <div class="species-token-row mt-xs">
           <input
             type="password"
@@ -50,7 +50,7 @@ export function mountSpeciesLookup(containerEl, { initialValue = '', initialResu
           </button>
         </div>
         <small class="muted">${isFr
-          ? 'Sans clé, l’outil utilise l’API publique GBIF + les Annexes CITES 2026 intégrées.'
+          ? 'Sans clé, l’outil interroge l’API publique GBIF et les Annexes CITES 2026 intégrées.'
           : 'Without a token, the app uses the free live GBIF Taxonomy API + built-in CITES 2026 Appendices.'}</small>
       </details>
     </div>
@@ -102,7 +102,7 @@ export function mountSpeciesLookup(containerEl, { initialValue = '', initialResu
         </div>
         <span class="badge ${it.citesAppendix === 'II' || it.citesAppendix === 'I' ? 'badge-std' : 'badge-low'}">
           ${it.citesAppendix === 'None'
-            ? isFr ? 'Non CITES' : 'Not CITES'
+            ? isFr ? 'Non inscrite CITES' : 'Not CITES'
             : it.citesAppendix === 'Check'
             ? 'GBIF'
             : `CITES ${it.citesAppendix}`}
@@ -128,7 +128,7 @@ export function mountSpeciesLookup(containerEl, { initialValue = '', initialResu
     const query = (valOverride !== undefined ? valOverride : input.value).trim();
     if (!query) return;
     checkBtn.disabled = true;
-    checkBtn.textContent = isFr ? 'Recherche...' : 'Checking...';
+    checkBtn.textContent = isFr ? 'Vérification…' : 'Checking...';
     try {
       const res = await checkCitesStatus(query);
       if (!res) return;

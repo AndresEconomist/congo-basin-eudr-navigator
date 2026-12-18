@@ -172,7 +172,7 @@ export const DEMO_PRESETS = {
   },
   cg_pointenoire_plantation: {
     enLabel: 'Rep. of Congo — Pointe-Noire Timber Plantation (Rotational Harvest)',
-    frLabel: 'Rép. du Congo — Plantation forestière Pointe-Noire (Récolte rotationnelle)',
+    frLabel: 'Rép. du Congo — Plantation forestière de Pointe-Noire (exploitation par rotation)',
     country: 'CG',
     commodity: 'wood',
     feature: {
@@ -199,7 +199,7 @@ export const DEMO_PRESETS = {
   },
   rondonia_loss: {
     enLabel: 'Deforestation Alert — Forest to Agriculture (Rondônia, Brazil)',
-    frLabel: 'Alerte Déforestation — Forêt vers Agriculture (Rondônia, Brésil)',
+    frLabel: 'Alerte déforestation — Conversion forêt vers agriculture (Rondônia, Brésil)',
     country: 'BR',
     commodity: 'cattle',
     feature: {
@@ -225,7 +225,7 @@ export const DEMO_PRESETS = {
   },
   para_pasture: {
     enLabel: 'Pre-2020 Agriculture — Consolidated Pasture (Pará, Brazil)',
-    frLabel: 'Agriculture pré-2020 — Pâturage consolidé (Pará, Brésil)',
+    frLabel: 'Agriculture antérieure à 2020 — Pâturage consolidé (Pará, Brésil)',
     country: 'BR',
     commodity: 'soya',
     feature: {
@@ -251,7 +251,7 @@ export const DEMO_PRESETS = {
   },
   my_sarawak_palm: {
     enLabel: 'Malaysia — Sarawak Oil Palm Example (Oil Palm)',
-    frLabel: 'Malaisie — Exemple Palmier à huile Sarawak (Palmier)',
+    frLabel: 'Malaisie — Palmeraie à huile, Sarawak (Palmier à huile)',
     country: 'MY',
     commodity: 'palm_oil',
     feature: {

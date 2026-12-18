@@ -16,7 +16,7 @@ export function renderRoleView(navigate) {
   el.innerHTML = `
     <div class="ed-page-head">
       <div>
-        <span class="ed-eyebrow">${isFr ? 'Responsabilités & Passation' : 'Role Responsibilities & Handover'}</span>
+        <span class="ed-eyebrow">${isFr ? 'Responsabilités et passation' : 'Role Responsibilities & Handover'}</span>
         <div class="title-with-icon">
           ${renderRoleIcon(roleObj.id, 'header-role-svg')}
           <h1>${roleData.headline}</h1>
@@ -76,28 +76,28 @@ export function renderRoleView(navigate) {
       <div class="ed-risk-brief-left">
         <span class="ed-eyebrow">${COUNTRY_FLAGS[country.code] || ''} ${country[appState.lang].name}</span>
         <h2>${isStd
-          ? (isFr ? 'Pays à Risque Standard : Plan de gestion des risques requis' : 'Standard-Risk Country: Risk Mitigation Plan Required')
-          : (isFr ? 'Pays à Risque Faible : Diligence simplifiée (Art. 13)' : 'Low-Risk Country: Simplified Due Diligence (Art. 13)')}</h2>
+          ? (isFr ? 'Pays à risque standard : évaluation et gestion des risques requises' : 'Standard-Risk Country: Risk Mitigation Plan Required')
+          : (isFr ? 'Pays à risque faible : diligence simplifiée (art. 13)' : 'Low-Risk Country: Simplified Due Diligence (Art. 13)')}</h2>
         <p class="muted">${country[appState.lang].exportRule}</p>
       </div>
 
       <div class="ed-risk-brief-right">
         <ul class="clean-list">
           ${isStd ? (isFr ? `
-            <li><strong>Contrôles UE (Art. 16(8)) :</strong> au moins <strong>3 % des opérateurs</strong> UE contrôlés chaque année (les quotas en volume ne s’appliquent qu’au Risque Élevé : ≥ 9 % opérateurs & ≥ 9 % volume).</li>
-            <li><strong>Évaluation (Art. 10) vs Atténuation (Art. 11) :</strong> l’évaluation des risques Art. 10 est toujours obligatoire en Risque Standard ; les mesures d’atténuation Art. 11 s’appliquent si un risque non négligeable demeure (pré-contrôle satellite hors conversion, preuve CLIP/FPIC, quitus fiscaux/${country.socialSecurity || 'CNPS/CNSS/INSESO'} et réconciliation usine).</li>
+            <li><strong>Contrôles UE (art. 16, par. 8) :</strong> au moins <strong>3 % des opérateurs</strong> UE contrôlés chaque année (les quotas en volume ne s’appliquent qu’au risque élevé : ≥ 9 % des opérateurs et ≥ 9 % des quantités).</li>
+            <li><strong>Évaluation (art. 10) et atténuation (art. 11) :</strong> l’évaluation des risques au titre de l’art. 10 est toujours obligatoire en risque standard ; les mesures d’atténuation de l’art. 11 s’appliquent si un risque non négligeable demeure (vérification satellite préalable hors conversion, preuve CLIP/FPIC, quitus fiscaux / ${country.socialSecurity || 'CNPS/CNSS/INSESO'} et bilan matière en usine).</li>
             <li><strong>Certification ≠ voie verte :</strong> FSC, PEFC ou OLB facilitent l’évaluation des risques mais ne dispensent jamais de la géolocalisation, de la légalité ni de la DDR.</li>
-            <li><strong>Conseil :</strong> en tant que ${roleObj.fr}, préparez ces pièces avant l’embarquement.</li>
+            <li><strong>Conseil :</strong> en tant que ${roleObj.fr}, préparez ces pièces avant l’empotage.</li>
           ` : `
             <li><strong>EU Audit Quota (Art. 16(8)):</strong> at least <strong>3% of EU operators</strong> inspected annually (volume quotas apply only to High-Risk origins: ≥ 9% operators & ≥ 9% quantity).</li>
             <li><strong>Art. 10 Assessment vs. Art. 11 Mitigation:</strong> Art. 10 risk assessment always applies to Standard-Risk origins; Art. 11 mitigation measures follow whenever non-negligible risk is identified (conversion-free satellite check, independent FPIC proof, current tax/${country.socialSecurity || 'CNPS/CNSS/INSESO'} receipts, and mill volume reconciliation).</li>
             <li><strong>Certification ≠ “Green Lane”:</strong> FSC, PEFC, or OLB help assess/mitigate risk, but never replace plot geolocation, national legality proof, or DDS filing.</li>
             <li><strong>Action:</strong> as ${roleObj.en}, preparing this up front prevents port holds.</li>
           `) : (isFr ? `
-            <li><strong>Contrôles UE (Art. 16(10)) :</strong> au moins <strong>1 % des opérateurs</strong> UE contrôlés par an (Art. 13 simplifié).</li>
-            <li><strong>Risque faible ≠ exonération (Orientations CE v3, 20 juil. 2026) :</strong> le classement seul ne suffit jamais — 100 % des coordonnées GPS et les 8 piliers de légalité (Art. 2(40), incl. ${country.socialSecurity || 'CNSS'}) restent obligatoires, notamment dans les contextes fragiles (ex. RCA).</li>
-            <li><strong>Certification ≠ voie verte :</strong> les labels volontaires (FSC/PEFC/OLB) ne remplacent pas la DDR ni la preuve de légalité.</li>
-            <li><strong>Révision (SWD(2025) 129) :</strong> le classement de mai 2025 n’intégrait pas encore la dégradation forestière et fait l’objet d’une révision (FAO FRA 2025) ; toute alerte rouge réactive les Art. 10 & 11.</li>
+            <li><strong>Contrôles UE (art. 16, par. 10) :</strong> au moins <strong>1 % des opérateurs</strong> UE contrôlés par an (art. 13 simplifié).</li>
+            <li><strong>Risque faible ≠ exonération (Orientations CE v3, 20 juil. 2026) :</strong> le classement seul ne suffit jamais — 100 % des coordonnées GPS et les 8 piliers de légalité (art. 2, point 40), incl. ${country.socialSecurity || 'CNSS'}) restent obligatoires, notamment dans les contextes fragiles (ex. RCA).</li>
+            <li><strong>Certification ≠ voie verte :</strong> les labels volontaires (FSC/PEFC/OLB) ne remplacent ni la DDR ni la preuve de légalité.</li>
+            <li><strong>Révision (SWD(2025) 129) :</strong> le classement de mai 2025 n’intégrait pas encore la dégradation forestière et fait l’objet d’une révision (FAO FRA 2025) ; toute alerte réactive intégralement les art. 10 et 11.</li>
           ` : `
             <li><strong>EU Audit Quota (Art. 16(10)):</strong> at least <strong>1% of EU operators</strong> inspected annually (Art. 13 simplified).</li>
             <li><strong>Benchmarking Is Not Enough (EC Guidance v3, 20 July 2026):</strong> low-risk status alone never suffices—100% plot GPS coordinates and all 8 national legality pillars (Art. 2(40), incl. ${country.socialSecurity || 'CNSS'}) remain mandatory, especially in fragile governance contexts (e.g., CAR).</li>
@@ -107,7 +107,7 @@ export function renderRoleView(navigate) {
         </ul>
         <div class="btn-row mt-md">
           <button class="btn-ed-primary" data-goto="walkthrough">${isFr ? 'Voir les exigences du dossier DDR →' : 'Explore DDS Dossier Requirements →'}</button>
-          <button class="btn-ed-ghost" data-goto="process">${isFr ? 'Voir le parcours EUDR →' : 'See How EUDR Works →'}</button>
+          <button class="btn-ed-ghost" data-goto="process">${isFr ? 'Voir le parcours RDUE →' : 'See How EUDR Works →'}</button>
         </div>
       </div>
     </section>

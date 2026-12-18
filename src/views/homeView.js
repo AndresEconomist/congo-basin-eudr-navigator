@@ -10,24 +10,24 @@ function getLiveInsight(country, roleId, commodityKey, isFr) {
 
   if (hasLogBan) {
     return isFr
-      ? `${country.fr.name} interdit l’exportation de grumes brutes (bois transformés uniquement). ${isStandard ? 'Risque Standard : votre acheteur UE exigera une atténuation documentée (Art. 10/11).' : 'Risque Faible (Art. 13) : géolocalisation et légalité nationale restent 100 % obligatoires.'}`
+      ? `${country.fr.name} interdit l’exportation de grumes brutes (bois transformés uniquement). ${isStandard ? 'Risque standard : votre acheteur UE exigera une évaluation et, si besoin, une atténuation documentée des risques (art. 10 et 11).' : 'Risque faible (art. 13) : la géolocalisation et les preuves de légalité nationale restent 100 % obligatoires.'}`
       : `${country.en.name} prohibits raw log exports (processed timber only). ${isStandard ? 'Standard Risk: your EU buyer will require documented Art. 10/11 risk mitigation.' : 'Low Risk (Art. 13): 100% GPS coordinates and national legality proof remain mandatory.'}`;
   }
 
   if (isStandard) {
     return isFr
-      ? `${country.fr.name} est classé Risque Standard (≥ 3 % des opérateurs UE contrôlés/an, Art. 16) : l’importateur UE doit réaliser une évaluation des risques (Art. 10) et, si un risque non négligeable est identifié, appliquer une atténuation documentée (Art. 11).`
+      ? `${country.fr.name} est classé en risque standard (≥ 3 % des opérateurs UE contrôlés par an, art. 16) : l’importateur UE doit toujours réaliser une évaluation des risques (art. 10) et, si un risque non négligeable est identifié, appliquer une atténuation documentée (art. 11).`
       : `${country.en.name} is Standard Risk (≥ 3% of EU operators inspected/yr, Art. 16): the EU importer must always conduct an Art. 10 risk assessment and, where non-negligible risk is found, apply documented Art. 11 mitigation.`;
   }
 
   if (roleId === 'importer') {
     return isFr
-      ? `${country.fr.name} est classé Risque Faible (Art. 13) : l’atténuation Art. 10/11 est simplifiée en l’absence d’alerte, mais vous restez responsable de la géolocalisation et de la légalité dans TRACES-NT.`
+      ? `${country.fr.name} est classé en risque faible (art. 13) : l’évaluation et l’atténuation (art. 10 et 11) sont simplifiées en l’absence d’alerte, mais vous restez responsable de la géolocalisation et de la légalité dans TRACES.`
       : `${country.en.name} is Low Risk (Art. 13): Art. 10/11 mitigation is simplified when no red flags exist, but you remain legally liable for geolocation and legality in TRACES-NT.`;
   }
 
   return isFr
-    ? `${country.fr.name} est classé Risque Faible (Art. 13) : attention au « piège du risque faible » — 100 % des parcelles GPS et des 8 piliers de légalité nationale restent exigés par l’UE.`
+    ? `${country.fr.name} est classé en risque faible (art. 13) : attention au « piège du risque faible » — 100 % des coordonnées GPS et des 8 piliers de légalité nationale restent exigés par l’UE.`
     : `${country.en.name} is Low Risk (Art. 13): watch the "Low-Risk Trap"—100% of plot GPS coordinates and national legality documents are still mandatory for EU entry.`;
 }
 
@@ -46,10 +46,10 @@ export function renderHomeView(navigate) {
       <div class="ed-hero-copy">
         <span class="ed-eyebrow">${isFr ? 'Bois du Bassin du Congo • Règlement (UE) 2023/1115' : 'Congo Basin Wood • EU Deforestation Regulation'}</span>
         <h1>${isFr
-          ? 'Comprendre et préparer l’EUDR — sans le labyrinthe juridique'
+          ? 'Comprendre et préparer le RDUE (EUDR) — sans le labyrinthe juridique'
           : 'Understand & Prepare for EUDR—Without the Legal Maze'}</h1>
         <p class="ed-hero-lead">${isFr
-          ? 'Un guide pratique pour les dirigeants et équipes conformité de la filière bois : découvrez ce que l’UE exige, ce que votre rôle doit fournir et comment éviter les blocages douaniers.'
+          ? 'Un guide pratique pour les dirigeants et les équipes conformité de la filière bois : découvrez ce que l’UE exige, ce que votre maillon doit transmettre et comment éviter les blocages douaniers.'
           : 'A practical guide for general managers and compliance teams across the wood value chain—see what EU customs expects, what your role must hand over, and how to prepare clean packs.'}</p>
         <div class="ed-hero-actions">
           <button class="btn-ed-primary" id="btn-scroll-personalizer">
@@ -64,7 +64,7 @@ export function renderHomeView(navigate) {
       </div>
 
       <aside class="ed-rules-card ed-video-card">
-        <div class="ed-rules-eyebrow">${isFr ? 'L’EUDR en 2 minutes (vidéo explicative)' : 'EUDR Explained in 2 Minutes'}</div>
+        <div class="ed-rules-eyebrow">${isFr ? 'Le RDUE (EUDR) en 2 minutes (vidéo explicative)' : 'EUDR Explained in 2 Minutes'}</div>
         <div class="ed-video-wrap">
           <video
             class="ed-video-player"
@@ -93,7 +93,7 @@ export function renderHomeView(navigate) {
               <span class="ed-rule-num-sm">02</span>
               <div>
                 <strong>${isFr ? '100 % légal' : '100% Legal'}</strong>
-                <span>${isFr ? 'Lois & permis du pays' : 'National laws & permits'}</span>
+                <span>${isFr ? 'Lois et permis du pays' : 'National laws & permits'}</span>
               </div>
             </div>
             <div class="ed-rule-chip">
@@ -105,9 +105,9 @@ export function renderHomeView(navigate) {
             </div>
           </div>
           <div class="ed-deadline-bar">
-            <strong>${isFr ? 'Calendrier UE (Art. 38) :' : 'EU Enforcement (Art. 38):'}</strong>
+            <strong>${isFr ? 'Calendrier UE (art. 38) :' : 'EU Enforcement (Art. 38):'}</strong>
             ${isFr
-              ? '30 déc. 2026 (tous les bois couverts par l’ex-RBUE & grandes/moyennes entreprises) • 30 juin 2027 (micro/petites entreprises — produits hors ex-RBUE uniquement)'
+              ? '30 déc. 2026 (tous les bois couverts par l’ex-RBUE et grandes/moyennes entreprises) • 30 juin 2027 (micro et petites entreprises — produits hors ex-RBUE uniquement)'
               : '30 Dec 2026 (all EUTR-covered timber & Large/Medium operators) • 30 June 2027 (Micro/Small operators — non-EUTR products only)'}
           </div>
         </div>
@@ -187,14 +187,14 @@ export function renderHomeView(navigate) {
           <div class="ed-insight-box">${liveInsight}</div>
 
           <button class="btn-ed-start" data-nav="role">
-            <span>${isFr ? 'Commencer : Mes responsabilités & passation' : 'Start Here: My Role & Handover'}</span>
+            <span>${isFr ? 'Commencer : mes responsabilités et ma passation' : 'Start Here: My Role & Handover'}</span>
             ${renderUiIcon('arrowRight', 'ed-arrow-svg')}
           </button>
 
           <div class="ed-secondary-links">
             <button class="ed-quiet-link" data-nav="process">
               ${renderUiIcon('compass', 'ed-quiet-svg')}
-              <span>${isFr ? 'Comment fonctionne l’EUDR (Douane → Parcelle)' : 'How EUDR Works (Border → Plot)'}</span>
+              <span>${isFr ? 'Comment fonctionne le RDUE (Douane → Parcelle)' : 'How EUDR Works (Border → Plot)'}</span>
               ${renderUiIcon('arrowRight', 'ed-arrow-sm')}
             </button>
             <button class="ed-quiet-link" data-nav="triage">
@@ -236,9 +236,9 @@ export function renderHomeView(navigate) {
             <span class="ed-pillar-num">02</span>
             ${renderUiIcon('satellite', 'ed-pillar-icon')}
           </div>
-          <h3>${isFr ? 'Vérifier avant d’embarquer' : 'Verify Before Loading'}</h3>
+          <h3>${isFr ? 'Vérifier avant l’empotage' : 'Verify Before Loading'}</h3>
           <p>${isFr
-            ? 'Testez vos essences (CITES) en 60 secondes et comparez vos parcelles sur imagerie satellite fin-2020 vs actuelle.'
+            ? 'Vérifiez vos essences (CITES) en 60 secondes et comparez vos parcelles sur imagerie satellite (fin 2020 / situation actuelle).'
             : 'Screen timber species against CITES in 60 seconds and check GeoJSON boundaries on free 2020 vs. Latest satellite imagery.'}</p>
         </article>
 
@@ -249,7 +249,7 @@ export function renderHomeView(navigate) {
           </div>
           <h3>${isFr ? 'Transmettre des dossiers propres' : 'Send Clean Packs, Not 500 MB Dumps'}</h3>
           <p>${isFr
-            ? 'Remplacez les envois de 100 documents en vrac par une liste concrète adaptée à votre pays et aux lois officielles.'
+            ? 'Remplacez les envois de 100 documents en vrac par un dossier structuré adapté à votre pays et aux lois forestières officielles.'
             : 'Replace overwhelming 100-document dumps with country-specific checklists and downloadable official forestry laws.'}</p>
         </article>
       </div>
@@ -260,7 +260,7 @@ export function renderHomeView(navigate) {
       <div class="ed-trust-quote">
         <blockquote class="ed-pull-quote">
           ${isFr
-            ? '« Une parcelle de bois sans documentation n’a plus la même valeur pour un importateur qu’une parcelle accompagnée d’un dossier complet. Ce sont deux produits complètement différents sur le marché. »'
+            ? '« Un colis de bois sans documentation n’a plus la même valeur pour un importateur qu’un colis appuyé par un dossier complet de récolte légale. Ce sont deux produits complètement différents sur le marché. »'
             : '“A parcel of wood without documentation no longer has the same value for an importer as a parcel backed by legal harvest proof. A parcel without documents and a parcel with a full dossier are two completely different products on the market.”'}
         </blockquote>
         <div class="ed-trust-meta">
@@ -271,14 +271,14 @@ export function renderHomeView(navigate) {
 
       <div class="ed-trust-laws">
         <div class="ed-eyebrow">${isFr ? 'Référence juridique officielle' : 'Official Legal Reference'}</div>
-        <h3>${isFr ? `Lois & traçabilité — ${activeCountry.fr.name}` : `National Laws — ${activeCountry.en.name}`}</h3>
+        <h3>${isFr ? `Lois et traçabilité — ${activeCountry.fr.name}` : `National Laws — ${activeCountry.en.name}`}</h3>
         <p class="muted">${activeCountry[appState.lang].lawTitle}</p>
         <div class="link-row mt-xs">
           ${activeCountry.links.slice(0, 2).map((l) => `
             <a class="doc-link ${l.local ? 'local-pdf' : ''}" href="${l.url}" target="_blank" rel="noopener noreferrer">${isFr ? l.labelFr : l.labelEn} ↗</a>
           `).join('')}
         </div>
-        <button class="btn-ed-link mt-sm" data-nav="faq">${isFr ? 'Ouvrir les FAQ juridiques & les 6 codes forestiers →' : 'Open Legal FAQ & 6-Country Law Library →'}</button>
+        <button class="btn-ed-link mt-sm" data-nav="faq">${isFr ? 'Ouvrir les FAQ juridiques et les 6 codes forestiers →' : 'Open Legal FAQ & 6-Country Law Library →'}</button>
       </div>
     </section>
   `;

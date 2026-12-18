@@ -26,23 +26,23 @@ export const ROLE_RESPONSIBILITIES = {
       ],
     },
     fr: {
-      headline: 'Opérateur / Importateur UE — Responsabilité légale & dépôt TRACES-NT',
+      headline: 'Opérateur / Importateur UE — Responsabilité juridique et dépôt sur TRACES',
       summary:
-        'Vous mettez le bois sur le marché de l’UE pour la première fois. La douane vérifie votre numéro de référence DDR en case 44 du DAU, et vous portez la responsabilité légale (amendes maximales d’au moins 4 % du CA annuel UE, plus confiscation et interdictions selon l’Art. 25).',
+        'Vous mettez le bois sur le marché de l’UE pour la première fois. La douane vérifie votre numéro de référence DDR en case 44 du DAU, et vous assumez la pleine responsabilité juridique (amendes maximales d’au moins 4 % du chiffre d’affaires annuel dans l’UE, plus confiscation et interdictions au titre de l’art. 25).',
       collectUpstream: [
-        'GeoJSON WGS84 propre (≥ 6 décimales, polygones pour parcelles > 4 ha) pour chaque parcelle du lot',
-        'Noms scientifiques botaniques complets (Art. 9(1)(a)), codes SH/NC, date/période de récolte (Art. 9(1)(d)), plus permis CITES Export + Import UE si listé',
-        'Dossier de légalité national structuré et ciblé (pas un envoi brut de 500 Mo / 100 documents)',
-        'Preuves de zéro déforestation ET zéro dégradation forestière après le 31 déc. 2020 (Art. 2(13)(b))',
+        'GeoJSON WGS84 propre (≥ 6 décimales, polygones pour les parcelles > 4 ha) pour chaque parcelle du lot',
+        'Noms scientifiques botaniques complets (art. 9, par. 1, point a)), codes SH/NC, date ou période de récolte (art. 9, par. 1, point d)), plus permis CITES d’exportation et d’importation UE si l’essence est inscrite',
+        'Dossier national de légalité structuré et ciblé (et non un envoi brut de 500 Mo / 100 documents)',
+        'Preuves d’absence de déforestation ET de dégradation forestière après le 31 déc. 2020 (art. 2, point 13) b))',
       ],
       doInHouse: [
-        'Vérifier la géométrie GeoJSON et croiser les parcelles avec les alertes déforestation/dégradation',
-        'Réaliser l’évaluation et l’atténuation des risques (Art. 10/11) pour le Risque Standard (les opérateurs non-PME doivent aussi désigner un responsable conformité, un audit indépendant Art. 11(2) et publier un rapport annuel Art. 12(3))',
-        'Soumettre la DDR dans TRACES-NT AVANT le dédouanement et archiver 5 ans (NB : le dédouanement ne vaut pas preuve de conformité EUDR, Art. 26(10))',
+        'Vérifier la géométrie GeoJSON et croiser les parcelles avec les alertes de déforestation et de dégradation',
+        'Réaliser l’évaluation et l’atténuation des risques (art. 10 et 11) pour les origines à risque standard (les opérateurs non-PME doivent aussi désigner un responsable de la conformité au niveau de la direction, une fonction d’audit indépendante au titre de l’art. 11, par. 2, et publier un rapport annuel au titre de l’art. 12, par. 3)',
+        'Soumettre la DDR dans le Système d’information RDUE (TRACES) AVANT le dédouanement et archiver les pièces 5 ans (remarque : la mise en libre pratique ne vaut pas preuve de conformité au RDUE, art. 26, par. 10)',
       ],
       handoverDownstream: [
-        'Fournir le numéro de référence DDR TRACES-NT au transitaire (case 44 du DAU) et au premier acheteur UE en aval (qui l’archive 5 ans)',
-        'Règl. (UE) 2025/2650 (Art. 4(7) & Art. 5) : les opérateurs/négociants en aval ne déposent pas de DDR et ne transmettent plus la référence DDR plus loin dans la chaîne (les acteurs suivants conservent les identités B2B ; les non-PME en aval s’enregistrent dans TRACES-NT). Les réexportations en aval utilisent un code TARIC dédié (Art. 26(4)).',
+        'Fournir le numéro de référence DDR au commissionnaire en douane (case 44 du DAU) et au premier acheteur UE en aval (qui l’archive 5 ans)',
+        'Règl. (UE) 2025/2650 (art. 4, par. 7, et art. 5) : les opérateurs en aval et les commerçants ne déposent pas de DDR et ne transmettent plus la référence DDR plus loin dans la chaîne (les acteurs suivants conservent les identités B2B ; les acteurs en aval non-PME s’enregistrent sur TRACES). Les réexportations en aval utilisent un code TARIC dédié (art. 26, par. 4).',
       ],
     },
   },
@@ -67,22 +67,22 @@ export const ROLE_RESPONSIBILITIES = {
       ],
     },
     fr: {
-      headline: 'Exportateur Bassin du Congo — Assembleur des preuves & garant avant embarquement',
+      headline: 'Exportateur Bassin du Congo — Assembleur des preuves et garant avant l’empotage',
       summary:
-        'Vous ne déposez pas la DDR dans TRACES-NT vous-même, mais votre acheteur européen ne peut pas dédouaner sans votre dossier structuré. Attention (Art. 7) : si un exportateur hors UE utilise un numéro EORI UE pour mettre le bois sur le marché (ex. DDP), l’exportateur ET le premier acheteur établi dans l’UE sont tous deux réputés opérateurs et doivent chacun déposer une DDR distincte.',
+        'Vous ne déposez pas la DDR dans TRACES vous-même, mais votre acheteur européen ne pourra pas dédouaner sans votre dossier structuré. Attention (art. 7) : si un exportateur hors UE utilise un numéro EORI UE pour mettre le bois sur le marché (ex. vente DDP), l’exportateur ET le premier acheteur établi dans l’UE sont tous deux considérés comme opérateurs et doivent chacun déposer une DDR distincte.',
       collectUpstream: [
-        'GeoJSON des parcelles + Autorisation Annuelle de Coupe (AAC) de chaque concession ou scierie',
-        'Lettres de voiture nationales (SIGIF II / SIVL / TRACER / guides d’expédition)',
-        'Quitus fiscal trimestriel, sécurité sociale (CNPS / CNSS / INSESO selon le pays) et Permis d’Exportation CITES',
+        'GeoJSON des parcelles et Autorisation Annuelle de Coupe (AAC) de chaque concession ou scierie fournisseuse',
+        'Lettres de voiture nationales (SIGIF II / SIVL / TRACER / feuilles de route)',
+        'Quitus fiscal trimestriel, attestation de sécurité sociale (CNPS / CNSS / INSESO selon le pays) et permis d’exportation CITES le cas échéant',
       ],
       doInHouse: [
-        'Pré-analyser chaque parcelle fournisseur sur carte satellite AVANT l’empotage',
-        'Réconcilier volumes des conteneurs et noms scientifiques avec les registres usine',
-        'Préparer une synthèse propre et ciblée au lieu d’un dossier brut désorganisé',
+        'Vérifier chaque parcelle fournisseur sur imagerie satellite AVANT l’empotage des conteneurs',
+        'Rapprocher les volumes empotés et les noms scientifiques des registres de production de la scierie',
+        'Constituer une synthèse propre et ciblée plutôt qu’un dossier brut non indexé',
       ],
       handoverDownstream: [
-        'Un dossier EUDR unifié (GeoJSON vérifié + liste d’essences + synthèse légalité)',
-        'Permis d’Exportation CITES & Certificat d’Origine avant l’arrivée du navire',
+        'Un dossier RDUE unifié (GeoJSON vérifié + liste des essences + synthèse de légalité)',
+        'Permis d’exportation CITES et certificat d’origine avant l’arrivée du navire',
       ],
     },
   },
@@ -105,20 +105,20 @@ export const ROLE_RESPONSIBILITIES = {
       ],
     },
     fr: {
-      headline: 'Scierie / Usine de placage & contreplaqué — Ségrégation physique & traçabilité de lot',
+      headline: 'Scierie / Usine de placage et contreplaqué — Séparation physique des lots et traçabilité usine',
       summary:
-        'L’usine est le lieu où les bois de plusieurs parcelles se mélangent. Le bilan massique étant interdit, chaque lot destiné à l’UE doit être relié à 100 % de parcelles vérifiées.',
+        'L’usine est le maillon où les bois issus de plusieurs parcelles risquent d’être mélangés. Le bilan massique étant interdit par le RDUE, chaque lot destiné à l’UE doit être relié à 100 % de parcelles vérifiées.',
       collectUpstream: [
-        'Refuser toute grume à l’entrée de l’usine sans GeoJSON de parcelle + lettre de voiture valide',
-        'Vérifier qu’aucun permis artisanal réservé au marché local n’entre dans un lot UE',
+        'Refuser toute grume à l’entrée du parc à grumes sans GeoJSON de parcelle et lettre de voiture valide',
+        'Vérifier qu’aucun titre artisanal réservé au marché domestique n’entre dans un lot destiné à l’UE',
       ],
       doInHouse: [
-        'Marquer les piles de grumes par parcelle et lancer des séries UE séparées (ou lister toutes les parcelles du lot en « déclaration par excès »)',
-        'Tenir la réconciliation des volumes entrée/sortie et les preuves environnement/travail',
+        'Identifier les lots sur parc à grumes par parcelle et lancer des campagnes de sciage dédiées UE (ou déclarer toutes les parcelles du lot en « déclaration par excès »)',
+        'Tenir le bilan matière (volumes entrée/sortie) et les attestations sociales et environnementales',
       ],
       handoverDownstream: [
-        'Fiche de lot usine reliant chaque colis de sciages/contreplaqué aux ID de parcelles',
-        'Fichiers GeoJSON de toutes les parcelles contributrices + attestations fiscales/environnement',
+        'Fiche de lot usine reliant chaque colis d’avivés ou de contreplaqué aux identifiants des parcelles d’origine',
+        'Fichiers GeoJSON de toutes les parcelles contributrices et attestations fiscales et environnementales de l’usine',
       ],
     },
   },
@@ -141,20 +141,20 @@ export const ROLE_RESPONSIBILITIES = {
       ],
     },
     fr: {
-      headline: 'Concessionnaire forestier — Cartographie d’origine, légalité & preuves sociales',
+      headline: 'Concessionnaire forestier — Cartographie d’origine, légalité et preuves sociales',
       summary:
-        'La conformité commence dans votre assiette de coupe. Les acheteurs ont besoin de limites numériques propres par AAC et de preuves des 8 domaines de légalité.',
+        'La conformité commence dans votre assiette de coupe. Les acheteurs européens ont besoin de limites numériques propres par AAC et de justificatifs couvrant les 8 domaines de légalité.',
       collectUpstream: [
         'Relevés GPS des Assiettes Annuelles de Coupe (AAC) en système WGS84',
-        'Procès-verbaux de consultation / CLIP (FPIC) signés et Cahiers des charges communautaires',
+        'Procès-verbaux de consultation / CLIP (FPIC) signés et cahiers des charges communautaires',
       ],
       doInHouse: [
-        'Nettoyer les polygones à 6 décimales (sans croisements ni trous) et vérifier la référence 2020',
-        'Maintenir à jour Plan d’aménagement, AAC, EIES, Carnet de chantier, impôts et cotisations sociales (CNPS / CNSS / INSESO)',
+        'Nettoyer les polygones à 6 décimales (sans croisements ni trous) et vérifier le couvert de référence fin 2020',
+        'Maintenir à jour plan d’aménagement, AAC, EIES, carnet de chantier, quitus fiscal et cotisations sociales (CNPS / CNSS / INSESO)',
       ],
       handoverDownstream: [
-        'GeoJSON validé par AAC + fiche récapitulative de légalité avec numéros et dates des titres',
-        'Lettres de voiture nationales (SIGIF II / SIVL / TRACER) pour chaque grumier',
+        'GeoJSON validé par AAC et fiche récapitulative de légalité avec numéros et dates des titres',
+        'Lettres de voiture nationales (SIGIF II / SIVL / TRACER) pour chaque grumier quittant la forêt',
       ],
     },
   },
@@ -176,19 +176,19 @@ export const ROLE_RESPONSIBILITIES = {
       ],
     },
     fr: {
-      headline: 'Producteur indépendant / Forêt communautaire — Cartographie simplifiée & titres clairs',
+      headline: 'Producteur indépendant / Forêt communautaire — Cartographie simplifiée et titres valides',
       summary:
-        'Les petits exploitants (< 4 ha) peuvent utiliser un simple point GPS, mais vous devez prouver que votre titre autorise l’exportation commerciale.',
+        'Les petits exploitants et forêts communautaires (≤ 4 ha) peuvent utiliser un simple point GPS, mais vous devez prouver que votre titre autorise bien l’exportation commerciale.',
       collectUpstream: [
-        'Coordonnée GPS unique [lon, lat] si la parcelle fait moins de 4 ha (ou polygone si ≥ 4 ha)',
-        'Convention de gestion de forêt communautaire ou titre foncier/agroforestier officiel',
+        'Coordonnée GPS unique [lon, lat] si la parcelle fait au plus 4 ha (≤ 4 ha), ou polygone fermé si > 4 ha',
+        'Convention de gestion de forêt communautaire ou titre foncier / agroforestier officiel',
       ],
       doInHouse: [
-        'Numériser les permis papier tamponnés, PV d’assemblée villageoise et quittances dans un dossier',
-        'Vérifier que le titre autorise l’exportation (pas uniquement le marché local)',
+        'Numériser les permis papier tamponnés, PV d’assemblée villageoise et quittances dans un dossier unique',
+        'Vérifier que le titre autorise l’exportation (et non le seul marché domestique)',
       ],
       handoverDownstream: [
-        'Point/polygone GPS + scan du permis + PV d’accord villageois transmis à la scierie ou à l’exportateur',
+        'Point ou polygone GPS, scan du permis et PV d’accord villageois transmis à la scierie ou à l’exportateur',
       ],
     },
   },

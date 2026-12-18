@@ -22,7 +22,7 @@ const NAV_ITEMS = [
   { id: 'screener', en: 'Satellite Map', fr: 'Carte satellite' },
   { id: 'walkthrough', en: 'DDS Dossier', fr: 'Dossier DDR' },
   { id: 'insights', en: 'Field Insights', fr: 'Terrain' },
-  { id: 'faq', en: 'Legal FAQ', fr: 'Lois & FAQ' },
+  { id: 'faq', en: 'Legal FAQ', fr: 'Lois et FAQ' },
 ];
 
 const root = document.getElementById('app');
@@ -45,8 +45,8 @@ function renderApp() {
         <button class="brand" id="brand-home">
           ${renderUiIcon('brandLogo', 'brand-mark-svg')}
           <div>
-            <strong>${isFr ? 'Bassin du Congo EUDR' : 'Congo Basin EUDR'}</strong>
-            <small>${isFr ? 'Guide Exportateur Bois' : 'Timber Export Navigator'}</small>
+            <strong>${isFr ? 'Bassin du Congo · RDUE' : 'Congo Basin EUDR'}</strong>
+            <small>${isFr ? 'Guide exportation bois' : 'Timber Export Navigator'}</small>
           </div>
         </button>
 
@@ -71,7 +71,7 @@ function renderApp() {
       <div class="context-bar no-print">
         <div class="context-bar-inner">
           <div class="context-pills">
-            <span class="ctx-label">${isFr ? 'Contexte actif :' : 'Active lens:'}</span>
+            <span class="ctx-label">${isFr ? 'Profil actif :' : 'Active lens:'}</span>
             <span class="ctx-chip">
               <span>${COUNTRY_FLAGS[activeCountry.code] || ''}</span>
               <strong>${activeCountry[appState.lang].name}</strong>
@@ -80,7 +80,7 @@ function renderApp() {
             <span class="ctx-chip"><strong>${activeRole[appState.lang]}</strong></span>
             <span class="ctx-chip">${activeCommodity[appState.lang].name}</span>
           </div>
-          <button class="btn-link" id="btn-change-context">${isFr ? '⇄ Modifier pays / rôle' : '⇄ Change setup'}</button>
+          <button class="btn-link" id="btn-change-context">${isFr ? '⇄ Changer de pays / rôle' : '⇄ Change setup'}</button>
         </div>
       </div>
     ` : ''}
@@ -95,7 +95,7 @@ function renderApp() {
             : 'Prepared by a team from the World Bank Group · Financed by the Umbrella Facility for Trade Trust Fund'}</strong>
           <div class="footer-credit-actions">
             <span class="footer-updated">${isFr ? LAST_UPDATED_STAMP.fr : LAST_UPDATED_STAMP.en}</span>
-            <button class="btn-ed-link" id="btn-open-team">${isFr ? 'Équipe du projet →' : 'Meet the Team →'}</button>
+            <button class="btn-ed-link" id="btn-open-team">${isFr ? 'L’équipe du projet →' : 'Meet the Team →'}</button>
           </div>
         </div>
         <div class="footer-disclaimer">

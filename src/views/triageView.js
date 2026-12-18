@@ -21,8 +21,8 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
     blockers.push(
       isFr
         ? isWood
-          ? 'Déforestation ou dégradation forestière après le 31 déc. 2020 : ce bois est INÉLIGIBLE au marché de l’UE (Art. 3(a) & Art. 2(13)(b)).'
-          : 'Déforestation ou conversion forestière après le 31 déc. 2020 : ce lot est INÉLIGIBLE au marché de l’UE (Art. 3(a)).'
+          ? 'Déforestation ou dégradation forestière après le 31 déc. 2020 : ce bois est INÉLIGIBLE au marché de l’UE (art. 3, point a), et art. 2, point 13) b)).'
+          : 'Déforestation ou conversion forestière après le 31 déc. 2020 : ce lot est INÉLIGIBLE au marché de l’UE (art. 3, point a)).'
         : isWood
         ? 'Deforestation or harvesting-induced forest degradation after 31 Dec 2020: this timber is INELIGIBLE for the EU market (Art. 3(a) & Art. 2(13)(b)).'
         : 'Deforestation or forest conversion after 31 Dec 2020: this shipment is INELIGIBLE for the EU market (Art. 3(a)).'
@@ -31,7 +31,7 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
   if (triage.areaType === 'protected_unclear') {
     blockers.push(
       isFr
-        ? 'Zone protégée ou sans titre légal valide : violation de la légalité nationale (Art. 3(b) & Art. 2(40)). Exportation bloquée.'
+        ? 'Zone protégée ou absence de titre légal valide : violation de la légalité nationale (art. 3, point b), et art. 2, point 40)). Exportation bloquée.'
         : 'Protected area or missing legal land title: breaches national legality (Art. 3(b) & Art. 2(40)). Export blocked.'
     );
   }
@@ -70,14 +70,14 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
       customCites
         ? customCites[lang]
         : isFr
-        ? `BLOQUÉ (CITES Annexe I) : Commerce international interdit.`
+        ? `BLOQUÉ (Annexe I CITES) : commerce international à des fins commerciales interdit.`
         : `BLOCKED (CITES Appendix I): Commercial international trade is generally prohibited.`
     );
   } else if (isWood && (activeAppendix === 'II' || activeAppendix === 'III')) {
     if (isFinishedFurniture && isAnnot17Only) {
       caveats.push(
         isFr
-          ? `CITES Annexe II (#17) — Meubles finis en bois : l’Annotation #17 couvre grumes, sciages, placages, contreplaqués et bois profilés (SH 44.09) uniquement ; les meubles finis en bois sont exclus des permis CITES #17 (mais restent 100 % soumis à l’EUDR et au nom scientifique Art. 9(1)(a)).`
+          ? `Annexe II CITES (#17) — Meubles finis en bois : l’annotation #17 couvre uniquement les grumes, sciages, placages, contreplaqués et bois profilés (SH 44.09) ; les meubles finis en bois sont exclus des permis CITES #17, mais restent 100 % soumis au RDUE et à l’indication du nom scientifique (art. 9, par. 1, point a)).`
           : `CITES Appendix II (#17) — Finished Wooden Furniture: Annotation #17 covers logs, sawnwood, veneer, plywood & HS 44.09 transformed wood only; finished wooden furniture is excluded from CITES #17 permits (though still 100% subject to EUDR & Art. 9(1)(a) scientific name).`
       );
     } else {
@@ -86,7 +86,7 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
         customCites
           ? customCites[lang]
           : isFr
-          ? `CITES Annexe II (${species.annotation}) : Vous devez obtenir un Permis d’Exportation CITES du pays d’origine ET un Permis d’Importation CITES de l’UE avant le dédouanement.`
+          ? `Annexe II CITES (${species.annotation}) : vous devez obtenir un permis d’exportation CITES du pays d’origine ET un permis d’importation CITES de l’UE avant le dédouanement.`
           : `CITES Appendix II (${species.annotation}): You MUST hold BOTH an Origin CITES Export Permit AND an EU CITES Import Permit before EU customs clearance.`
       );
     }
@@ -96,7 +96,7 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
       customCites
         ? customCites[lang]
         : isFr
-        ? 'Essence non vérifiée : confirmez le nom botanique latin exact (Art. 9(1)(a)) et vérifiez les Annexes CITES sur Species+ (speciesplus.net).'
+        ? 'Essence non vérifiée : confirmez le nom botanique latin exact (art. 9, par. 1, point a)) et vérifiez les Annexes CITES sur Species+ (speciesplus.net).'
         : 'Unverified species: confirm the exact Latin botanical name (Art. 9(1)(a)) and verify CITES Appendices on Species+ (speciesplus.net).'
     );
   }
@@ -104,7 +104,7 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
   if (triage.areaType === 'community') {
     caveats.push(
       isFr
-        ? 'Forêt communautaire : attention à la taille de la parcelle — les forêts communautaires du Bassin du Congo (ex. jusqu’à 5 000 ha au Cameroun ou 50 000 ha en RDC) dépassent presque toujours 4 ha et exigent un polygone fermé (Art. 2(28)), pas un simple point.'
+        ? 'Forêt communautaire : attention à la superficie — les forêts communautaires du Bassin du Congo (ex. jusqu’à 5 000 ha au Cameroun ou 50 000 ha en RDC) dépassent presque toujours 4 ha et exigent un polygone fermé (art. 2, point 28)), et non un simple point.'
         : 'Community Forest: check plot size carefully—Congo Basin community forests (e.g., up to 5,000 ha in Cameroon or 50,000 ha in DRC) almost always exceed 4 ha and require a closed Polygon (Art. 2(28)), not a single GPS Point.'
     );
   }
@@ -112,7 +112,7 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
   if (triage.deforested === 'unsure') {
     caveats.push(
       isFr
-        ? 'Couvert forestier non vérifié : utilisez la Carte Satellite pour vérifier l’image fin-2020 vs actuelle avant de charger.'
+        ? 'Couvert forestier non vérifié : utilisez la carte satellite pour comparer l’imagerie fin 2020 / situation actuelle avant l’empotage.'
         : 'Forest cover unverified: use the Satellite Map to check End-2020 vs. Latest imagery before loading.'
     );
   }
@@ -120,7 +120,7 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
   if (triage.hasGeo === 'no') {
     caveats.push(
       isFr
-        ? 'Coordonnées GPS / GeoJSON manquantes : obligatoires pour la Déclaration de Diligence Raisonnée (point GPS si ≤ 4 ha, polygone fermé si > 4 ha — Art. 2(28)).'
+        ? 'Coordonnées GPS / GeoJSON manquantes : obligatoires pour la déclaration de diligence raisonnée (point GPS si ≤ 4 ha, polygone fermé si > 4 ha — art. 2, point 28)).'
         : 'Missing GPS / GeoJSON coordinates: mandatory for the EU Due Diligence Statement (GPS Point if ≤ 4 ha, closed Polygon if > 4 ha — Art. 2(28)).'
     );
   }
@@ -128,13 +128,13 @@ export function computeTriageVerdict(triage, countryCode, lang = 'en', commodity
   if (country.riskTier === 'standard') {
     caveats.push(
       isFr
-        ? `${country.fr.name} est classé Risque Standard (≥ 3 % des opérateurs UE contrôlés/an) : l’importateur UE doit réaliser une évaluation des risques (Art. 10) et, si un risque non négligeable demeure, appliquer une atténuation (Art. 11).`
+        ? `${country.fr.name} est classé en risque standard (≥ 3 % des opérateurs UE contrôlés par an) : l’importateur UE doit toujours réaliser une évaluation des risques (art. 10) et, si un risque non négligeable demeure, appliquer une atténuation (art. 11).`
         : `${country.en.name} is Standard Risk (≥ 3% of EU operators inspected/yr): the EU importer must conduct an Art. 10 risk assessment and apply Art. 11 mitigation if non-negligible risk remains.`
     );
   } else {
     caveats.push(
       isFr
-        ? `${country.fr.name} est classé Risque Faible (Art. 13, ≥ 1 % des opérateurs UE contrôlés/an) : selon les Orientations CE v3 (20 juil. 2026), le classement seul ne suffit pas — géolocalisation et 8 piliers de légalité (Art. 2(40)) restent 100 % obligatoires.`
+        ? `${country.fr.name} est classé en risque faible (art. 13, ≥ 1 % des opérateurs UE contrôlés par an) : selon les Orientations CE v3 (20 juil. 2026), le classement seul ne suffit pas — géolocalisation et 8 piliers de légalité (art. 2, point 40)) restent 100 % obligatoires.`
         : `${country.en.name} is Low Risk (Art. 13, ≥ 1% of EU operators inspected/yr): per EC Guidance v3 (20 July 2026), benchmarking alone is never sufficient—100% geolocation and all 8 national legality pillars (Art. 2(40)) remain mandatory.`
     );
   }
@@ -214,10 +214,10 @@ export function renderTriageView(navigate) {
 
         ${isWood ? `
           <div class="field-group">
-            <label>${isFr ? 'Essence (recherche CITES & nom scientifique)' : 'Timber Species (CITES & Scientific Name Check)'}</label>
+            <label>${isFr ? 'Essence (vérification CITES et nom scientifique)' : 'Timber Species (CITES & Scientific Name Check)'}</label>
             <div id="triage-species-lookup" class="mb-xs"></div>
             <small class="muted">${isFr
-              ? 'Rappel (Art. 9(1)(a)) : même si l’essence n’est pas listée CITES, le nom scientifique complet (latin) doit figurer dans la DDR.'
+              ? 'Rappel (art. 9, par. 1, point a)) : même si l’essence n’est pas inscrite aux Annexes CITES, le nom scientifique complet (latin) doit figurer dans la DDR.'
               : 'Reminder (Art. 9(1)(a)): even when not CITES-listed, the full scientific (Latin) name must be included on the DDS.'}</small>
           </div>
 
@@ -262,7 +262,7 @@ export function renderTriageView(navigate) {
           <div class="seg-grid-3">
             <button type="button" class="seg-btn ${tr.deforested === 'no' ? 'active' : ''}" data-triage-def="no">${isFr ? 'Non (intacte / coupe durable)' : 'No (intact / sustainable harvest)'}</button>
             <button type="button" class="seg-btn ${tr.deforested === 'unsure' ? 'active' : ''}" data-triage-def="unsure">${isFr ? 'Incertain (à vérifier)' : 'Not sure (check map)'}</button>
-            <button type="button" class="seg-btn ${tr.deforested === 'yes' ? 'active' : ''}" data-triage-def="yes">${isFr ? 'Oui (défrichée / dégradée >2020)' : 'Yes (cleared / degraded >2020)'}</button>
+            <button type="button" class="seg-btn ${tr.deforested === 'yes' ? 'active' : ''}" data-triage-def="yes">${isFr ? 'Oui (défrichée / dégradée après 2020)' : 'Yes (cleared / degraded >2020)'}</button>
           </div>
         </div>
 
@@ -285,7 +285,7 @@ export function renderTriageView(navigate) {
             </div>
           ` : ''}
           <div class="verdict-section">
-            <strong>${isFr ? 'Précautions & obligations clés :' : 'Key Caveats & Next Requirements:'}</strong>
+            <strong>${isFr ? 'Précautions et obligations clés :' : 'Key Caveats & Next Requirements:'}</strong>
             <ul>${verdict.caveats.map((c) => `<li>${c}</li>`).join('')}</ul>
           </div>
           <div class="verdict-actions">
@@ -299,7 +299,7 @@ export function renderTriageView(navigate) {
           ${relevantExcerpts.map((ex) => `
             <div class="excerpt-mini">
               <p>${ex[appState.lang].quote}</p>
-              <small><strong>${ex[appState.lang === 'fr' ? 'cohortFr' : 'cohortEn']}:</strong> ${ex[appState.lang].takeaway}</small>
+              <small><strong>${ex[appState.lang === 'fr' ? 'cohortFr' : 'cohortEn']}</strong>${isFr ? ' :' : ':'} ${ex[appState.lang].takeaway}</small>
             </div>
           `).join('')}
         </details>

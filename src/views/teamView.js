@@ -13,8 +13,8 @@ const TEAM_MEMBERS = [
       bio: 'Specializes in private sector development, job creation, green industrial growth, and sustainable value chains across Central and West Africa—advising Congo Basin governments on national EUDR responses and leading job-creation initiatives in Ghana. Over 15 years at the World Bank across Africa, Asia, Latin America, and fragile contexts, with 20+ publications on agriculture, innovation, digitalization, and SEZs; PhD in Agricultural Economics (Purdue University).',
     },
     fr: {
-      role: 'Économiste principal · Banque mondiale, Pôle Finance, Compétitivité & Innovation (Paris)',
-      bio: 'Spécialiste du développement du secteur privé, de la création d’emplois, de la croissance industrielle verte et des chaînes de valeur durables en Afrique centrale et de l’Ouest (conseil EUDR dans le Bassin du Congo et initiatives pour l’emploi au Ghana). Plus de 15 ans à la Banque mondiale, 20+ publications sur l’agriculture, l’innovation, la numérisation et les ZES ; doctorat en économie agricole (Purdue University).',
+      role: 'Économiste principal · Banque mondiale, Pôle Finance, Compétitivité et Innovation (Paris)',
+      bio: 'Spécialiste du développement du secteur privé, de la création d’emplois, de la croissance industrielle verte et des chaînes de valeur durables en Afrique centrale et de l’Ouest (conseil RDUE/EUDR dans le Bassin du Congo et initiatives pour l’emploi au Ghana). Plus de 15 ans à la Banque mondiale, plus de 20 publications sur l’agriculture, l’innovation, la numérisation et les ZES ; doctorat en économie agricole (Purdue University).',
     },
   },
   {
@@ -27,8 +27,8 @@ const TEAM_MEMBERS = [
       bio: 'Specializes in international trade, climate change, and regulatory economics—leading work on Non-Tariff Measures, Quality Infrastructure, and Trade Facilitation for EU regulations such as CBAM and EUDR. Former senior policy roles at Ricardo Energy & Environment, KPMG España, Chile’s Ministry of Energy, and Frontier Economics; PhD in Quantitative Economics (University of Alicante).',
     },
     fr: {
-      role: 'Économiste principale · Banque mondiale, Pôle Commerce & Compétitivité (Washington, D.C.)',
-      bio: 'Spécialiste du commerce international, du climat et de l’économie réglementaire (mesures non tarifaires, infrastructure qualité, facilitation des échanges pour le MACF et l’EUDR). Anciennement chez Ricardo Energy & Environment, KPMG España, au ministère chilien de l’Énergie et Frontier Economics ; doctorat de l’Université d’Alicante.',
+      role: 'Économiste principale · Banque mondiale, Pôle Commerce et Compétitivité (Washington, D.C.)',
+      bio: 'Spécialiste du commerce international, du climat et de l’économie réglementaire (mesures non tarifaires, infrastructure qualité, facilitation des échanges pour le MACF et le RDUE/EUDR). Anciennement chez Ricardo Energy & Environment, KPMG España, au ministère chilien de l’Énergie et chez Frontier Economics ; doctorat en économie quantitative (Université d’Alicante).',
     },
   },
   {
@@ -63,6 +63,7 @@ const TEAM_MEMBERS = [
 
 export function renderTeamView(navigate) {
   const isFr = appState.lang === 'fr';
+  const baseUrl = import.meta.env.BASE_URL || './';
   const el = document.createElement('div');
   el.className = 'view-team';
 
@@ -72,7 +73,7 @@ export function renderTeamView(navigate) {
         <span class="ed-eyebrow">${isFr ? 'Groupe de la Banque mondiale • Umbrella Facility for Trade Trust Fund' : 'World Bank Group • Umbrella Facility for Trade Trust Fund'}</span>
         <div class="title-with-icon">
           ${renderUiIcon('shield', 'header-svg')}
-          <h1>${isFr ? 'Équipe du projet & Remerciements' : 'Project Team & Acknowledgements'}</h1>
+          <h1>${isFr ? 'Équipe du projet et remerciements' : 'Project Team & Acknowledgements'}</h1>
         </div>
         <p>${isFr
           ? 'Ce guide pratique a été préparé par une équipe du Groupe de la Banque mondiale et financé par l’Umbrella Facility for Trade Trust Fund.'
@@ -82,9 +83,9 @@ export function renderTeamView(navigate) {
 
     <section class="team-funding-banner mb-md">
       <div>
-        <strong>${isFr ? 'Financement & Partenariat :' : 'Financing & Institutional Credit:'}</strong>
+        <strong>${isFr ? 'Financement et partenariat :' : 'Financing & Institutional Credit:'}</strong>
         ${isFr
-          ? 'Préparé par une équipe du <strong>Groupe de la Banque mondiale</strong> et financé par l’<strong>Umbrella Facility for Trade Trust Fund</strong> pour accompagner les acteurs de la filière bois du Bassin du Congo dans la mise en œuvre de l’EUDR.'
+          ? 'Préparé par une équipe du <strong>Groupe de la Banque mondiale</strong> et financé par l’<strong>Umbrella Facility for Trade Trust Fund</strong> pour accompagner les acteurs de la filière bois du Bassin du Congo dans la mise en œuvre du RDUE (EUDR).'
           : 'Prepared by a team from the <strong>World Bank Group</strong> and financed by the <strong>Umbrella Facility for Trade Trust Fund</strong> to support Congo Basin timber value-chain actors in preparing for EUDR implementation.'}
       </div>
     </section>
@@ -107,6 +108,38 @@ export function renderTeamView(navigate) {
         </article>
       `).join('')}
     </div>
+
+    <section class="card mt-md" id="scbfep-video">
+      <div class="ed-step-label">${renderUiIcon('compass', 'inline-icon')} ${isFr
+        ? 'Programme des économies forestières durables du Bassin du Congo (SCBFEP)'
+        : 'Sustainable Congo Basin Forest Economies Program (SCBFEP)'}</div>
+      <p class="mt-xs" style="margin-bottom:14px; font-size:14.5px; color:var(--ink-soft); line-height:1.55;">
+        ${isFr
+          ? 'Ce programme RDUE appuie directement la mise en œuvre du <strong>Programme des économies forestières durables du Bassin du Congo (SCBFEP)</strong> — une initiative régionale de la Banque mondiale (1,02 milliard USD) visant à améliorer la gestion forestière, renforcer les chaînes de valeur du bois légal et créer des emplois durables.'
+          : 'This EUDR program supports the implementation of the <strong>Sustainable Congo Basin Forest Economies Program (SCBFEP)</strong>—a $1.02 billion World Bank regional initiative to improve forest management, strengthen legal timber value chains, and create sustainable jobs.'}
+      </p>
+      <div class="ed-video-wrap" style="max-width:780px;">
+        <video
+          class="ed-video-player"
+          controls
+          playsinline
+          preload="metadata"
+          poster="${baseUrl}video/${isFr ? 'mpa-poster-fr.jpg' : 'mpa-poster.jpg'}"
+        >
+          <source src="${baseUrl}video/${isFr ? 'congo-basin-mpa-fr.webm' : 'congo-basin-mpa.webm'}" type="video/webm" />
+          <source src="${baseUrl}video/${isFr ? 'congo-basin-mpa-fr.mp4' : 'congo-basin-mpa.mp4'}" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <section class="card mt-md" id="team-feedback">
+      <div class="ed-step-label">${renderUiIcon('info', 'inline-icon')} ${isFr ? 'Commentaires et suggestions' : 'Feedback & Suggestions'}</div>
+      <p class="mt-xs" style="margin-bottom:0; font-size:14.5px; color:var(--ink-soft); line-height:1.55;">
+        ${isFr
+          ? 'Si vous avez des commentaires ou des suggestions pour améliorer ce site, veuillez envoyer un courriel à Andres à l’adresse <a href="mailto:andres@worldbankgroup.org"><strong>andres@worldbankgroup.org</strong></a>.'
+          : 'If you have any feedback to improve the site, please send an email to Andres at <a href="mailto:andres@worldbankgroup.org"><strong>andres@worldbankgroup.org</strong></a>.'}
+      </p>
+    </section>
 
     <section class="card mt-md" id="legal-disclaimer">
       <div class="ed-step-label">${renderUiIcon('alert', 'inline-icon')} ${isFr ? LEGAL_DISCLAIMER.titleFr : LEGAL_DISCLAIMER.titleEn}</div>

@@ -346,13 +346,13 @@ function formatCitesResult({ scientificName, tradeName, appendix, annotation, sp
       ? `UNVERIFIED SPECIES — DO NOT ASSUME CITES CLEARANCE: “${scientificName}” could not be conclusively matched.${annotation ? ` ${annotation}.` : ' Confirm the exact Latin botanical name and check official CITES Appendices on Species+ (speciesplus.net) before exporting.'}`
       : `Not CITES-listed (2026 Appendices): ${scientificName} does not require CITES permits.${annotation ? ` (${annotation}).` : ''} Still include the full scientific name on your EUDR DDS (Art. 9(1)(a)).`,
     fr: isAppI
-      ? `BLOQUÉ (Annexe I CITES) : Le commerce international de ${scientificName} est généralement interdit.`
+      ? `BLOQUÉ (Annexe I CITES) : le commerce international à des fins commerciales de ${scientificName} est généralement interdit.`
       : isAppII
-      ? `PERMIS CITES OBLIGATOIRES (Annexe II ${annotation || ''}) : ${scientificName} exige un Permis d’Exportation CITES d’origine ET un Permis d’Importation CITES UE avant dédouanement.${hasAnnot17 ? ' NB : l’Annotation #17 couvre grumes, sciages, placages, contreplaqués et bois profilés SH 44.09 (les meubles finis en bois sont exclus de CITES #17 mais soumis à l’EUDR).' : hasAnnot15 ? ' NB : l’exemption #15 pour petits produits finis est plafonnée à 10 kg par espèce et par EXPÉDITION (et non par article).' : ''}`
+      ? `PERMIS CITES OBLIGATOIRES (Annexe II ${annotation || ''}) : ${scientificName} exige à la fois un permis d’exportation CITES du pays d’origine ET un permis d’importation CITES de l’UE avant le dédouanement.${hasAnnot17 ? ' Remarque : l’annotation #17 couvre les grumes, sciages, placages, contreplaqués et bois profilés (SH 44.09) ; les meubles finis en bois en sont exclus, mais restent soumis au RDUE.' : hasAnnot15 ? ' Remarque : l’exemption de l’annotation #15 pour les petits produits finis est plafonnée à 10 kg par espèce et par EXPÉDITION (et non par article).' : ''}`
       : isAppIII
-      ? `Annexe III CITES (${annotation || ''}) : ${scientificName} exige un permis d’exportation ou certificat d’origine CITES.`
+      ? `Annexe III CITES (${annotation || ''}) : ${scientificName} exige un permis d’exportation ou un certificat d’origine CITES selon le pays exportateur.`
       : isUnverified
-      ? `ESSENCE NON VÉRIFIÉE — NE PAS PRÉSUMER CONFORME CITES : « ${scientificName} » n’a pas pu être identifiée avec certitude.${annotation ? ` ${annotation}.` : ' Confirmez le nom botanique latin exact sur Species+ (speciesplus.net) avant l’exportation.'}`
-      : `Non listé CITES (Annexes 2026) : ${scientificName} ne nécessite pas de permis CITES.${annotation ? ` (${annotation}).` : ''} Indiquez néanmoins le nom scientifique complet dans votre DDR EUDR (Art. 9(1)(a)).`,
+      ? `ESSENCE NON VÉRIFIÉE — NE PAS PRÉSUMER LA CONFORMITÉ CITES : « ${scientificName} » n’a pas pu être identifiée avec certitude.${annotation ? ` ${annotation}.` : ' Vérifiez le nom botanique latin exact sur Species+ (speciesplus.net) avant toute exportation.'}`
+      : `Non inscrite aux Annexes CITES (2026) : ${scientificName} ne nécessite pas de permis CITES.${annotation ? ` (${annotation}).` : ''} Indiquez néanmoins le nom scientifique complet dans votre DDR au titre du RDUE (art. 9, par. 1, point a)).`,
   };
 }

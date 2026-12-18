@@ -150,7 +150,7 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
   if (rawByteLength > MAX_BYTES) {
     issues.push({
       en: `GeoJSON exceeds TRACES-NT 25 MB file size limit (${(rawByteLength / 1048576).toFixed(1)} MB).`,
-      fr: `Le fichier GeoJSON dépasse la limite de 25 Mo de TRACES-NT (${(rawByteLength / 1048576).toFixed(1)} Mo).`,
+      fr: `Le fichier GeoJSON dépasse la limite de 25 Mo du Système d’information RDUE (${(rawByteLength / 1048576).toFixed(1)} Mo).`,
     });
   }
 
@@ -161,7 +161,7 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
   if (outOfBounds) {
     issues.push({
       en: 'Coordinates out of WGS84 bounds (lon -180..180, lat -90..90). Possibly projected UTM instead of EPSG:4326.',
-      fr: 'Coordonnées hors limites WGS84 (lon -180..180, lat -90..90). Peut-être un système projeté UTM au lieu de EPSG:4326.',
+      fr: 'Coordonnées hors limites WGS84 (lon -180..180, lat -90..90). Il s’agit probablement d’un système projeté (UTM) au lieu du WGS84 (EPSG:4326).',
     });
   }
 
@@ -175,7 +175,7 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
   if (hasHoles) {
     issues.push({
       en: 'TRACES-NT forbids polygon holes (doughnuts / interior rings). Split or remove inner rings.',
-      fr: 'TRACES-NT interdit les polygones troués (anneaux intérieurs). Découpez ou supprimez les trous.',
+      fr: 'TRACES interdit les polygones troués (anneaux intérieurs). Découpez le polygone ou supprimez les trous.',
     });
   }
 
@@ -192,7 +192,7 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
       if (kinks.features.length > 0) {
         issues.push({
           en: `Self-intersecting polygon detected (${kinks.features.length} crossing edge(s)). TRACES-NT rejects crossing lines.`,
-          fr: `Auto-intersection détectée (${kinks.features.length} croisement(s)). TRACES-NT rejette les lignes qui se croisent.`,
+          fr: `Auto-intersection détectée (${kinks.features.length} croisement(s)). TRACES rejette les contours qui se croisent.`,
         });
       }
     } catch {
@@ -203,14 +203,14 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
   if (hasZCoordinates(geom.coordinates, geom.type)) {
     warnings.push({
       en: '3D Z/elevation values detected; TRACES-NT requires 2D [lon, lat] only (auto-stripped on export).',
-      fr: 'Valeurs d’altitude Z détectées ; TRACES-NT exige 2D [lon, lat] uniquement (supprimées à l’export).',
+      fr: 'Valeurs d’altitude Z détectées ; TRACES exige des coordonnées 2D [lon, lat] uniquement (supprimées automatiquement à l’export).',
     });
   }
 
   if (minDecimals < 6) {
     warnings.push({
       en: `At least one coordinate has fewer than 6 decimal digits (min detected: ${minDecimals}). EUDR Art. 2(28) requires at least 6 decimal digits (~0.11 m precision); TRACES-NT truncates > 6 decimals and pads < 6 with zeroes (note: trailing zeros may be omitted by JSON numeric parsing).`,
-      fr: `Au moins une coordonnée comporte moins de 6 décimales (min. détecté : ${minDecimals}). L’Art. 2(28) EUDR exige au moins 6 décimales (~0,11 m) ; TRACES-NT tronque au-delà de 6 décimales et complète par des zéros en deçà.`,
+      fr: `Au moins une coordonnée comporte moins de 6 décimales (min. détecté : ${minDecimals}). L’art. 2, point 28), du RDUE exige au moins 6 décimales (~0,11 m) ; TRACES tronque au-delà de 6 décimales et complète par des zéros en deçà.`,
     });
   }
 
@@ -223,7 +223,7 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
     if (hasAreaProp && typeof props.Area === 'string') {
       issues.push({
         en: `Point "Area" property is encoded as text ("${props.Area}"). TRACES-NT parses string Area as 0 ha and rejects the upload (Error #14)—use a JSON number (e.g. ${Number(props.Area) || 2}).`,
-        fr: `La propriété « Area » du point est en texte ("${props.Area}"). TRACES-NT l’interprète comme 0 ha et rejette le fichier (Erreur #14) : utilisez un nombre JSON (ex. ${Number(props.Area) || 2}).`,
+        fr: `La propriété « Area » du point est encodée en texte ("${props.Area}"). TRACES l’interprète comme 0 ha et rejette le fichier (erreur #14) : utilisez un nombre JSON (ex. ${Number(props.Area) || 2}).`,
       });
     }
     const propArea = Number(props.Area);
@@ -231,7 +231,7 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
       areaHa = 4; // Matches TRACES-NT GeoJSON Specification (Aug 2026, p. 3) default for Point without Area
       warnings.push({
         en: 'Point omits the numeric "Area" property. Per TRACES-NT GeoJSON Specification (Aug 2026), omitted Area defaults to 4 ha—add numeric Area (≤ 4 ha) if the plot is smaller.',
-        fr: 'Le point omet la propriété numérique « Area ». Selon la spécification GeoJSON TRACES-NT (août 2026), une surface omise vaut 4 ha par défaut : ajoutez une valeur numérique (≤ 4 ha) si la parcelle est plus petite.',
+        fr: 'Le point omet la propriété numérique « Area ». Selon la spécification GeoJSON du Système d’information RDUE (août 2026), une surface omise vaut 4 ha par défaut : ajoutez une valeur numérique (≤ 4 ha) si la parcelle est plus petite.',
       });
     } else {
       areaHa = Number.isFinite(propArea) && propArea > 0 ? propArea : 4;
@@ -242,12 +242,12 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
     if (areaHa > 4) {
       issues.push({
         en: `Declared Area is ${areaHa} ha (> 4 ha). EUDR Art. 2(28) requires a closed Polygon for plots of more than 4 hectares, not a single Point.`,
-        fr: `La surface déclarée est de ${areaHa} ha (> 4 ha). L’Art. 2(28) EUDR exige un polygone fermé pour toute parcelle de plus de 4 hectares, et non un point unique.`,
+        fr: `La surface déclarée est de ${areaHa} ha (> 4 ha). L’art. 2, point 28), du RDUE exige un polygone fermé pour toute parcelle de plus de 4 hectares, et non un point unique.`,
       });
     } else {
       warnings.push({
         en: 'Point geometry (≤ 4 ha smallholder rule, Art. 2(28)). For any plot of more than 4 hectares (> 4 ha), use a closed Polygon.',
-        fr: 'Géométrie ponctuelle (règle ≤ 4 ha, Art. 2(28)). Pour toute parcelle de plus de 4 hectares (> 4 ha), utilisez un polygone fermé.',
+        fr: 'Géométrie ponctuelle (règle ≤ 4 ha, art. 2, point 28)). Pour toute parcelle de plus de 4 hectares (> 4 ha), utilisez un polygone fermé.',
       });
     }
   } else {
@@ -263,7 +263,7 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
     if (areaHa < 0.01 && issues.length === 0) {
       warnings.push({
         en: `Very small polygon (${areaHa.toFixed(4)} ha). Plots under 4 ha may use a single Point.`,
-        fr: `Très petit polygone (${areaHa.toFixed(4)} ha). Les parcelles < 4 ha peuvent utiliser un point unique.`,
+        fr: `Très petit polygone (${areaHa.toFixed(4)} ha). Les parcelles d’au plus 4 ha (≤ 4 ha) peuvent être déclarées par un point unique.`,
       });
     }
     if (areaHa > 50000) {
@@ -281,7 +281,7 @@ export function validateEudrFeature(feature, rawByteLength = 0) {
   if (missingMeta.length > 0) {
     warnings.push({
       en: `Missing TRACES-NT properties (${missingMeta.join(', ')}) — added automatically on export.`,
-      fr: `Propriétés TRACES-NT manquantes (${missingMeta.join(', ')}) — ajoutées automatiquement à l’export.`,
+      fr: `Propriétés TRACES manquantes (${missingMeta.join(', ')}) — ajoutées automatiquement à l’export.`,
     });
   }
 

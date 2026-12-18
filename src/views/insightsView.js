@@ -60,7 +60,7 @@ export function renderInsightsView() {
 
       <div class="card mb-md">
         <div class="ins-toolbar">
-          <input type="text" id="ins-search" value="${query}" placeholder="${isFr ? 'Rechercher (ex. CITES, risque faible, scierie, FLEGT, checklist)...' : 'Search (e.g. CITES, Low-Risk, sawmill, FLEGT, checklist)...'}" />
+          <input type="text" id="ins-search" value="${query}" placeholder="${isFr ? 'Rechercher (ex. CITES, risque faible, scierie, FLEGT, liste de contrôle)…' : 'Search (e.g. CITES, Low-Risk, sawmill, FLEGT, checklist)...'}" />
           <label class="ins-role-toggle">
             <input type="checkbox" id="ins-role-only" ${forMyRoleOnly ? 'checked' : ''} />
             <span>${isFr ? `Pour mon rôle (${activeRole.fr})` : `For my role (${activeRole.en})`}</span>
